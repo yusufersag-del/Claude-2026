@@ -4,19 +4,23 @@ import * as Location from 'expo-location';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { CITIES, normalize, Place } from '@/lib/cities';
+import { CITIES, normalize, Place, placeCountry, placeName } from '@/lib/cities';
+import { useT } from '@/lib/i18n';
 import { deviceTz, useSettings } from '@/lib/settings';
 import { colors, radius, space } from '@/lib/theme';
 
 export default function LocationScreen() {
   const { settings, update } = useSettings();
+  const { t, lang } = useT();
   const [query, setQuery] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const q = normalize(query.trim());
   const results = q
-    ? CITIES.filter((c) => normalize(c.name).includes(q) || normalize(c.country).includes(q))
+    ? CITIES.filter((c) =>
+        [c.name, c.de ?? '', c.country, placeCountry(c, 'de')].some((x) => normalize(x).includes(q)),
+      )
     : CITIES;
 
   const choose = (place: Place, fromGps = false) => {
@@ -30,12 +34,12 @@ export default function LocationScreen() {
     try {
       const perm = await Location.requestForegroundPermissionsAsync();
       if (perm.status !== 'granted') {
-        setError('Konum izni verilmedi. Listeden şehir seçebilirsiniz.');
+        setError(t.location.denied);
         return;
       }
       const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Low });
       const { latitude: lat, longitude: lng } = pos.coords;
-      let name = 'Konumum';
+      let name = t.location.myLocation;
       let country = '';
       try {
         const [addr] = await Location.reverseGeocodeAsync({ latitude: lat, longitude: lng });
@@ -48,7 +52,7 @@ export default function LocationScreen() {
       }
       choose({ name, country, lat, lng, tz: deviceTz }, true);
     } catch {
-      setError('Konum alınamadı. Listeden şehir seçebilirsiniz.');
+      setError(t.location.failed);
     } finally {
       setBusy(false);
     }
@@ -58,7 +62,7 @@ export default function LocationScreen() {
     <View style={styles.container}>
       <Pressable style={styles.gpsButton} onPress={useGps} disabled={busy} accessibilityRole="button">
         {busy ? <ActivityIndicator color={colors.bg} /> : <Ionicons name="navigate" size={20} color={colors.bg} />}
-        <Text style={styles.gpsText}>Konumumu kullan</Text>
+        <Text style={styles.gpsText}>{t.location.useGps}</Text>
       </Pressable>
       {error && <Text style={styles.error}>{error}</Text>}
 
@@ -67,7 +71,7 @@ export default function LocationScreen() {
         <TextInput
           value={query}
           onChangeText={setQuery}
-          placeholder="Şehir veya ülke ara"
+          placeholder={t.location.search}
           placeholderTextColor={colors.textMuted}
           style={styles.input}
           autoCorrect={false}
@@ -83,14 +87,14 @@ export default function LocationScreen() {
           return (
             <Pressable style={styles.row} onPress={() => choose(item)}>
               <View style={{ flex: 1 }}>
-                <Text style={styles.city}>{item.name}</Text>
-                <Text style={styles.country}>{item.country}</Text>
+                <Text style={styles.city}>{placeName(item, lang)}</Text>
+                <Text style={styles.country}>{placeCountry(item, lang)}</Text>
               </View>
               {selected && <Ionicons name="checkmark" size={20} color={colors.gold} />}
             </Pressable>
           );
         }}
-        ListEmptyComponent={<Text style={styles.empty}>Sonuç bulunamadı. “Konumumu kullan” ile devam edebilirsiniz.</Text>}
+        ListEmptyComponent={<Text style={styles.empty}>{t.location.empty}</Text>}
       />
     </View>
   );

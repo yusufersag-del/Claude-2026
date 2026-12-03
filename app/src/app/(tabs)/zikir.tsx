@@ -4,11 +4,15 @@ import * as Haptics from 'expo-haptics';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { TESBIHAT, todayStr, useDhikr } from '@/lib/dhikr';
+import { Dhikr, TESBIHAT, todayStr, useDhikr } from '@/lib/dhikr';
+import { useT } from '@/lib/i18n';
 import { colors, radius, space } from '@/lib/theme';
 
 export default function DhikrScreen() {
   const { state, all, active, count, increment, undo, reset, select, addCustom, removeCustom, setOption } = useDhikr();
+  const { t, lang } = useT();
+  const read = (d: Dhikr) => (lang === 'de' && d.readingDe) || d.reading;
+  const meaning = (d: Dhikr) => (d.custom ? t.dhikr.customMeaning : (lang === 'de' && d.meaningDe) || d.meaning);
   const [adding, setAdding] = useState(false);
   const [newName, setNewName] = useState('');
   const [newTarget, setNewTarget] = useState('100');
@@ -52,11 +56,11 @@ export default function DhikrScreen() {
                 onLongPress={() => d.custom && removeCustom(d.id)}
                 style={[styles.chip, selected && styles.chipActive]}
               >
-                <Text style={[styles.chipText, selected && styles.chipTextActive]}>{d.reading}</Text>
+                <Text style={[styles.chipText, selected && styles.chipTextActive]}>{read(d)}</Text>
               </Pressable>
             );
           })}
-          <Pressable onPress={() => setAdding((v) => !v)} style={styles.chip} accessibilityLabel="Zikir ekle">
+          <Pressable onPress={() => setAdding((v) => !v)} style={styles.chip} accessibilityLabel={t.dhikr.addLabel}>
             <Ionicons name="add" size={18} color={colors.gold} />
           </Pressable>
         </ScrollView>
@@ -66,7 +70,7 @@ export default function DhikrScreen() {
             <TextInput
               value={newName}
               onChangeText={setNewName}
-              placeholder="Zikir adı (ör. Yâ Latîf)"
+              placeholder={t.dhikr.namePh}
               placeholderTextColor={colors.textMuted}
               style={styles.input}
             />
@@ -75,23 +79,23 @@ export default function DhikrScreen() {
                 value={newTarget}
                 onChangeText={setNewTarget}
                 keyboardType="number-pad"
-                placeholder="Hedef"
+                placeholder={t.dhikr.targetPh}
                 placeholderTextColor={colors.textMuted}
                 style={[styles.input, { flex: 1 }]}
               />
               <Pressable style={styles.saveBtn} onPress={saveCustom}>
-                <Text style={styles.saveText}>Ekle</Text>
+                <Text style={styles.saveText}>{t.dhikr.add}</Text>
               </Pressable>
             </View>
-            <Text style={styles.hint}>Eklediğiniz bir zikri silmek için üzerine uzun basın.</Text>
+            <Text style={styles.hint}>{t.dhikr.longPressHint}</Text>
           </View>
         )}
 
         {/* Zikir metni */}
         <View style={styles.textBlock}>
           {!!active.arabic && <Text style={styles.arabic}>{active.arabic}</Text>}
-          <Text style={styles.reading}>{active.reading}</Text>
-          <Text style={styles.meaning}>{active.meaning}</Text>
+          <Text style={styles.reading}>{read(active)}</Text>
+          <Text style={styles.meaning}>{meaning(active)}</Text>
         </View>
 
         {/* Sayaç: dokunarak say */}
@@ -99,24 +103,24 @@ export default function DhikrScreen() {
           onPress={tap}
           style={({ pressed }) => [styles.counter, pressed && styles.counterPressed]}
           accessibilityRole="button"
-          accessibilityLabel={`Say. Şu an ${shown}, hedef ${active.target}`}
+          accessibilityLabel={t.dhikr.countA11y(shown, active.target)}
         >
           <Text style={styles.count}>{shown}</Text>
           <Text style={styles.target}>/ {active.target}</Text>
-          {rounds > 0 && <Text style={styles.rounds}>{rounds}. tur tamamlandı</Text>}
+          {rounds > 0 && <Text style={styles.rounds}>{t.dhikr.roundsDone(rounds)}</Text>}
         </Pressable>
         <View style={styles.progressTrack}>
           <View style={[styles.progressFill, { width: `${progress * 100}%` }]} />
         </View>
 
         <View style={styles.actions}>
-          <Pressable style={styles.actionBtn} onPress={undo} accessibilityLabel="Geri al">
+          <Pressable style={styles.actionBtn} onPress={undo} accessibilityLabel={t.dhikr.undo}>
             <Ionicons name="arrow-undo" size={20} color={colors.text} />
-            <Text style={styles.actionText}>Geri al</Text>
+            <Text style={styles.actionText}>{t.dhikr.undo}</Text>
           </Pressable>
-          <Pressable style={styles.actionBtn} onPress={reset} accessibilityLabel="Sıfırla">
+          <Pressable style={styles.actionBtn} onPress={reset} accessibilityLabel={t.dhikr.reset}>
             <Ionicons name="refresh" size={20} color={colors.text} />
-            <Text style={styles.actionText}>Sıfırla</Text>
+            <Text style={styles.actionText}>{t.dhikr.reset}</Text>
           </Pressable>
         </View>
 
@@ -124,13 +128,13 @@ export default function DhikrScreen() {
         <View style={styles.optionCard}>
           <View style={styles.optionRow}>
             <View style={{ flex: 1 }}>
-              <Text style={styles.optionTitle}>Namaz sonrası tesbihat</Text>
-              <Text style={styles.optionNote}>33 Sübhânallah → 33 Elhamdülillah → 33 Allâhu Ekber, otomatik geçiş</Text>
+              <Text style={styles.optionTitle}>{t.dhikr.tesbihat}</Text>
+              <Text style={styles.optionNote}>{t.dhikr.tesbihatNote}</Text>
             </View>
             <Switch
               value={state.tesbihat}
               onValueChange={(v) => setOption({ tesbihat: v })}
-              trackColor={{ true: colors.gold, false: colors.border }}
+              trackColor={{ true: colors.gold, false: colors.border }} thumbColor={colors.text}
             />
           </View>
           {state.tesbihat && (
@@ -140,18 +144,18 @@ export default function DhikrScreen() {
                 const done = (state.counts[id] ?? 0) >= d.target;
                 return (
                   <Text key={id} style={[styles.step, id === active.id && styles.stepActive, done && styles.stepDone]}>
-                    {i + 1}. {d.reading} {done ? '✓' : ''}
+                    {i + 1}. {read(d)} {done ? '✓' : ''}
                   </Text>
                 );
               })}
             </View>
           )}
           <View style={styles.optionRow}>
-            <Text style={[styles.optionTitle, { flex: 1 }]}>Titreşim</Text>
+            <Text style={[styles.optionTitle, { flex: 1 }]}>{t.dhikr.haptics}</Text>
             <Switch
               value={state.haptics}
               onValueChange={(v) => setOption({ haptics: v })}
-              trackColor={{ true: colors.gold, false: colors.border }}
+              trackColor={{ true: colors.gold, false: colors.border }} thumbColor={colors.text}
             />
           </View>
         </View>
@@ -159,11 +163,11 @@ export default function DhikrScreen() {
         <View style={styles.stats}>
           <View style={styles.stat}>
             <Text style={styles.statValue}>{state.today.date === todayStr() ? state.today.count : 0}</Text>
-            <Text style={styles.statLabel}>Bugün</Text>
+            <Text style={styles.statLabel}>{t.dhikr.today}</Text>
           </View>
           <View style={styles.stat}>
             <Text style={styles.statValue}>{state.allTime}</Text>
-            <Text style={styles.statLabel}>Toplam</Text>
+            <Text style={styles.statLabel}>{t.dhikr.total}</Text>
           </View>
         </View>
       </ScrollView>

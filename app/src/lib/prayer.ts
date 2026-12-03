@@ -29,28 +29,13 @@ export type MethodKey =
 export type HighLatKey = 'auto' | 'middleofthenight' | 'seventhofthenight' | 'twilightangle';
 export type MadhabKey = 'shafi' | 'hanafi';
 
-export const METHODS: { key: MethodKey; label: string; note: string }[] = [
-  { key: 'Turkey', label: 'Diyanet İşleri Başkanlığı', note: 'Türkiye ve Avrupa’daki Türk camileri. Resmî takvimle 1–2 dk fark olabilir.' },
-  { key: 'MuslimWorldLeague', label: 'Dünya İslam Birliği (MWL)', note: 'Avrupa, Uzak Doğu ve pek çok ülkede varsayılan.' },
-  { key: 'MoonsightingCommittee', label: 'Moonsighting Committee', note: 'İngiltere ve yüksek enlemler için önerilir.' },
-  { key: 'NorthAmerica', label: 'ISNA (Kuzey Amerika)', note: 'ABD ve Kanada.' },
-  { key: 'France', label: 'Fransa (UOIF, 12°)', note: 'Fransa’daki birçok cami.' },
-  { key: 'UmmAlQura', label: 'Ümmü’l-Kurâ (Mekke)', note: 'Suudi Arabistan.' },
-  { key: 'Egyptian', label: 'Mısır Genel Araştırma Kurumu', note: 'Mısır, Afrika, Suriye, Lübnan.' },
-  { key: 'Karachi', label: 'Karaçi İslami İlimler Üni.', note: 'Pakistan, Hindistan, Bangladeş, Afganistan.' },
-  { key: 'Singapore', label: 'Singapur / Malezya (JAKIM)', note: 'Singapur, Malezya, Endonezya.' },
-  { key: 'Dubai', label: 'Dubai (BAE)', note: 'Birleşik Arap Emirlikleri.' },
-  { key: 'Qatar', label: 'Katar', note: 'Katar.' },
-  { key: 'Kuwait', label: 'Kuveyt', note: 'Kuveyt.' },
-  { key: 'Tehran', label: 'Tahran Jeofizik Enstitüsü', note: 'İran (Caferî).' },
+// Ayarlar ekranında gösterilen sıra. Yazılar i18n.tsx içinde.
+export const METHOD_KEYS: MethodKey[] = [
+  'Turkey', 'MuslimWorldLeague', 'MoonsightingCommittee', 'NorthAmerica', 'France', 'UmmAlQura',
+  'Egyptian', 'Karachi', 'Singapore', 'Dubai', 'Qatar', 'Kuwait', 'Tehran',
 ];
 
-export const HIGH_LAT_OPTIONS: { key: HighLatKey; label: string; note: string }[] = [
-  { key: 'auto', label: 'Otomatik (önerilen)', note: 'Enleme göre en uygun kural seçilir.' },
-  { key: 'middleofthenight', label: 'Gecenin yarısı', note: 'İmsak ve yatsı gecenin ortasını geçmez.' },
-  { key: 'seventhofthenight', label: 'Gecenin yedide biri', note: 'Kuzey Avrupa’da sık kullanılır.' },
-  { key: 'twilightangle', label: 'Açıya göre oran', note: 'Fecir açısına göre gece oranlanır.' },
-];
+export const HIGH_LAT_KEYS: HighLatKey[] = ['auto', 'middleofthenight', 'seventhofthenight', 'twilightangle'];
 
 // Bulunulan saat dilimine göre önerilen hesaplama yöntemi.
 export function suggestMethod(tz: string): MethodKey {
@@ -83,20 +68,11 @@ function buildParams(method: MethodKey): CalculationParameters {
 
 export type PrayerKey = 'fajr' | 'sunrise' | 'dhuhr' | 'asr' | 'maghrib' | 'isha';
 
-export const PRAYER_NAMES: Record<PrayerKey, string> = {
-  fajr: 'İmsak',
-  sunrise: 'Güneş',
-  dhuhr: 'Öğle',
-  asr: 'İkindi',
-  maghrib: 'Akşam',
-  isha: 'Yatsı',
-};
-
 export const PRAYER_ORDER: PrayerKey[] = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
 
 export type CalcSettings = { method: MethodKey; madhab: MadhabKey; highLat: HighLatKey };
 
-export type DayTimes = { key: PrayerKey; name: string; time: Date }[];
+export type DayTimes = { key: PrayerKey; time: Date }[];
 
 // --- Saat dilimi yardımcıları ---
 
@@ -118,9 +94,9 @@ export function ymdIn(date: Date, tz: string): { y: number; m: number; d: number
   return { y: date.getFullYear(), m: date.getMonth() + 1, d: date.getDate() };
 }
 
-export function formatTime(date: Date, tz: string): string {
+export function formatTime(date: Date, tz: string, locale = 'tr-TR'): string {
   try {
-    return new Intl.DateTimeFormat('tr-TR', {
+    return new Intl.DateTimeFormat(locale, {
       timeZone: tz,
       hour: '2-digit',
       minute: '2-digit',
@@ -131,9 +107,9 @@ export function formatTime(date: Date, tz: string): string {
   }
 }
 
-export function formatLongDate(date: Date, tz: string): string {
+export function formatLongDate(date: Date, tz: string, locale = 'tr-TR'): string {
   try {
-    return new Intl.DateTimeFormat('tr-TR', {
+    return new Intl.DateTimeFormat(locale, {
       timeZone: tz,
       weekday: 'long',
       day: 'numeric',
@@ -145,13 +121,8 @@ export function formatLongDate(date: Date, tz: string): string {
   }
 }
 
-const HIJRI_MONTHS = [
-  'Muharrem', 'Safer', 'Rebîülevvel', 'Rebîülâhir', 'Cemâziyelevvel', 'Cemâziyelâhir',
-  'Recep', 'Şâban', 'Ramazan', 'Şevval', 'Zilkade', 'Zilhicce',
-];
-
 // Hicri tarih (Ümmü'l-Kurâ takvimi). Desteklenmeyen cihazlarda boş döner.
-export function formatHijri(date: Date, tz: string): string {
+export function formatHijri(date: Date, tz: string, months: string[]): string {
   try {
     const parts = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', {
       timeZone: tz,
@@ -163,7 +134,7 @@ export function formatHijri(date: Date, tz: string): string {
     const month = Number(parts.find((p) => p.type === 'month')?.value);
     const year = parts.find((p) => (p.type as string) === 'year' || (p.type as string) === 'relatedYear')?.value;
     if (!day || !month || !year) return '';
-    return `${day} ${HIJRI_MONTHS[month - 1]} ${year.replace(/\D/g, '')}`;
+    return `${day} ${months[month - 1]} ${year.replace(/\D/g, '')}`;
   } catch {
     return '';
   }
@@ -181,7 +152,7 @@ export function computeDay(place: Place, s: CalcSettings, base: Date, dayOffset 
   params.highLatitudeRule = s.highLat === 'auto' ? HighLatitudeRule.recommended(coords) : s.highLat;
   params.polarCircleResolution = PolarCircleResolution.AqrabYaum;
   const pt = new PrayerTimes(coords, date, params);
-  return PRAYER_ORDER.map((key) => ({ key, name: PRAYER_NAMES[key], time: pt[key] }));
+  return PRAYER_ORDER.map((key) => ({ key, time: pt[key] }));
 }
 
 export function currentAndNext(place: Place, s: CalcSettings, now: Date) {

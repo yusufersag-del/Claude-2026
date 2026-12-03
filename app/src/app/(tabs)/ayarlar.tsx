@@ -1,12 +1,23 @@
-// Ayarlar: hesaplama yöntemi, ikindi mezhebi, yüksek enlem kuralı.
+// Ayarlar: dil, bildirimler, konum, hesaplama yöntemi, ikindi, yüksek enlem kuralı.
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
-import { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ReactNode, useEffect, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { HIGH_LAT_OPTIONS, METHODS, suggestMethod } from '@/lib/prayer';
+import { placeCountry, placeName } from '@/lib/cities';
+import { LangSetting, useT } from '@/lib/i18n';
+import {
+  ensurePermission,
+  getLastScheduled,
+  notificationsSupported,
+  onScheduledChange,
+  sendTest,
+} from '@/lib/notifications';
+import { formatLongDate, HIGH_LAT_KEYS, METHOD_KEYS, PRAYER_ORDER, suggestMethod } from '@/lib/prayer';
 import { useSettings } from '@/lib/settings';
 import { colors, radius, space } from '@/lib/theme';
+
+const BEFORE_OPTIONS = [0, 10, 15, 30, 45];
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -19,71 +30,187 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 function Option({ label, note, selected, onPress }: { label: string; note?: string; selected: boolean; onPress: () => void }) {
   return (
-    <Pressable style={styles.option} onPress={onPress} accessibilityRole="radio" accessibilityState={{ selected }}>
+    <Pressable style={styles.row} onPress={onPress} accessibilityRole="radio" accessibilityState={{ selected }}>
       <View style={{ flex: 1 }}>
-        <Text style={[styles.optionLabel, selected && { color: colors.gold }]}>{label}</Text>
-        {note && <Text style={styles.optionNote}>{note}</Text>}
+        <Text style={[styles.label, selected && { color: colors.gold }]}>{label}</Text>
+        {note && <Text style={styles.note}>{note}</Text>}
       </View>
       {selected && <Ionicons name="checkmark-circle" size={22} color={colors.gold} />}
     </Pressable>
   );
 }
 
+function SwitchRow({ label, note, value, onChange }: { label: string; note?: string; value: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <View style={styles.row}>
+      <View style={{ flex: 1 }}>
+        <Text style={styles.label}>{label}</Text>
+        {note && <Text style={styles.note}>{note}</Text>}
+      </View>
+      <Switch value={value} onValueChange={onChange} trackColor={{ true: colors.gold, false: colors.border }} thumbColor={colors.text} accessibilityLabel={label} />
+    </View>
+  );
+}
+
+function NotificationSection() {
+  const { settings, update } = useSettings();
+  const { t } = useT();
+  const { notif } = settings;
+  const [message, setMessage] = useState<string | null>(null);
+  const [until, setUntil] = useState(getLastScheduled());
+  useEffect(() => onScheduledChange(setUntil), []);
+
+  if (!notificationsSupported) {
+    return (
+      <Section title={t.notif.section}>
+        <View style={styles.row}>
+          <Text style={styles.note}>{t.notif.webNote}</Text>
+        </View>
+      </Section>
+    );
+  }
+
+  const setNotif = (patch: Partial<typeof notif>) => update({ notif: { ...notif, ...patch } });
+
+  const toggleEnabled = async (v: boolean) => {
+    setMessage(null);
+    if (v && !(await ensurePermission(t).catch(() => false))) {
+      setMessage(t.notif.denied);
+      return;
+    }
+    setNotif({ enabled: v });
+  };
+
+  const test = async () => {
+    if (!(await ensurePermission(t).catch(() => false))) return setMessage(t.notif.denied);
+    await sendTest(t).catch(() => {});
+    setMessage(t.notif.testSent);
+  };
+
+  return (
+    <Section title={t.notif.section}>
+      <SwitchRow label={t.notif.enable} note={t.notif.enableNote} value={notif.enabled} onChange={toggleEnabled} />
+      {notif.enabled && (
+        <>
+          <Text style={styles.subhead}>{t.notif.perPrayer}</Text>
+          {PRAYER_ORDER.map((key) => (
+            <SwitchRow
+              key={key}
+              label={t.prayers[key]}
+              note={key === 'sunrise' ? t.notif.sunriseNote : undefined}
+              value={notif.prayers[key]}
+              onChange={(v) => setNotif({ prayers: { ...notif.prayers, [key]: v } })}
+            />
+          ))}
+          <Text style={styles.subhead}>{t.notif.before}</Text>
+          <View style={styles.chips}>
+            {BEFORE_OPTIONS.map((m) => {
+              const selected = notif.beforeMin === m;
+              return (
+                <Pressable
+                  key={m}
+                  onPress={() => setNotif({ beforeMin: m })}
+                  style={[styles.chip, selected && styles.chipActive]}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected }}
+                >
+                  <Text style={[styles.chipText, selected && styles.chipTextActive]}>{m === 0 ? t.notif.off : t.notif.minutes(m)}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+          {until && (
+            <View style={styles.row}>
+              <Text style={styles.note}>{t.notif.scheduledUntil(formatLongDate(until, settings.place.tz, t.locale))}</Text>
+            </View>
+          )}
+        </>
+      )}
+      <Pressable style={styles.row} onPress={test} accessibilityRole="button">
+        <Ionicons name="notifications-outline" size={20} color={colors.gold} />
+        <Text style={[styles.label, { flex: 1, color: colors.gold }]}>{t.notif.test}</Text>
+      </Pressable>
+      {message && (
+        <View style={styles.row}>
+          <Text style={styles.note}>{message}</Text>
+        </View>
+      )}
+    </Section>
+  );
+}
+
 export default function SettingsScreen() {
   const { settings, update } = useSettings();
+  const { t, lang } = useT();
   const suggested = suggestMethod(settings.place.tz);
+  const langOptions: { key: LangSetting; label: string }[] = [
+    { key: 'auto', label: t.settings.langAuto },
+    { key: 'tr', label: 'Türkçe' },
+    { key: 'de', label: 'Deutsch' },
+  ];
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView contentContainerStyle={styles.container}>
-        <Text style={styles.title}>Ayarlar</Text>
+        <Text style={styles.title}>{t.settings.title}</Text>
 
-        <Section title="Konum">
+        <Section title={t.settings.language}>
+          {langOptions.map((o) => (
+            <Option key={o.key} label={o.label} selected={settings.lang === o.key} onPress={() => update({ lang: o.key })} />
+          ))}
+        </Section>
+
+        <NotificationSection />
+
+        <Section title={t.settings.location}>
           <Option
-            label={`${settings.place.name}${settings.place.country ? `, ${settings.place.country}` : ''}`}
-            note={settings.placeFromGps ? 'GPS ile belirlendi' : 'Listeden seçildi'}
+            label={`${placeName(settings.place, lang)}${settings.place.country ? `, ${placeCountry(settings.place, lang)}` : ''}`}
+            note={settings.placeFromGps ? t.settings.fromGps : t.settings.fromList}
             selected={false}
             onPress={() => router.push('/konum')}
           />
         </Section>
 
-        <Section title="Hesaplama yöntemi">
-          {METHODS.map((m) => (
+        <Section title={t.settings.method}>
+          {METHOD_KEYS.map((key) => (
             <Option
-              key={m.key}
-              label={m.key === suggested ? `${m.label} · önerilen` : m.label}
-              note={m.note}
-              selected={settings.method === m.key}
-              onPress={() => update({ method: m.key, methodChosenByUser: true })}
+              key={key}
+              label={key === suggested ? `${t.methods[key].label} · ${t.settings.suggested}` : t.methods[key].label}
+              note={t.methods[key].note}
+              selected={settings.method === key}
+              onPress={() => update({ method: key, methodChosenByUser: true })}
             />
           ))}
         </Section>
 
-        <Section title="İkindi vakti">
+        <Section title={t.settings.asr}>
           <Option
-            label="Asr-ı evvel (standart)"
-            note="Gölge, eşyanın bir katı olunca. Diyanet takvimi ve çoğu kurum bunu kullanır."
+            label={t.settings.asrStd}
+            note={t.settings.asrStdNote}
             selected={settings.madhab === 'shafi'}
             onPress={() => update({ madhab: 'shafi' })}
           />
           <Option
-            label="Asr-ı sânî (Hanefî)"
-            note="Gölge, eşyanın iki katı olunca. Hanefî ihtiyatına göre ikindi vakti."
+            label={t.settings.asrHanafi}
+            note={t.settings.asrHanafiNote}
             selected={settings.madhab === 'hanafi'}
             onPress={() => update({ madhab: 'hanafi' })}
           />
         </Section>
 
-        <Section title="Yüksek enlem kuralı">
-          {HIGH_LAT_OPTIONS.map((o) => (
-            <Option key={o.key} label={o.label} note={o.note} selected={settings.highLat === o.key} onPress={() => update({ highLat: o.key })} />
+        <Section title={t.settings.highLat}>
+          {HIGH_LAT_KEYS.map((key) => (
+            <Option
+              key={key}
+              label={t.highLat[key].label}
+              note={t.highLat[key].note}
+              selected={settings.highLat === key}
+              onPress={() => update({ highLat: key })}
+            />
           ))}
         </Section>
 
-        <Text style={styles.footer}>
-          Vakitler, dünyada yaygın kullanılan açık kaynaklı “Adhan” astronomik hesaplama kütüphanesiyle cihazınızda hesaplanır;
-          internet gerekmez. Bulunduğunuz yerdeki caminin takvimiyle birkaç dakikalık fark olabilir.
-        </Text>
+        <Text style={styles.footer}>{t.settings.footer}</Text>
       </ScrollView>
     </SafeAreaView>
   );
@@ -93,9 +220,9 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   container: { padding: space(5), gap: space(5), maxWidth: 560, width: '100%', alignSelf: 'center' },
   title: { color: colors.text, fontSize: 26, fontWeight: '700' },
-  sectionTitle: { color: colors.textMuted, fontSize: 13, textTransform: 'uppercase', letterSpacing: 0.8 },
+  sectionTitle: { color: colors.textMuted, fontSize: 14, fontWeight: '600' },
   card: { backgroundColor: colors.surface, borderRadius: radius.md, overflow: 'hidden' },
-  option: {
+  row: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: space(3),
@@ -104,7 +231,20 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.border,
   },
-  optionLabel: { color: colors.text, fontSize: 16 },
-  optionNote: { color: colors.textMuted, fontSize: 12, marginTop: 2 },
+  label: { color: colors.text, fontSize: 16 },
+  note: { color: colors.textMuted, fontSize: 12, marginTop: 2 },
+  subhead: { color: colors.textMuted, fontSize: 13, paddingHorizontal: space(4), paddingTop: space(4), paddingBottom: space(1) },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space(2), paddingHorizontal: space(4), paddingBottom: space(4), paddingTop: space(1) },
+  chip: {
+    paddingHorizontal: space(4),
+    paddingVertical: space(2),
+    borderRadius: radius.full,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.bg,
+  },
+  chipActive: { backgroundColor: colors.gold, borderColor: colors.gold },
+  chipText: { color: colors.text, fontSize: 14 },
+  chipTextActive: { color: colors.bg, fontWeight: '700' },
   footer: { color: colors.textMuted, fontSize: 12, lineHeight: 18, textAlign: 'center' },
 });

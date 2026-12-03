@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { normalize } from '@/lib/cities';
-import { ECODES, Status, STATUS_LABEL } from '@/lib/ecodes';
+import { ECODES, Status } from '@/lib/ecodes';
+import { useT } from '@/lib/i18n';
 import { colors, radius, space } from '@/lib/theme';
 
 const STATUS_COLOR: Record<Status, string> = {
@@ -14,21 +15,22 @@ const STATUS_COLOR: Record<Status, string> = {
 };
 
 export default function HalalScreen() {
+  const { t, lang } = useT();
   const [query, setQuery] = useState('');
   const q = normalize(query.trim()).replace(/\s/g, '');
   const results = q
     ? ECODES.filter(
-        (e) => normalize(e.code).includes(q) || normalize(e.code).replace('e', '').startsWith(q) || normalize(e.name).replace(/\s/g, '').includes(q),
+        (e) => normalize(e.code).includes(q) || normalize(e.code).replace('e', '').startsWith(q) || [e.tr.name, e.de.name].some((n) => normalize(n).replace(/\s/g, '').includes(q)),
       )
     : ECODES;
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.container}>
-        <Text style={styles.title}>Helal Rehberi</Text>
+        <Text style={styles.title}>{t.halal.title}</Text>
         <View style={styles.banner}>
           <Ionicons name="barcode-outline" size={22} color={colors.gold} />
-          <Text style={styles.bannerText}>Barkod tarama ve içindekiler fotoğrafı analizi yakında. Şimdilik katkı maddelerini (E-kodları) sorgulayabilirsiniz.</Text>
+          <Text style={styles.bannerText}>{t.halal.banner}</Text>
         </View>
 
         <View style={styles.search}>
@@ -36,7 +38,7 @@ export default function HalalScreen() {
           <TextInput
             value={query}
             onChangeText={setQuery}
-            placeholder="E-kodu veya isim (ör. E471, jelatin)"
+            placeholder={t.halal.search}
             placeholderTextColor={colors.textMuted}
             style={styles.input}
             autoCapitalize="characters"
@@ -54,21 +56,19 @@ export default function HalalScreen() {
               <View style={styles.cardHead}>
                 <Text style={styles.code}>{item.code}</Text>
                 <Text style={styles.name} numberOfLines={1}>
-                  {item.name}
+                  {item[lang].name}
                 </Text>
                 <View style={[styles.badge, { backgroundColor: STATUS_COLOR[item.status] }]}>
-                  <Text style={styles.badgeText}>{STATUS_LABEL[item.status]}</Text>
+                  <Text style={styles.badgeText}>{t.halal.status[item.status]}</Text>
                 </View>
               </View>
-              <Text style={styles.source}>Kaynak: {item.source}</Text>
-              <Text style={styles.why}>{item.why}</Text>
+              <Text style={styles.source}>{t.halal.source}: {item[lang].source}</Text>
+              <Text style={styles.why}>{item[lang].why}</Text>
             </View>
           )}
-          ListEmptyComponent={<Text style={styles.empty}>Bu kod henüz veritabanımızda yok.</Text>}
+          ListEmptyComponent={<Text style={styles.empty}>{t.halal.empty}</Text>}
           ListFooterComponent={
-            <Text style={styles.disclaimer}>
-              Bilgiler genel amaçlıdır ve ön sürümdür. Kesin hüküm için ürünün helal sertifikasına bakınız.
-            </Text>
+            <Text style={styles.disclaimer}>{t.halal.disclaimer}</Text>
           }
         />
       </View>

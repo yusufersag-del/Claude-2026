@@ -1,25 +1,27 @@
 // Zikirmatik verileri ve kayıtları.
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, ReactNode, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, ReactNode, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 export type Dhikr = {
   id: string;
   arabic: string;
   reading: string; // Türkçe okunuşu
+  readingDe?: string; // Almanca arayüzde gösterilen okunuş
   meaning: string;
+  meaningDe?: string;
   target: number;
   custom?: boolean;
 };
 
 export const PRESETS: Dhikr[] = [
-  { id: 'subhanallah', arabic: 'سُبْحَانَ اللّٰهِ', reading: 'Sübhânallah', meaning: 'Allah her türlü eksiklikten uzaktır.', target: 33 },
-  { id: 'elhamdulillah', arabic: 'اَلْحَمْدُ لِلّٰهِ', reading: 'Elhamdülillah', meaning: 'Hamd Allah’a mahsustur.', target: 33 },
-  { id: 'allahuekber', arabic: 'اَللّٰهُ اَكْبَرُ', reading: 'Allâhu Ekber', meaning: 'Allah en büyüktür.', target: 33 },
-  { id: 'tevhid', arabic: 'لَا اِلٰهَ اِلَّا اللّٰهُ', reading: 'Lâ ilâhe illallah', meaning: 'Allah’tan başka ilah yoktur.', target: 100 },
-  { id: 'estagfirullah', arabic: 'اَسْتَغْفِرُ اللّٰهَ', reading: 'Estağfirullah', meaning: 'Allah’tan bağışlanma dilerim.', target: 100 },
-  { id: 'salavat', arabic: 'اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ', reading: 'Allâhümme salli alâ Muhammed', meaning: 'Allah’ım, Muhammed’e salât eyle.', target: 100 },
-  { id: 'hasbunallah', arabic: 'حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ', reading: 'Hasbünallâhu ve ni‘mel vekîl', meaning: 'Allah bize yeter, O ne güzel vekildir.', target: 100 },
-  { id: 'lahavle', arabic: 'لَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ', reading: 'Lâ havle ve lâ kuvvete illâ billâh', meaning: 'Güç ve kuvvet ancak Allah’tandır.', target: 100 },
+  { id: 'subhanallah', arabic: 'سُبْحَانَ اللّٰهِ', reading: 'Sübhânallah', readingDe: 'Subhānallāh', meaning: 'Allah her türlü eksiklikten uzaktır.', meaningDe: 'Gepriesen sei Allah, frei von jedem Makel.', target: 33 },
+  { id: 'elhamdulillah', arabic: 'اَلْحَمْدُ لِلّٰهِ', reading: 'Elhamdülillah', readingDe: 'Alhamdulillāh', meaning: 'Hamd Allah’a mahsustur.', meaningDe: 'Alles Lob gebührt Allah.', target: 33 },
+  { id: 'allahuekber', arabic: 'اَللّٰهُ اَكْبَرُ', reading: 'Allâhu Ekber', readingDe: 'Allāhu akbar', meaning: 'Allah en büyüktür.', meaningDe: 'Allah ist der Größte.', target: 33 },
+  { id: 'tevhid', arabic: 'لَا اِلٰهَ اِلَّا اللّٰهُ', reading: 'Lâ ilâhe illallah', readingDe: 'Lā ilāha illallāh', meaning: 'Allah’tan başka ilah yoktur.', meaningDe: 'Es gibt keinen Gott außer Allah.', target: 100 },
+  { id: 'estagfirullah', arabic: 'اَسْتَغْفِرُ اللّٰهَ', reading: 'Estağfirullah', readingDe: 'Astaghfirullāh', meaning: 'Allah’tan bağışlanma dilerim.', meaningDe: 'Ich bitte Allah um Vergebung.', target: 100 },
+  { id: 'salavat', arabic: 'اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ', reading: 'Allâhümme salli alâ Muhammed', readingDe: 'Allāhumma salli ʿalā Muhammad', meaning: 'Allah’ım, Muhammed’e salât eyle.', meaningDe: 'O Allah, segne Muhammad.', target: 100 },
+  { id: 'hasbunallah', arabic: 'حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ', reading: 'Hasbünallâhu ve ni‘mel vekîl', readingDe: 'Hasbunallāhu wa niʿmal-wakīl', meaning: 'Allah bize yeter, O ne güzel vekildir.', meaningDe: 'Allah genügt uns, und Er ist der beste Sachwalter.', target: 100 },
+  { id: 'lahavle', arabic: 'لَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ', reading: 'Lâ havle ve lâ kuvvete illâ billâh', readingDe: 'Lā hawla wa lā quwwata illā billāh', meaning: 'Güç ve kuvvet ancak Allah’tandır.', meaningDe: 'Es gibt keine Macht und Kraft außer bei Allah.', target: 100 },
 ];
 
 // Namaz sonrası tesbihat sırası.
@@ -95,7 +97,9 @@ export function DhikrProvider({ children }: { children: ReactNode }) {
 
   // Çok hızlı dokunuşlarda doğru saymak için en güncel durumu bir ref'te de tutuyoruz.
   const stateRef = useRef(state);
-  stateRef.current = state;
+  useLayoutEffect(() => {
+    stateRef.current = state;
+  }, [state]);
 
   const increment = (): 'tick' | 'target' => {
     const s = stateRef.current;
@@ -150,7 +154,7 @@ export function DhikrProvider({ children }: { children: ReactNode }) {
   const addCustom = (reading: string, target: number) =>
     setState((s) => {
       const id = `custom-${Date.now()}`;
-      const d: Dhikr = { id, arabic: '', reading, meaning: 'Kendi eklediğiniz zikir', target, custom: true };
+      const d: Dhikr = { id, arabic: '', reading, meaning: '', target, custom: true };
       return { ...s, custom: [...s.custom, d], activeId: id, tesbihat: false };
     });
 

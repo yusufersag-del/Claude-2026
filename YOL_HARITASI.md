@@ -6,7 +6,7 @@ Bu belge, hiç kod bilmeyen biri için uygulamanın **nerede olduğunu**, **sizi
 
 ---
 
-## 1. Şu an elimizde ne var? (Aşama 1 — tamamlandı)
+## 1. Şu an elimizde ne var? (Aşama 1 ve 2a tamamlandı)
 
 | Ekran | Ne yapıyor |
 |---|---|
@@ -14,7 +14,9 @@ Bu belge, hiç kod bilmeyen biri için uygulamanın **nerede olduğunu**, **sizi
 | **Zikirmatik** | 8 hazır zikir (Arapça + okunuş + anlam), kendi zikrinizi ekleme, titreşim, namaz sonrası tesbihat modu, günlük ve toplam sayaç |
 | **Helal** | E-kodu sorgulama (ön sürüm, 23 katkı maddesi). Barkod tarama sonraki aşamada. |
 | **Ayarlar** | 13 hesaplama yöntemi (Diyanet, MWL, ISNA, Ümmü'l-Kurâ, Moonsighting, JAKIM...), ikindi (asr-ı evvel / asr-ı sânî), yüksek enlem kuralı |
-| **Konum** | GPS ile otomatik veya 60+ şehir listesinden seçim |
+| **Konum** | GPS ile otomatik veya 100'e yakın şehirden seçim (Almanya'dan 44 şehir) |
+| **Bildirimler** | Her vakit için bildirim, vakit başına aç/kapa, 10/15/30/45 dk önceden hatırlatma, deneme bildirimi |
+| **Dil** | Türkçe ve Almanca. Telefon diline göre otomatik seçilir, Ayarlar'dan değiştirilebilir. |
 
 Önemli özellikler:
 - Vakitler **internet olmadan**, telefonun içinde hesaplanır.
@@ -45,7 +47,7 @@ Kod `app/` klasöründe. Teknoloji: **React Native + Expo**. Tek bir kod hem iPh
 ### Adım 3 — Karar vermeniz gerekenler
 - [ ] Kalıcı uygulama adı (mağazada başka bir uygulamada kullanılmamış olmalı)
 - [ ] Logo ve renkler (hazırlatmak için yaklaşık 50-300 $ ya da birlikte tasarlarız)
-- [ ] İlk hedef ülke ve dil (öneri: **Almanya + Türkçe/Almanca**)
+- [x] İlk hedef ülke ve dil: **Almanya + Türkçe/Almanca**
 - [ ] Helal hükümlerini onaylayacak **1-2 ilahiyatçı danışman**
 - [ ] Gizlilik politikası için bir web sayfası (ben hazırlarım, siz yayınlarsınız)
 
@@ -56,7 +58,8 @@ Kod `app/` klasöründe. Teknoloji: **React Native + Expo**. Tek bir kod hem iPh
 | Aşama | İçerik | Tahmini süre |
 |---|---|---|
 | ✅ **1. Temel** | Vakitler, zikirmatik, ayarlar, E-kodu ön sürümü | Tamamlandı |
-| **2. Bildirimler ve kıble** | Ezan / vakit bildirimleri, pusulalı kıble göstergesi, ana ekran widget'ı | 2-3 hafta |
+| ✅ **2a. Bildirimler + Almanca** | Vakit bildirimleri, önceden hatırlatma, Türkçe/Almanca arayüz | Tamamlandı |
+| **2b. Kıble ve widget** | Pusulalı kıble göstergesi, ana ekran widget'ı, ezan sesi seçenekleri | 2 hafta |
 | **3. Helal çekirdeği** | Barkod tarama (Open Food Facts + kendi veritabanımız), 🟢🟡🔴 sonuç ekranı, "Neden?" açıklaması, mezhep ayarı | 4-6 hafta |
 | **4. Akıllı analiz** | İçindekiler fotoğrafı → yazı tanıma (OCR) → otomatik analiz, kullanıcıların eksik ürün bildirmesi | 3-4 hafta |
 | **5. Mağazaya çıkış (MVP)** | Simge, ekran görüntüleri, mağaza metinleri, gizlilik politikası, kapalı test, yayın | 2-3 hafta |
@@ -92,6 +95,12 @@ Kod `app/` klasöründe. Teknoloji: **React Native + Expo**. Tek bir kod hem iPh
 
 ---
 
+### Bildirimler hakkında bilinmesi gerekenler
+- Bildirimler telefonun içinde planlanır; sunucu veya internet gerekmez.
+- iPhone aynı anda en fazla 64 planlı bildirime izin verir. Bu yüzden önümüzdeki yaklaşık 6-8 günü planlıyoruz. **Uygulama her açıldığında liste otomatik uzar.** Kullanıcı uygulamayı uzun süre açmazsa son bildirim "uygulamayı bir kez açın" hatırlatması olur.
+- Android'de bazı marka telefonlar (Xiaomi, Huawei, Samsung'un pil tasarrufu modu) bildirimleri birkaç dakika geciktirebilir. Ezan sesi ve tam zamanlı bildirim için ileride ayrı bir çözüm (sunucudan push bildirimi) değerlendirilebilir.
+- Telefonda deneme: Ayarlar > Bildirimler > "Deneme bildirimi gönder".
+
 ## 5. Teknik notlar (meraklısına)
 
 ```
@@ -106,6 +115,9 @@ app/
   src/lib/ecodes.ts           ← E-kodu veritabanı
   src/lib/cities.ts           ← Şehir listesi
   src/lib/theme.ts            ← Renkler
+  src/lib/strings.ts          ← Tüm Türkçe ve Almanca metinler
+  src/lib/notifications.ts    ← Bildirim izni ve planlama
+  src/lib/notificationPlan.ts ← Hangi bildirim ne zaman (hesap)
 ```
 
 Komutlar (`app` klasöründe):

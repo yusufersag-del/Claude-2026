@@ -43,6 +43,13 @@
         {
           "locationWhenInUsePermission": "Namaz vakitlerini ve kıble yönünü bulunduğunuz yere göre hesaplamak için konumunuz kullanılır."
         }
+      ],
+      "expo-localization",
+      [
+        "expo-notifications",
+        {
+          "color": "#D9B45A"
+        }
       ]
     ],
     "scheme": "helalpusula",
