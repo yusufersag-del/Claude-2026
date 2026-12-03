@@ -57,6 +57,11 @@
       "typedRoutes": true
     },
     "backgroundColor": "#0B2A20",
-    "owner": "helalpusula"
+    "owner": "helalpusulas-team",
+    "extra": {
+      "eas": {
+        "projectId": "4c3c5bbc-9760-449d-ad33-be18880da3c4"
+      }
+    }
   }
 }
