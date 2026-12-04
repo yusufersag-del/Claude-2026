@@ -1,8 +1,8 @@
 // Ürün sonucu: barkodla (Open Food Facts) veya yazılan içindekiler metniyle helal analizi.
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { VERDICT_COLOR, VERDICT_ICON } from '@/components/verdict';
 import { analyze, Analysis, Finding } from '@/lib/halalEngine';
 import { useT } from '@/lib/i18n';
@@ -25,6 +25,37 @@ function FindingRow({ f }: { f: Finding }) {
         <Text style={styles.findingText}>{f.reason[lang]}</Text>
         <Text style={styles.muted}>{t.halal.found(f.match)}</Text>
       </View>
+    </View>
+  );
+}
+
+function IngredientEntry({ onAnalyze }: { onAnalyze: (text: string) => void }) {
+  const { t } = useT();
+  const [text, setText] = useState('');
+  return (
+    <View style={[styles.card, { gap: space(3) }]}>
+      <Text style={styles.title}>{t.halal.enterTitle}</Text>
+      <View style={styles.hintBox}>
+        <Ionicons name="scan-outline" size={20} color={colors.gold} />
+        <Text style={[styles.muted, { flex: 1, color: colors.text }]}>{t.halal.ocrHint}</Text>
+      </View>
+      <TextInput
+        value={text}
+        onChangeText={setText}
+        placeholder={t.halal.pastePh}
+        placeholderTextColor={colors.textMuted}
+        style={styles.textArea}
+        multiline
+        textAlignVertical="top"
+      />
+      <Pressable
+        style={[styles.primaryBtn, { alignSelf: 'stretch', alignItems: 'center' }, !text.trim() && { opacity: 0.5 }]}
+        disabled={!text.trim()}
+        onPress={() => onAnalyze(text.trim())}
+        accessibilityRole="button"
+      >
+        <Text style={styles.primaryText}>{t.halal.analyze}</Text>
+      </Pressable>
     </View>
   );
 }
@@ -65,7 +96,28 @@ export default function ProductScreen() {
     setAttempt((n) => n + 1);
   };
 
-  const current: State = manual ? { kind: 'ready', analysis: manual, text: manualText ?? '' } : state;
+  // Veritabanında içindekiler yoksa kullanıcının yazdığı (veya kameradan taradığı) metin.
+  const [typed, setTyped] = useState<string | null>(null);
+  const baseProduct = state.kind === 'ready' ? state.product : undefined;
+  const typedResult = useMemo(
+    () => (typed ? analyze({ ingredientsText: typed, labels: baseProduct?.labels }) : null),
+    [typed, baseProduct],
+  );
+  const onTyped = (text: string) => {
+    setTyped(text);
+    if (code) {
+      const a = analyze({ ingredientsText: text, labels: baseProduct?.labels });
+      addScan({ code, name: baseProduct?.name ?? '', brand: baseProduct?.brand ?? '', verdict: a.verdict, at: Date.now() });
+    }
+  };
+
+  const current: State = manual
+    ? { kind: 'ready', analysis: manual, text: manualText ?? '' }
+    : typedResult
+      ? { kind: 'ready', product: baseProduct, analysis: typedResult, text: typed ?? '' }
+      : state;
+  const needsEntry =
+    !typedResult && !manual && (state.kind === 'notFound' || (state.kind === 'ready' && state.analysis.verdict === 'unknown'));
 
   return (
     <>
@@ -84,15 +136,15 @@ export default function ProductScreen() {
             <Text style={styles.title}>{current.kind === 'error' ? t.halal.networkError : t.halal.notFound}</Text>
             {current.kind === 'notFound' && <Text style={[styles.muted, { textAlign: 'center' }]}>{t.halal.notFoundHint}</Text>}
             <Text style={styles.muted}>{code}</Text>
-            <Pressable
-              style={styles.primaryBtn}
-              onPress={() => (current.kind === 'error' ? retry() : router.back())}
-              accessibilityRole="button"
-            >
-              <Text style={styles.primaryText}>{current.kind === 'error' ? t.halal.retry : t.halal.writeIngredients}</Text>
-            </Pressable>
+            {current.kind === 'error' && (
+              <Pressable style={styles.primaryBtn} onPress={retry} accessibilityRole="button">
+                <Text style={styles.primaryText}>{t.halal.retry}</Text>
+              </Pressable>
+            )}
           </View>
         )}
+
+        {needsEntry && state.kind === 'notFound' && <IngredientEntry onAnalyze={onTyped} />}
 
         {current.kind === 'ready' && (
           <>
@@ -134,6 +186,8 @@ export default function ProductScreen() {
                 )}
               </View>
             </View>
+
+            {needsEntry && <IngredientEntry onAnalyze={onTyped} />}
 
             {current.analysis.findings.length > 0 && (
               <View style={{ gap: space(2) }}>
@@ -212,6 +266,8 @@ const styles = StyleSheet.create({
   findingRow: { flexDirection: 'row', gap: space(3), alignItems: 'flex-start' },
   findingText: { color: colors.text, fontSize: 15, lineHeight: 21 },
   ingredients: { color: colors.text, fontSize: 14, lineHeight: 21 },
+  hintBox: { flexDirection: 'row', gap: space(2), backgroundColor: colors.goldSoft, borderRadius: radius.sm, padding: space(3) },
+  textArea: { minHeight: 120, color: colors.text, fontSize: 15, backgroundColor: colors.bg, borderRadius: radius.md, padding: space(3) },
   primaryBtn: { backgroundColor: colors.gold, borderRadius: radius.full, paddingVertical: space(3), paddingHorizontal: space(6) },
   primaryText: { color: colors.bg, fontWeight: '800', fontSize: 16 },
   footer: { color: colors.textMuted, fontSize: 12, lineHeight: 18, textAlign: 'center' },
