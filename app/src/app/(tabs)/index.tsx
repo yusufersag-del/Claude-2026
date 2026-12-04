@@ -124,11 +124,15 @@ export default function PrayerTimesScreen() {
         </View>
 
         <View style={styles.infoRow}>
-          <View style={styles.infoCard}>
-            <Ionicons name="compass-outline" size={20} color={colors.gold} />
+          <Pressable style={[styles.infoCard, styles.qiblaCard]} onPress={() => router.push('/kible')} accessibilityRole="button">
+            <Ionicons name="compass" size={26} color={colors.gold} />
             <Text style={styles.infoValue}>{Math.round(qibla)}°</Text>
             <Text style={styles.infoLabel}>{t.times.qibla}</Text>
-          </View>
+            <View style={styles.qiblaOpen}>
+              <Text style={styles.qiblaOpenText}>{t.qibla.open}</Text>
+              <Ionicons name="chevron-forward" size={14} color={colors.bg} />
+            </View>
+          </Pressable>
           <Pressable style={styles.infoCard} onPress={() => router.push('/ayarlar')}>
             <Ionicons name="calculator-outline" size={20} color={colors.gold} />
             <Text style={styles.infoValue} numberOfLines={2}>
@@ -196,4 +200,17 @@ const styles = StyleSheet.create({
   infoCard: { flex: 1, backgroundColor: colors.surface, borderRadius: radius.md, padding: space(4), gap: space(1) },
   infoValue: { color: colors.text, fontSize: 16, fontWeight: '700' },
   infoLabel: { color: colors.textMuted, fontSize: 12 },
+  qiblaCard: { borderWidth: 1, borderColor: colors.gold },
+  qiblaOpen: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 2,
+    backgroundColor: colors.gold,
+    borderRadius: radius.full,
+    paddingHorizontal: space(3),
+    paddingVertical: space(1),
+    marginTop: space(1),
+  },
+  qiblaOpenText: { color: colors.bg, fontSize: 12, fontWeight: '800' },
 });

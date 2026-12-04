@@ -12,7 +12,8 @@ Bu belge, hiç kod bilmeyen biri için uygulamanın **nerede olduğunu**, **sizi
 |---|---|
 | **Vakitler** | Seçilen şehir için 6 vakit, sıradaki vakte geri sayım, Hicri tarih, kıble açısı, önceki/sonraki gün |
 | **Zikirmatik** | 8 hazır zikir (Arapça + okunuş + anlam), kendi zikrinizi ekleme, titreşim, namaz sonrası tesbihat modu, günlük ve toplam sayaç |
-| **Helal** | E-kodu sorgulama (ön sürüm, 23 katkı maddesi). Barkod tarama sonraki aşamada. |
+| **Helal** | Barkod tarama (kamera), barkod numarasıyla sorgu, içindekiler yazısını yapıştırıp analiz, son sorgulananlar, E-kodu rehberi. Ürün bilgisi Open Food Facts'ten gelir; karar telefonda verilir (🟢 helal / 🟡 şüpheli / 🔴 haram + "Neden?"). |
+| **Kıble pusulası** | Telefonun pusulasıyla dönen kadran, Kâbe işareti, kıbleye dönünce titreşim, Kâbe'ye uzaklık |
 | **Ayarlar** | 13 hesaplama yöntemi (Diyanet, MWL, ISNA, Ümmü'l-Kurâ, Moonsighting, JAKIM...), ikindi (asr-ı evvel / asr-ı sânî), yüksek enlem kuralı |
 | **Konum** | GPS ile otomatik veya 100'e yakın şehirden seçim (Almanya'dan 44 şehir) |
 | **Bildirimler** | Her vakit için bildirim, vakit başına aç/kapa, 10/15/30/45 dk önceden hatırlatma, deneme bildirimi |

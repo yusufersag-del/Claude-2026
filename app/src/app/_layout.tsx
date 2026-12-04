@@ -20,6 +20,9 @@ function AppStack() {
     >
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="konum" options={{ title: t.location.title, presentation: 'modal' }} />
+      <Stack.Screen name="kible" options={{ title: t.qibla.title }} />
+      <Stack.Screen name="tara" options={{ title: t.halal.scan, presentation: 'modal' }} />
+      <Stack.Screen name="urun" options={{ title: t.halal.resultTitle }} />
     </Stack>
   );
 }

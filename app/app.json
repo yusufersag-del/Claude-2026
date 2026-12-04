@@ -50,6 +50,13 @@
         {
           "color": "#D9B45A"
         }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Ürün barkodunu okuyup helal durumunu göstermek için kamera kullanılır.",
+          "recordAudioAndroid": false
+        }
       ]
     ],
     "scheme": "helalpusula",
