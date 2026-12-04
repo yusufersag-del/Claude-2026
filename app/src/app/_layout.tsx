@@ -16,6 +16,7 @@ function AppStack() {
         headerStyle: { backgroundColor: colors.bg },
         headerTintColor: colors.text,
         contentStyle: { backgroundColor: colors.bg },
+        headerBackButtonDisplayMode: 'minimal',
       }}
     >
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
