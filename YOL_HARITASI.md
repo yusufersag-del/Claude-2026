@@ -49,7 +49,7 @@ Kod `app/` klasöründe. Teknoloji: **React Native + Expo**. Tek bir kod hem iPh
 
 ### Adım 3 — Karar vermeniz gerekenler
 - [x] Kalıcı uygulama adı: **Halalyst**
-- [ ] Logo ve renkler (hazırlatmak için yaklaşık 50-300 $ ya da birlikte tasarlarız)
+- [x] Logo: Yön C2 (altın sekiz köşeli yıldız + yeşil onay)
 - [x] İlk hedef ülke ve dil: **Almanya + Türkçe/Almanca**
 - [ ] Helal hükümlerini onaylayacak **1-2 ilahiyatçı danışman**
 - [ ] Gizlilik politikası için bir web sayfası (ben hazırlarım, siz yayınlarsınız)

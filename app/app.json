@@ -12,7 +12,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#0F3D2E",
+        "backgroundColor": "#0B2A20",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -56,6 +56,15 @@
         {
           "cameraPermission": "Ürün barkodunu okuyup helal durumunu göstermek için kamera kullanılır.",
           "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "backgroundColor": "#0B2A20",
+          "resizeMode": "contain"
         }
       ]
     ],
