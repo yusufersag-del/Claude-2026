@@ -1,0 +1,11 @@
+{
+  // gethalalyst.com web sitesi. Yayın: node scripts/build-site-worker.mjs && npx wrangler deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "halalyst-site",
+  "main": "dist-site/worker.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "gethalalyst.com", "custom_domain": true },
+    { "pattern": "www.gethalalyst.com", "custom_domain": true }
+  ]
+}
