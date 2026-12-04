@@ -188,10 +188,26 @@ const RULES: Rule[] = [
 const EXTRA_DOUBTFUL = [
   'e430', 'e431', 'e432', 'e433', 'e434', 'e435', 'e436', 'e470b', 'e472a', 'e472b', 'e472c', 'e472d', 'e472f',
   'e473', 'e474', 'e475', 'e476', 'e477', 'e478', 'e479b', 'e482', 'e483', 'e491', 'e492', 'e493', 'e494', 'e495',
-  'e570', 'e572', 'e627', 'e640', 'e921', 'e966', 'e1518',
+  'e570', 'e572', 'e627', 'e640', 'e921', 'e1518',
 ];
 const ALCOHOL_CODES = new Set(['e1510']);
 const INSECT_CODES = new Set(['e120', 'e904']);
+
+// Yağ asidi kaynaklı olmayan şüpheli kodlar için özel açıklamalar.
+const SPECIAL_REASONS: Record<string, L10n> = {
+  e627: {
+    tr: 'E627 Disodyum guanilat (çeşni artırıcı): et veya balıktan da üretilebilir; çoğunlukla mayalanmayla üretilir.',
+    de: 'E627 Dinatriumguanylat (Geschmacksverstärker): kann aus Fleisch oder Fisch stammen, meist aber durch Fermentation.',
+  },
+  e640: {
+    tr: 'E640 Glisin: jelatinden elde edilebilir.',
+    de: 'E640 Glycin: kann aus Gelatine gewonnen werden.',
+  },
+  e921: {
+    tr: 'E921 L-sistin: tüy veya kıldan üretilebilir.',
+    de: 'E921 L-Cystin: kann aus Federn oder Haaren gewonnen werden.',
+  },
+};
 
 const ECODE_MAP = new Map(ECODES.map((e) => [e.code.toLowerCase(), e]));
 
@@ -209,6 +225,10 @@ function codeFinding(code: string): Finding | null {
       match: `${known.code} (${known.tr.name})`,
       reason: { tr: `${known.code} ${known.tr.name}: ${known.tr.why}`, de: `${known.code} ${known.de.name}: ${known.de.why}` },
     };
+  }
+  const special = SPECIAL_REASONS[key];
+  if (special) {
+    return { id: `code:${key}`, status: 'supheli', kind, match: label, reason: special };
   }
   if (EXTRA_DOUBTFUL.includes(key)) {
     return {

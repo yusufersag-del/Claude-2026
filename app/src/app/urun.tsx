@@ -153,13 +153,13 @@ export default function ProductScreen() {
                 {current.product.image ? (
                   <Image source={{ uri: current.product.image }} style={styles.image} resizeMode="contain" />
                 ) : (
-                  <View style={[styles.image, styles.center]}>
+                  <View style={[styles.image, styles.imagePlaceholder]}>
                     <Ionicons name="cube-outline" size={28} color={colors.textMuted} />
                   </View>
                 )}
                 <View style={{ flex: 1 }}>
                   <Text style={styles.title} numberOfLines={3}>
-                    {current.product.name || current.product.code}
+                    {current.product.name || t.halal.unnamed}
                   </Text>
                   {!!current.product.brand && <Text style={styles.muted}>{current.product.brand}</Text>}
                   <Text style={styles.muted}>{current.product.code}</Text>
@@ -240,6 +240,7 @@ const styles = StyleSheet.create({
   card: { backgroundColor: colors.surface, borderRadius: radius.md, padding: space(4), gap: space(3) },
   productRow: { flexDirection: 'row', gap: space(4), alignItems: 'center' },
   image: { width: 84, height: 84, borderRadius: radius.sm, backgroundColor: colors.text, paddingVertical: 0 },
+  imagePlaceholder: { backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
   title: { color: colors.text, fontSize: 18, fontWeight: '700' },
   muted: { color: colors.textMuted, fontSize: 13 },
   verdict: {
