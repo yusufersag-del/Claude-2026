@@ -87,7 +87,7 @@ export default function PrayerTimesScreen() {
         {/* Sıradaki vakit kartı */}
         <View style={styles.hero}>
           <Text style={styles.heroLabel}>{t.times.untilNext(nextName)}</Text>
-          <Text style={styles.countdown} accessibilityLabel={t.times.remaining(countdown)}>
+          <Text style={styles.countdown} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2} accessibilityLabel={t.times.remaining(countdown)}>
             {countdown}
           </Text>
           <Text style={styles.heroSub}>{t.times.nextAt(nextName, fmt(live.next.time), t.prayers[live.current.key])}</Text>

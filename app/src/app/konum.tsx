@@ -44,7 +44,7 @@ export default function LocationScreen() {
       try {
         const [addr] = await Location.reverseGeocodeAsync({ latitude: lat, longitude: lng });
         if (addr) {
-          name = addr.city || addr.subregion || addr.region || name;
+          name = addr.city || addr.district || addr.region || name;
           country = addr.country || '';
         }
       } catch {
