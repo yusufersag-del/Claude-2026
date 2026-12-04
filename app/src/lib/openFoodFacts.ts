@@ -52,7 +52,7 @@ export function cleanBarcode(input: string): string | null {
 
 export async function fetchProduct(code: string, lang: Lang): Promise<Product> {
   const url = `https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=${FIELDS}`;
-  const res = await fetch(url, { headers: { 'User-Agent': 'HelalPusula/0.1 (mobile app)' } });
+  const res = await fetch(url, { headers: { 'User-Agent': 'Halalyst/0.1 (mobile app)' } });
   if (res.status === 404) throw new NotFoundError(code);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const json = (await res.json()) as { status?: number; product?: Raw };

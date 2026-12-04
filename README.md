@@ -1,4 +1,4 @@
-# Helal Pusula
+# Halalyst
 
 Helal gıda rehberi, namaz vakitleri ve zikirmatik uygulaması (iOS + Android, Expo / React Native).
 

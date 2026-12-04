@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  body { margin:0; background:#F4EFE3; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:#0B2A20; }
+  .wrap { display:flex; gap:28px; padding:32px; }
+  .card { background:#fff; border-radius:24px; padding:28px 24px; width:300px; display:flex; flex-direction:column; align-items:center; gap:16px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  .tag { font-size:13px; font-weight:800; letter-spacing:.08em; color:#8a6d22; }
+  h2 { margin:0; font-size:22px; }
+  p { margin:0; font-size:14px; line-height:1.45; text-align:center; color:#3d554b; }
+  .word { font-size:34px; font-weight:800; letter-spacing:-.5px; color:#0B2A20; }
+  .word b { color:#B8922F; font-weight:800; }
+  .row { display:flex; gap:14px; align-items:center; }
+  .dark { background:#0B2A20; border-radius:14px; padding:10px 16px; display:flex; gap:10px; align-items:center; }
+  .dark .word { color:#F4EFE3; font-size:22px; }
+  .dark .word b { color:#D9B45A; }
+</style></head><body><div class="wrap">
+
+<!-- A: Pusula + hilal -->
+<div class="card">
+  <div class="tag">YÖN A</div><h2>Pusula & Hilal</h2>
+  <svg width="200" height="200" viewBox="0 0 200 200">
+    <defs><mask id="cres"><rect width="200" height="200" fill="#fff"/><circle cx="118" cy="88" r="56" fill="#000"/></mask></defs>
+    <rect width="200" height="200" rx="44" fill="#0B2A20"/>
+    <circle cx="100" cy="100" r="70" fill="none" stroke="#D9B45A" stroke-width="5"/>
+    <g stroke="#D9B45A" stroke-width="5" stroke-linecap="round">
+      <line x1="100" y1="22" x2="100" y2="34"/><line x1="100" y1="166" x2="100" y2="178"/>
+      <line x1="22" y1="100" x2="34" y2="100"/><line x1="166" y1="100" x2="178" y2="100"/>
+    </g>
+    <circle cx="100" cy="100" r="54" fill="#D9B45A" mask="url(#cres)"/>
+    <path d="M80 104 L96 120 L134 70" fill="none" stroke="#F4EFE3" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M134 70 L146 50 L126 62 Z" fill="#F4EFE3"/>
+  </svg>
+  <div class="row">
+    <svg width="56" height="56" viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="#0B2A20"/><circle cx="100" cy="100" r="70" fill="none" stroke="#D9B45A" stroke-width="8"/><circle cx="100" cy="100" r="54" fill="#D9B45A" mask="url(#cres)"/><path d="M80 104 L96 120 L134 70" fill="none" stroke="#F4EFE3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="word">Halal<b>yst</b></div>
+  </div>
+  <p>Kıbleyi gösteren pusula, hilal ve "onaylandı" işareti. "Helal Pusula" fikrini yaşatır; namaz ve helal tarafını eşit anlatır.</p>
+</div>
+
+<!-- B: Büyüteç -->
+<div class="card">
+  <div class="tag">YÖN B</div><h2>Analiz Büyüteci</h2>
+  <svg width="200" height="200" viewBox="0 0 200 200">
+    <defs><mask id="cres2"><rect width="200" height="200" fill="#fff"/><circle cx="104" cy="74" r="30" fill="#000"/></mask></defs>
+    <rect width="200" height="200" rx="44" fill="#0B2A20"/>
+    <line x1="124" y1="124" x2="160" y2="160" stroke="#D9B45A" stroke-width="18" stroke-linecap="round"/>
+    <circle cx="88" cy="88" r="52" fill="#123A2D" stroke="#D9B45A" stroke-width="10"/>
+    <path d="M64 90 L82 108 L114 70" fill="none" stroke="#4CC38A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="row">
+    <svg width="56" height="56" viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="#0B2A20"/><line x1="124" y1="124" x2="160" y2="160" stroke="#D9B45A" stroke-width="22" stroke-linecap="round"/><circle cx="88" cy="88" r="52" fill="#123A2D" stroke="#D9B45A" stroke-width="14"/><path d="M64 90 L82 108 L114 70" fill="none" stroke="#4CC38A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="word">Halal<b>yst</b></div>
+  </div>
+  <p>"Analist" kelimesini doğrudan anlatır: inceleyip onaylayan büyüteç. En sade ve küçük boyutta en okunaklı seçenek. Teknoloji ve yapay zekâ çağrışımı güçlü.</p>
+</div>
+
+<!-- C: Sekiz köşeli yıldız -->
+<div class="card">
+  <div class="tag">YÖN C</div><h2>Sekiz Köşeli Yıldız</h2>
+  <svg width="200" height="200" viewBox="0 0 200 200">
+    <rect width="200" height="200" rx="44" fill="#0B2A20"/>
+    <g fill="none" stroke="#D9B45A" stroke-width="7" stroke-linejoin="round">
+      <rect x="48" y="48" width="104" height="104"/>
+      <rect x="48" y="48" width="104" height="104" transform="rotate(45 100 100)"/>
+    </g>
+    <circle cx="100" cy="100" r="36" fill="#D9B45A"/>
+    <path d="M84 101 L96 113 L118 87" fill="none" stroke="#0B2A20" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="row">
+    <svg width="56" height="56" viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="#0B2A20"/><g fill="none" stroke="#D9B45A" stroke-width="11" stroke-linejoin="round"><rect x="48" y="48" width="104" height="104"/><rect x="48" y="48" width="104" height="104" transform="rotate(45 100 100)"/></g><circle cx="100" cy="100" r="36" fill="#D9B45A"/><path d="M84 101 L96 113 L118 87" fill="none" stroke="#0B2A20" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="word">Halal<b>yst</b></div>
+  </div>
+  <p>İslam sanatındaki sekiz köşeli yıldız (Rub'ul-Hizb) ve ortasında onay işareti. En geleneksel ve "güven veren" seçenek; Kur'an ve cami estetiğini hatırlatır.</p>
+</div>
+
+</div></body></html>

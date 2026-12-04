@@ -1,6 +1,8 @@
-# Helal Pusula — Sıfırdan Mağazaya Yol Haritası
+# Halalyst — Sıfırdan Mağazaya Yol Haritası
 
-> "Helal Pusula" geçici bir çalışma adıdır; mağazaya çıkmadan önce birlikte kalıcı bir isim seçeceğiz.
+> **Marka adı: Halalyst** ("helal" + "analist"). Avrupa, ABD, Kanada, İngiltere ve Türkiye mağazalarında bu isimde uygulama yok; TMview marka taramasında kayıt bulunamadı (Aralık 2026).
+> Mağazada her dilde ayrı alt başlık: 🇹🇷 "Halalyst: Helal Pusula", 🇩🇪 "Halalyst: Halal-Kompass", 🇺🇸🇨🇦🇬🇧 "Halalyst: Halal Scanner", 🇫🇷 "Halalyst: Scanner Halal".
+> Not: "Halal Compass" adı ABD/Kanada/İngiltere'de başka uygulamalarca kullanıldığı için marka olarak seçilmedi.
 
 Bu belge, hiç kod bilmeyen biri için uygulamanın **nerede olduğunu**, **sizin ne yapmanız gerektiğini** ve **sırada ne olduğunu** anlatır. Kodu ben (Claude) yazıyorum; sizin görevleriniz hesap açmak, test etmek, karar vermek ve pazarlamayı yürütmek.
 
@@ -46,7 +48,7 @@ Kod `app/` klasöründe. Teknoloji: **React Native + Expo**. Tek bir kod hem iPh
 | **Expo (EAS)** | Başlangıçta ücretsiz | Uygulamayı bulutta derleyip mağazalara gönderir. Mac bilgisayara gerek kalmaz. |
 
 ### Adım 3 — Karar vermeniz gerekenler
-- [ ] Kalıcı uygulama adı (mağazada başka bir uygulamada kullanılmamış olmalı)
+- [x] Kalıcı uygulama adı: **Halalyst**
 - [ ] Logo ve renkler (hazırlatmak için yaklaşık 50-300 $ ya da birlikte tasarlarız)
 - [x] İlk hedef ülke ve dil: **Almanya + Türkçe/Almanca**
 - [ ] Helal hükümlerini onaylayacak **1-2 ilahiyatçı danışman**
