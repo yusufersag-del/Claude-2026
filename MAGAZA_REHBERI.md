@@ -77,7 +77,7 @@ Bu 14 günlük bekleme, yapay zekâ ile fotoğraf analizini geliştirmek için i
 
 ## Benim yapacaklarım (siz yukarıdaki adımlarla ilerlerken)
 - [x] Logo (Yön C2) → uygulama simgesi, Android simgesi, açılış ekranı
-- [x] Gizlilik politikası (Türkçe, Almanca, İngilizce) ve web sayfası (`site/` — yayına alınacak)
+- [x] Gizlilik politikası (Türkçe, Almanca, İngilizce) ve web sayfası → https://gethalalyst.com/privacy.html (yayında)
 - [ ] Mağaza metinleri ve anahtar kelimeler (TR, DE, EN)
 - [ ] Mağaza ekran görüntüleri (her dilde)
 - [ ] Gerçek telefon sürümü (EAS Build) ve mağazalara gönderim
