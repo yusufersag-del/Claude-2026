@@ -21,12 +21,22 @@ export async function scanIngredients(source: 'camera' | 'library'): Promise<str
   const asset = res.canceled ? undefined : res.assets[0];
   if (!asset) return null;
 
+  // Yan çekilmiş fotoğraflarda yazı okunamazsa fotoğraf çevrilip tekrar denenir.
+  for (const rotate of [0, 90, 270]) {
+    const text = await readText(asset, rotate);
+    if (text) return text;
+  }
+  throw 'no_text' as OcrError;
+}
+
+async function readText(asset: ImagePicker.ImagePickerAsset, rotate: number): Promise<string | null> {
   const ctx = ImageManipulator.manipulate(asset.uri);
   const longest = Math.max(asset.width || 0, asset.height || 0);
   if (longest > 1600) {
     if ((asset.width || 0) >= (asset.height || 0)) ctx.resize({ width: 1600 });
     else ctx.resize({ height: 1600 });
   }
+  if (rotate) ctx.rotate(rotate);
   const img = await (await ctx.renderAsync()).saveAsync({ format: SaveFormat.JPEG, compress: 0.7, base64: true });
   if (!img.base64) throw 'failed' as OcrError;
 
@@ -40,12 +50,11 @@ export async function scanIngredients(source: 'camera' | 'library'): Promise<str
   } catch {
     throw 'failed' as OcrError;
   }
-  if (r.status === 422) throw 'no_text' as OcrError;
+  if (r.status === 422) return null;
   if (r.status === 429) throw 'limit' as OcrError;
   if (!r.ok) throw 'failed' as OcrError;
   const j = (await r.json()) as { text?: string };
-  if (!j.text) throw 'no_text' as OcrError;
-  return j.text;
+  return j.text || null;
 }
 
 /** Paket fotoğrafındaki sembolleri (helal logosu, koşer, vegan…) bulur. İptal edilirse null döner. */

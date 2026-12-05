@@ -3,12 +3,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { VerdictDot } from '@/components/verdict';
 import { normalize } from '@/lib/cities';
 import { ECODES, Status } from '@/lib/ecodes';
 import { useT } from '@/lib/i18n';
+import { OcrError, scanIngredients } from '@/lib/ocr';
 import { cleanBarcode } from '@/lib/openFoodFacts';
 import { clearScans, useScanHistory } from '@/lib/scanHistory';
 import { colors, radius, space } from '@/lib/theme';
@@ -26,6 +27,32 @@ function Header({ query, setQuery }: { query: string; setQuery: (q: string) => v
   const [barcodeError, setBarcodeError] = useState(false);
   const [text, setText] = useState('');
   const [showPaste, setShowPaste] = useState(false);
+  const [reading, setReading] = useState(false);
+  const [read, setRead] = useState(false);
+
+  // Barkodsuz ürünler için: içindekilerin fotoğrafı okunur, metin kutuya yazılır, kullanıcı kontrol edip analiz eder.
+  const runScan = async (source: 'camera' | 'library') => {
+    setReading(true);
+    try {
+      const found = await scanIngredients(source);
+      if (found) {
+        setText(found);
+        setRead(true);
+        setShowPaste(true);
+      }
+    } catch (e) {
+      const key = (typeof e === 'string' ? e : 'failed') as OcrError;
+      Alert.alert(t.halal.ocrButton, t.halal.ocrErrors[key] ?? t.halal.ocrErrors.failed);
+    } finally {
+      setReading(false);
+    }
+  };
+  const startScan = () =>
+    Alert.alert(t.halal.ocrButton, t.halal.ocrNote, [
+      { text: t.dhikr.photoCamera, onPress: () => runScan('camera') },
+      { text: t.dhikr.photoLibrary, onPress: () => runScan('library') },
+      { text: t.dhikr.cancel, style: 'cancel' },
+    ]);
 
   const lookup = () => {
     const code = cleanBarcode(barcode);
@@ -52,6 +79,20 @@ function Header({ query, setQuery }: { query: string; setQuery: (q: string) => v
         <View style={{ flex: 1 }}>
           <Text style={styles.photoTitle}>{t.halal.photos.button}</Text>
           <Text style={styles.photoNote}>{t.halal.photos.buttonNote}</Text>
+        </View>
+        <Ionicons name="chevron-forward" size={20} color={colors.gold} />
+      </Pressable>
+
+      <Pressable
+        style={[styles.photoButton, reading && { opacity: 0.6 }]}
+        disabled={reading}
+        onPress={startScan}
+        accessibilityRole="button"
+      >
+        {reading ? <ActivityIndicator color={colors.gold} /> : <Ionicons name="camera-outline" size={26} color={colors.gold} />}
+        <View style={{ flex: 1 }}>
+          <Text style={styles.photoTitle}>{reading ? t.halal.ocrReading : t.halal.ocrCard}</Text>
+          <Text style={styles.photoNote}>{t.halal.ocrCardNote}</Text>
         </View>
         <Ionicons name="chevron-forward" size={20} color={colors.gold} />
       </Pressable>
@@ -91,6 +132,7 @@ function Header({ query, setQuery }: { query: string; setQuery: (q: string) => v
         </Pressable>
         {showPaste && (
           <>
+            {read && <Text style={styles.photoNote}>{t.halal.ocrCheck}</Text>}
             <TextInput
               value={text}
               onChangeText={setText}
