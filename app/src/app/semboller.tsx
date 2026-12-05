@@ -1,7 +1,7 @@
 // Sembol rehberi: ambalajdaki bir sembolün ne anlama geldiğini ve helal açısından ne ifade ettiğini arar.
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useMemo, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { normalize } from '@/lib/cities';
 import { useT } from '@/lib/i18n';
 import { GUIDE, GuideCategory, GuideLevel } from '@/lib/symbolGuide';
@@ -52,6 +52,8 @@ export default function SymbolGuideScreen() {
       data={list}
       keyExtractor={(e) => e.id}
       keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
+      automaticallyAdjustKeyboardInsets
       ListHeaderComponent={
         <View style={{ gap: space(3) }}>
           <Text style={styles.intro}>{g.intro}</Text>
@@ -65,6 +67,8 @@ export default function SymbolGuideScreen() {
               style={styles.input}
               autoCorrect={false}
               clearButtonMode="while-editing"
+              returnKeyType="search"
+              onSubmitEditing={Keyboard.dismiss}
             />
           </View>
           <View style={styles.chips}>

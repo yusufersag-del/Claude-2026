@@ -241,7 +241,13 @@ export default function ProductScreen() {
   return (
     <>
       <Stack.Screen options={{ title: t.halal.resultTitle }} />
-      <ScrollView style={styles.safe} contentContainerStyle={styles.container}>
+      <ScrollView
+        style={styles.safe}
+        contentContainerStyle={styles.container}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        automaticallyAdjustKeyboardInsets
+      >
         {current.kind === 'loading' && (
           <View style={styles.center}>
             <ActivityIndicator color={colors.gold} size="large" />

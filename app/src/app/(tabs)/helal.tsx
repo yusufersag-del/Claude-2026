@@ -180,6 +180,8 @@ export default function HalalScreen() {
         keyExtractor={(e) => e.code}
         contentContainerStyle={styles.container}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        automaticallyAdjustKeyboardInsets
         ListHeaderComponent={<Header query={query} setQuery={setQuery} />}
         renderItem={({ item }) => (
           <View style={styles.card}>

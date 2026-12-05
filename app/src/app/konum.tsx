@@ -82,6 +82,8 @@ export default function LocationScreen() {
         data={results}
         keyExtractor={(c) => `${c.name}-${c.country}`}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        automaticallyAdjustKeyboardInsets
         renderItem={({ item }) => {
           const selected = !settings.placeFromGps && item.name === settings.place.name && item.country === settings.place.country;
           return (
