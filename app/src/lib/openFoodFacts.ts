@@ -34,7 +34,7 @@ const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
 const arr = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
 
 function pick(p: Raw, base: string, lang: Lang) {
-  const order = [lang, lang === 'tr' ? 'de' : 'tr', 'en'];
+  const order = lang === 'en' ? ['en', 'fr', 'de', 'tr'] : [lang, lang === 'tr' ? 'de' : 'tr', 'en', 'fr'];
   for (const l of order) {
     const v = str(p[`${base}_${l}`]);
     if (v) return v;

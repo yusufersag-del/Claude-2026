@@ -1,0 +1,5 @@
+{
+  "NSLocationWhenInUseUsageDescription": "Your location is used to calculate prayer times and the Qibla direction for where you are.",
+  "NSCameraUsageDescription": "The camera is used to scan product barcodes, photograph ingredients and package symbols, and photograph dhikr texts.",
+  "NSPhotoLibraryUsageDescription": "Photo access is used to read barcodes, ingredients and symbols from your photos and to choose a dhikr text photo. Photos stay on your phone unless they need to be read by our server; they are not stored there."
+}

@@ -1,0 +1,5 @@
+{
+  "NSLocationWhenInUseUsageDescription": "Namaz vakitlerini ve kıble yönünü bulunduğunuz yere göre hesaplamak için konumunuz kullanılır.",
+  "NSCameraUsageDescription": "Ürün barkodunu okumak, içindekiler yazısının ve paketteki sembollerin, zikir metninin fotoğrafını çekmek için kamera kullanılır.",
+  "NSPhotoLibraryUsageDescription": "Fotoğraflarınızdaki barkod, içindekiler ve sembolleri okumak ve zikir metninin fotoğrafını seçmek için galerinize erişim gerekir. Fotoğraflar sunucumuzda okunması gerekmedikçe telefonunuzda kalır; sunucuda saklanmaz."
+}

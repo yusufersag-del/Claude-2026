@@ -7,7 +7,7 @@ import { ECODES, Status } from './ecodes';
 
 export type Verdict = Status | 'unknown';
 type Kind = 'pork' | 'alcohol' | 'animal' | 'meat' | 'insect' | 'other';
-type L10n = { tr: string; de: string };
+type L10n = { tr: string; de: string; en: string };
 
 export type Finding = {
   id: string;
@@ -63,7 +63,7 @@ const RULES: Rule[] = [
       'geflugelschinken', 'rinderschinken', 'truthahnschinken', 'putenspeck', 'rinderspeck', 'geflugelspeck',
       'rindersalami', 'putensalami', 'geflugelsalami', 'hamburger',
     ],
-    reason: { tr: 'Domuz ürünü içeriyor.', de: 'Enthält Schweinefleisch bzw. Schweineerzeugnisse.' },
+    reason: { tr: 'Domuz ürünü içeriyor.', de: 'Enthält Schweinefleisch bzw. Schweineerzeugnisse.', en: 'Contains pork or pork products.' },
   },
   {
     id: 'alcohol',
@@ -80,7 +80,7 @@ const RULES: Rule[] = [
       'wijnazijn', 'alkoholfrei', 'alcohol free', 'alcohol-free', 'sans alcool', 'ohne alkohol', 'alkolsuz',
       'zuckeralkohol', 'sugar alcohol', 'rumpsteak', 'bierhefe', 'uzum sirkesi', 'sarap sirkesi',
     ],
-    reason: { tr: 'Alkollü içki veya alkol içeriyor.', de: 'Enthält Alkohol bzw. alkoholische Getränke.' },
+    reason: { tr: 'Alkollü içki veya alkol içeriyor.', de: 'Enthält Alkohol bzw. alkoholische Getränke.', en: 'Contains alcohol or alcoholic beverages.' },
   },
   {
     id: 'carmine',
@@ -90,6 +90,7 @@ const RULES: Rule[] = [
     reason: {
       tr: 'Karmin (koşnil böceğinden boya). Çoğunluk görüşüne göre kullanılmaz.',
       de: 'Karmin (Farbstoff aus Cochenilleläusen). Nach Mehrheitsmeinung nicht erlaubt.',
+      en: 'Carmine (dye made from cochineal insects). Not permitted according to the majority view.',
     },
   },
   {
@@ -99,7 +100,7 @@ const RULES: Rule[] = [
     sub: ['schweineblut', 'rinderblut', 'blutplasma', 'blood plasma'],
     word: ['blut', 'blood'],
     except: ['blutorange', 'blood orange'],
-    reason: { tr: 'Kan veya kan ürünü içeriyor.', de: 'Enthält Blut oder Blutbestandteile.' },
+    reason: { tr: 'Kan veya kan ürünü içeriyor.', de: 'Enthält Blut oder Blutbestandteile.', en: 'Contains blood or blood products.' },
   },
   {
     id: 'gelatin',
@@ -110,6 +111,7 @@ const RULES: Rule[] = [
     reason: {
       tr: 'Jelatin: Kaynağı belirtilmemiş. Avrupa\'da çoğunlukla domuzdan elde edilir; helal sertifikası yoksa kaçının.',
       de: 'Gelatine: Herkunft nicht angegeben. In Europa meist vom Schwein; ohne Halal-Zertifikat meiden.',
+      en: 'Gelatin: source not stated. In Europe and North America it is mostly from pork; avoid without a halal certificate.',
     },
   },
   {
@@ -129,6 +131,7 @@ const RULES: Rule[] = [
     reason: {
       tr: 'Et veya et ürünü var; kesim şekli (helal kesim) bilinmiyor.',
       de: 'Enthält Fleisch; die Schlachtung (halal) ist nicht nachgewiesen.',
+      en: 'Contains meat; halal slaughter is not confirmed.',
     },
   },
   {
@@ -136,7 +139,7 @@ const RULES: Rule[] = [
     status: 'supheli',
     kind: 'animal',
     sub: ['tierisches fett', 'tierische fette', 'animal fat', 'talg', 'tallow', 'hayvansal yag', 'graisse animale', 'dierlijk vet', 'suet', 'rindertalg'],
-    reason: { tr: 'Hayvansal yağ: hangi hayvandan olduğu belirtilmemiş.', de: 'Tierisches Fett: Tierart nicht angegeben.' },
+    reason: { tr: 'Hayvansal yağ: hangi hayvandan olduğu belirtilmemiş.', de: 'Tierisches Fett: Tierart nicht angegeben.', en: 'Animal fat: the animal is not stated.' },
   },
   {
     id: 'rennet',
@@ -151,6 +154,7 @@ const RULES: Rule[] = [
     reason: {
       tr: 'Peynir mayası (şirden): hayvansal olabilir; mikrobiyal maya yazmıyorsa şüphelidir.',
       de: 'Lab: kann tierisch sein; nur mikrobielles Lab ist unbedenklich.',
+      en: 'Rennet: may be animal-derived; only microbial rennet is unproblematic.',
     },
   },
   {
@@ -164,6 +168,7 @@ const RULES: Rule[] = [
     reason: {
       tr: 'Mono- ve digliseritler (E471): bitkisel veya hayvansal yağdan üretilebilir.',
       de: 'Mono- und Diglyceride (E471): können aus pflanzlichem oder tierischem Fett stammen.',
+      en: 'Mono- and diglycerides (E471): can come from plant or animal fat.',
     },
   },
   {
@@ -172,7 +177,7 @@ const RULES: Rule[] = [
     kind: 'animal',
     sub: ['glycerin', 'glycerol', 'gliserin'],
     except: ['glycerinester von', 'polyglycerin'],
-    reason: { tr: 'Gliserin (E422): hayvansal kaynaklı olabilir.', de: 'Glycerin (E422): kann tierischen Ursprungs sein.' },
+    reason: { tr: 'Gliserin (E422): hayvansal kaynaklı olabilir.', de: 'Glycerin (E422): kann tierischen Ursprungs sein.', en: 'Glycerin (E422): may be of animal origin.' },
   },
   {
     id: 'cysteine',
@@ -182,6 +187,7 @@ const RULES: Rule[] = [
     reason: {
       tr: 'L-sistein (E920): tüy veya kıldan üretilebilir.',
       de: 'L-Cystein (E920): kann aus Federn oder Haaren gewonnen werden.',
+      en: 'L-cysteine (E920): can be made from feathers or hair.',
     },
   },
   {
@@ -189,7 +195,7 @@ const RULES: Rule[] = [
     status: 'supheli',
     kind: 'animal',
     sub: ['kollagen', 'collagen', 'kolajen'],
-    reason: { tr: 'Kolajen: hayvansal kaynaklı, kesim bilinmiyor.', de: 'Kollagen: tierischen Ursprungs, Schlachtung unbekannt.' },
+    reason: { tr: 'Kolajen: hayvansal kaynaklı, kesim bilinmiyor.', de: 'Kollagen: tierischen Ursprungs, Schlachtung unbekannt.', en: 'Collagen: of animal origin, slaughter unknown.' },
   },
 ];
 
@@ -257,14 +263,17 @@ const SPECIAL_REASONS: Record<string, L10n> = {
   e627: {
     tr: 'E627 Disodyum guanilat (çeşni artırıcı): et veya balıktan da üretilebilir; çoğunlukla mayalanmayla üretilir.',
     de: 'E627 Dinatriumguanylat (Geschmacksverstärker): kann aus Fleisch oder Fisch stammen, meist aber durch Fermentation.',
+    en: 'E627 Disodium guanylate (flavor enhancer): can come from meat or fish, but is mostly made by fermentation.',
   },
   e640: {
     tr: 'E640 Glisin: jelatinden elde edilebilir.',
     de: 'E640 Glycin: kann aus Gelatine gewonnen werden.',
+    en: 'E640 Glycine: can be made from gelatin.',
   },
   e921: {
     tr: 'E921 L-sistin: tüy veya kıldan üretilebilir.',
     de: 'E921 L-Cystin: kann aus Federn oder Haaren gewonnen werden.',
+    en: 'E921 L-cystine: can be made from feathers or hair.',
   },
 };
 
@@ -281,8 +290,8 @@ function codeFinding(code: string): Finding | null {
       id: `code:${key}`,
       status: known.status,
       kind,
-      match: `${known.code} (${known.tr.name})`,
-      reason: { tr: `${known.code} ${known.tr.name}: ${known.tr.why}`, de: `${known.code} ${known.de.name}: ${known.de.why}` },
+      match: known.code,
+      reason: { tr: `${known.code} ${known.tr.name}: ${known.tr.why}`, de: `${known.code} ${known.de.name}: ${known.de.why}`, en: `${known.code} ${known.en.name}: ${known.en.why}` },
     };
   }
   const special = SPECIAL_REASONS[key];
@@ -298,6 +307,7 @@ function codeFinding(code: string): Finding | null {
       reason: {
         tr: `${label}: yağ asitlerinden üretilir; hayvansal kaynaklı olabilir.`,
         de: `${label}: wird aus Fettsäuren hergestellt; kann tierischen Ursprungs sein.`,
+        en: `${label}: made from fatty acids; may be of animal origin.`,
       },
     };
   }
@@ -413,8 +423,8 @@ export function analyze(input: AnalyzeInput): Analysis {
         match: r.match,
         reason:
           r.kind === 'flavor'
-            ? { tr: 'Aroma verici: taşıyıcı olarak etikette yazmayan alkol içerebilir (katı alkol ayarı).', de: 'Aroma: kann nicht angegebenen Alkohol als Trägerstoff enthalten (strenge Alkohol-Einstellung).' }
-            : { tr: 'Fermente madde: mayalanmayla doğal olarak alkol oluşabilir (katı alkol ayarı).', de: 'Fermentiert: bei der Gärung kann Alkohol entstehen (strenge Alkohol-Einstellung).' },
+            ? { tr: 'Aroma verici: taşıyıcı olarak etikette yazmayan alkol içerebilir (katı alkol ayarı).', de: 'Aroma: kann nicht angegebenen Alkohol als Trägerstoff enthalten (strenge Alkohol-Einstellung).', en: 'Flavoring: may contain undeclared alcohol as a carrier (strict alcohol setting).' }
+            : { tr: 'Fermente madde: mayalanmayla doğal olarak alkol oluşabilir (katı alkol ayarı).', de: 'Fermentiert: bei der Gärung kann Alkohol entstehen (strenge Alkohol-Einstellung).', en: 'Fermented: alcohol can form during fermentation (strict alcohol setting).' },
       });
     }
   }

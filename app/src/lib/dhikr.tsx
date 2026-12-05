@@ -10,18 +10,19 @@ export type Dhikr = {
   readingDe?: string; // Almanca arayüzde gösterilen okunuş
   meaning: string;
   meaningDe?: string;
+  meaningEn?: string;
   target: number;
   custom?: boolean;
   photo?: string; // zikir metninin fotoğrafı (dosya adı, sadece cihazda)
 };
 
 export const PRESETS: Dhikr[] = [
-  { id: 'subhanallah', arabic: 'سُبْحَانَ اللّٰهِ', reading: 'Sübhânallah', readingDe: 'Subhānallāh', meaning: 'Allah her türlü eksiklikten uzaktır.', meaningDe: 'Gepriesen sei Allah, frei von jedem Makel.', target: 33 },
-  { id: 'elhamdulillah', arabic: 'اَلْحَمْدُ لِلّٰهِ', reading: 'Elhamdülillah', readingDe: 'Alhamdulillāh', meaning: 'Hamd Allah’a mahsustur.', meaningDe: 'Alles Lob gebührt Allah.', target: 33 },
-  { id: 'allahuekber', arabic: 'اَللّٰهُ اَكْبَرُ', reading: 'Allâhu Ekber', readingDe: 'Allāhu akbar', meaning: 'Allah en büyüktür.', meaningDe: 'Allah ist der Größte.', target: 33 },
-  { id: 'tevhid', arabic: 'لَا اِلٰهَ اِلَّا اللّٰهُ', reading: 'Lâ ilâhe illallah', readingDe: 'Lā ilāha illallāh', meaning: 'Allah’tan başka ilah yoktur.', meaningDe: 'Es gibt keinen Gott außer Allah.', target: 100 },
-  { id: 'estagfirullah', arabic: 'اَسْتَغْفِرُ اللّٰهَ', reading: 'Estağfirullah', readingDe: 'Astaghfirullāh', meaning: 'Allah’tan bağışlanma dilerim.', meaningDe: 'Ich bitte Allah um Vergebung.', target: 100 },
-  { id: 'salavat', arabic: 'اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ', reading: 'Allâhümme salli alâ Muhammed', readingDe: 'Allāhumma salli ʿalā Muhammad', meaning: 'Allah’ım, Muhammed’e salât eyle.', meaningDe: 'O Allah, segne Muhammad.', target: 100 },
+  { id: 'subhanallah', arabic: 'سُبْحَانَ اللّٰهِ', reading: 'Sübhânallah', readingDe: 'Subhānallāh', meaning: 'Allah her türlü eksiklikten uzaktır.', meaningDe: 'Gepriesen sei Allah, frei von jedem Makel.', meaningEn: 'Glory be to Allah, free of every imperfection.', target: 33 },
+  { id: 'elhamdulillah', arabic: 'اَلْحَمْدُ لِلّٰهِ', reading: 'Elhamdülillah', readingDe: 'Alhamdulillāh', meaning: 'Hamd Allah’a mahsustur.', meaningDe: 'Alles Lob gebührt Allah.', meaningEn: 'All praise is due to Allah.', target: 33 },
+  { id: 'allahuekber', arabic: 'اَللّٰهُ اَكْبَرُ', reading: 'Allâhu Ekber', readingDe: 'Allāhu akbar', meaning: 'Allah en büyüktür.', meaningDe: 'Allah ist der Größte.', meaningEn: 'Allah is the Greatest.', target: 33 },
+  { id: 'tevhid', arabic: 'لَا اِلٰهَ اِلَّا اللّٰهُ', reading: 'Lâ ilâhe illallah', readingDe: 'Lā ilāha illallāh', meaning: 'Allah’tan başka ilah yoktur.', meaningDe: 'Es gibt keinen Gott außer Allah.', meaningEn: 'There is no god but Allah.', target: 100 },
+  { id: 'estagfirullah', arabic: 'اَسْتَغْفِرُ اللّٰهَ', reading: 'Estağfirullah', readingDe: 'Astaghfirullāh', meaning: 'Allah’tan bağışlanma dilerim.', meaningDe: 'Ich bitte Allah um Vergebung.', meaningEn: 'I seek forgiveness from Allah.', target: 100 },
+  { id: 'salavat', arabic: 'اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ', reading: 'Allâhümme salli alâ Muhammed', readingDe: 'Allāhumma salli ʿalā Muhammad', meaning: 'Allah’ım, Muhammed’e salât eyle.', meaningDe: 'O Allah, segne Muhammad.', meaningEn: 'O Allah, send blessings upon Muhammad.', target: 100 },
   { id: 'hasbunallah', arabic: 'حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ', reading: 'Hasbünallâhu ve ni‘mel vekîl', readingDe: 'Hasbunallāhu wa niʿmal-wakīl', meaning: 'Allah bize yeter, O ne güzel vekildir.', meaningDe: 'Allah genügt uns, und Er ist der beste Sachwalter.', target: 100 },
   { id: 'lahavle', arabic: 'لَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ', reading: 'Lâ havle ve lâ kuvvete illâ billâh', readingDe: 'Lā hawla wa lā quwwata illā billāh', meaning: 'Güç ve kuvvet ancak Allah’tandır.', meaningDe: 'Es gibt keine Macht und Kraft außer bei Allah.', target: 100 },
 ];

@@ -19,7 +19,7 @@ export default function LocationScreen() {
   const q = normalize(query.trim());
   const results = q
     ? CITIES.filter((c) =>
-        [c.name, c.de ?? '', c.country, placeCountry(c, 'de')].some((x) => normalize(x).includes(q)),
+        [c.name, c.de ?? '', placeName(c, 'en'), c.country, placeCountry(c, 'de'), placeCountry(c, 'en')].some((x) => normalize(x).includes(q)),
       )
     : CITIES;
 

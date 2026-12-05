@@ -1,0 +1,5 @@
+{
+  "NSLocationWhenInUseUsageDescription": "Ihr Standort wird verwendet, um Gebetszeiten und die Qibla-Richtung für Ihren Ort zu berechnen.",
+  "NSCameraUsageDescription": "Die Kamera wird verwendet, um Produkt-Barcodes zu scannen, Zutaten und Symbole auf der Verpackung sowie Dhikr-Texte zu fotografieren.",
+  "NSPhotoLibraryUsageDescription": "Der Zugriff auf Fotos wird benötigt, um Barcodes, Zutaten und Symbole aus Ihren Fotos zu lesen und ein Foto eines Dhikr-Textes auszuwählen. Fotos bleiben auf Ihrem Telefon, außer sie müssen von unserem Server gelesen werden; dort werden sie nicht gespeichert."
+}

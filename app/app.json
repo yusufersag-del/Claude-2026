@@ -8,7 +8,11 @@
     "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.halalyst.app"
+      "bundleIdentifier": "com.halalyst.app",
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleDevelopmentRegion": "en"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -41,7 +45,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Namaz vakitlerini ve kıble yönünü bulunduğunuz yere göre hesaplamak için konumunuz kullanılır."
+          "locationWhenInUsePermission": "Your location is used to calculate prayer times and the Qibla direction for where you are."
         }
       ],
       "expo-localization",
@@ -54,7 +58,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Ürün barkodunu okuyup helal durumunu göstermek için kamera kullanılır.",
+          "cameraPermission": "The camera is used to scan product barcodes, photograph ingredients and package symbols, and photograph dhikr texts.",
           "recordAudioAndroid": false
         }
       ],
@@ -70,8 +74,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Zikir yapmak istediğiniz metnin fotoğrafını seçmek için galerinize erişim gerekir. Fotoğraf sadece telefonunuzda saklanır.",
-          "cameraPermission": "Barkod okumak ve zikir metninin fotoğrafını çekmek için kamera gerekir.",
+          "photosPermission": "Photo access is used to read barcodes, ingredients and symbols from your photos and to choose a dhikr text photo. Photos stay on your phone unless they need to be read by our server; they are not stored there.",
+          "cameraPermission": "The camera is used to scan product barcodes, photograph ingredients and package symbols, and photograph dhikr texts.",
           "microphonePermission": false
         }
       ]
@@ -90,6 +94,11 @@
     "runtimeVersion": "exposdk:58.0.0",
     "updates": {
       "url": "https://u.expo.dev/4c3c5bbc-9760-449d-ad33-be18880da3c4"
+    },
+    "locales": {
+      "en": "./locales/en.json",
+      "tr": "./locales/tr.json",
+      "de": "./locales/de.json"
     }
   }
 }

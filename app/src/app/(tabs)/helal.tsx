@@ -169,7 +169,7 @@ export default function HalalScreen() {
         (e) =>
           normalize(e.code).includes(q) ||
           normalize(e.code).replace('e', '').startsWith(q) ||
-          [e.tr.name, e.de.name].some((n) => normalize(n).replace(/\s/g, '').includes(q)),
+          [e.tr.name, e.de.name, e.en.name].some((n) => normalize(n).replace(/\s/g, '').includes(q)),
       )
     : ECODES;
 

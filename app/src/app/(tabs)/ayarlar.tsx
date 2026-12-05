@@ -147,6 +147,7 @@ export default function SettingsScreen() {
     { key: 'auto', label: t.settings.langAuto },
     { key: 'tr', label: 'Türkçe' },
     { key: 'de', label: 'Deutsch' },
+    { key: 'en', label: 'English' },
   ];
 
   return (

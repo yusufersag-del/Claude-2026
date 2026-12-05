@@ -110,6 +110,21 @@ export const CITIES: Place[] = [
   { name: 'Chicago', country: 'ABD', lat: 41.8781, lng: -87.6298, tz: 'America/Chicago' },
   { name: 'Los Angeles', country: 'ABD', lat: 34.0522, lng: -118.2437, tz: 'America/Los_Angeles' },
   { name: 'Toronto', country: 'Kanada', lat: 43.6532, lng: -79.3832, tz: 'America/Toronto' },
+  { name: 'Mississauga', country: 'Kanada', lat: 43.589, lng: -79.6441, tz: 'America/Toronto' },
+  { name: 'Ottawa', country: 'Kanada', lat: 45.4215, lng: -75.6972, tz: 'America/Toronto' },
+  { name: 'Montreal', country: 'Kanada', lat: 45.5019, lng: -73.5674, tz: 'America/Toronto', de: 'Montreal' },
+  { name: 'Calgary', country: 'Kanada', lat: 51.0447, lng: -114.0719, tz: 'America/Edmonton' },
+  { name: 'Edmonton', country: 'Kanada', lat: 53.5461, lng: -113.4938, tz: 'America/Edmonton' },
+  { name: 'Vancouver', country: 'Kanada', lat: 49.2827, lng: -123.1207, tz: 'America/Vancouver' },
+  { name: 'Winnipeg', country: 'Kanada', lat: 49.8954, lng: -97.1385, tz: 'America/Winnipeg' },
+  { name: 'Houston', country: 'ABD', lat: 29.7604, lng: -95.3698, tz: 'America/Chicago' },
+  { name: 'Dallas', country: 'ABD', lat: 32.7767, lng: -96.797, tz: 'America/Chicago' },
+  { name: 'Dearborn', country: 'ABD', lat: 42.3223, lng: -83.1763, tz: 'America/Detroit' },
+  { name: 'Washington', country: 'ABD', lat: 38.9072, lng: -77.0369, tz: 'America/New_York' },
+  { name: 'Philadelphia', country: 'ABD', lat: 39.9526, lng: -75.1652, tz: 'America/New_York' },
+  { name: 'Atlanta', country: 'ABD', lat: 33.749, lng: -84.388, tz: 'America/New_York' },
+  { name: 'Minneapolis', country: 'ABD', lat: 44.9778, lng: -93.265, tz: 'America/Chicago' },
+  { name: 'San Francisco', country: 'ABD', lat: 37.7749, lng: -122.4194, tz: 'America/Los_Angeles' },
   { name: 'Sidney', country: 'Avustralya', lat: -33.8688, lng: 151.2093, tz: 'Australia/Sydney', de: 'Sydney' },
   { name: 'Melbourne', country: 'Avustralya', lat: -37.8136, lng: 144.9631, tz: 'Australia/Melbourne' },
 ];
@@ -123,8 +138,29 @@ const COUNTRY_DE: Record<string, string> = {
   Malezya: 'Malaysia', Endonezya: 'Indonesien', Pakistan: 'Pakistan', ABD: 'USA', Kanada: 'Kanada', Avustralya: 'Australien',
 };
 
-export const placeName = (p: Place, lang: 'tr' | 'de') => (lang === 'de' && p.de ? p.de : p.name);
-export const placeCountry = (p: Place, lang: 'tr' | 'de') => (lang === 'de' ? COUNTRY_DE[p.country] ?? p.country : p.country);
+const COUNTRY_EN: Record<string, string> = {
+  Türkiye: 'Türkiye', Almanya: 'Germany', Hollanda: 'Netherlands', Belçika: 'Belgium', Fransa: 'France',
+  Avusturya: 'Austria', İsviçre: 'Switzerland', 'Birleşik Krallık': 'United Kingdom', İsveç: 'Sweden',
+  Norveç: 'Norway', Danimarka: 'Denmark', Finlandiya: 'Finland', İtalya: 'Italy', İspanya: 'Spain',
+  'Bosna-Hersek': 'Bosnia and Herzegovina', 'Kuzey Makedonya': 'North Macedonia', KKTC: 'Northern Cyprus', Azerbaycan: 'Azerbaijan',
+  'Suudi Arabistan': 'Saudi Arabia', BAE: 'UAE', Katar: 'Qatar', Mısır: 'Egypt', Filistin: 'Palestine',
+  Malezya: 'Malaysia', Endonezya: 'Indonesia', Pakistan: 'Pakistan', ABD: 'USA', Kanada: 'Canada', Avustralya: 'Australia',
+};
+
+// İngilizce adı Türkçe adından farklı olan şehirler (Almanca adı İngilizceyle aynı olanlar için `de` kullanılır).
+const CITY_EN: Record<string, string> = {
+  İstanbul: 'Istanbul', İzmir: 'Izmir', Diyarbakır: 'Diyarbakir', Münih: 'Munich', Köln: 'Cologne', Frankfurt: 'Frankfurt',
+  Nürnberg: 'Nuremberg', Düsseldorf: 'Düsseldorf', Lahey: 'The Hague', Brüksel: 'Brussels', Anvers: 'Antwerp',
+  Strazburg: 'Strasbourg', Viyana: 'Vienna', Zürih: 'Zurich', Londra: 'London', Kopenhag: 'Copenhagen', Milano: 'Milan',
+  Roma: 'Rome', Saraybosna: 'Sarajevo', Üsküp: 'Skopje', Lefkoşa: 'Nicosia', Bakü: 'Baku', Mekke: 'Mecca', Medine: 'Medina',
+  Kahire: 'Cairo', Kudüs: 'Jerusalem', Cakarta: 'Jakarta', Karaçi: 'Karachi', Sidney: 'Sydney', Freiburg: 'Freiburg',
+  Offenbach: 'Offenbach', Ludwigshafen: 'Ludwigshafen', Montreal: 'Montreal',
+};
+
+export const placeName = (p: Place, lang: 'tr' | 'de' | 'en') =>
+  lang === 'de' ? p.de ?? p.name : lang === 'en' ? CITY_EN[p.name] ?? p.name : p.name;
+export const placeCountry = (p: Place, lang: 'tr' | 'de' | 'en') =>
+  lang === 'de' ? COUNTRY_DE[p.country] ?? p.country : lang === 'en' ? COUNTRY_EN[p.country] ?? p.country : p.country;
 
 // Arama yaparken Türkçe karakterleri sadeleştir (ı→i, ş→s ...).
 export function normalize(s: string) {

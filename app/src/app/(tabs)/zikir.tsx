@@ -12,8 +12,8 @@ import { colors, radius, space } from '@/lib/theme';
 export default function DhikrScreen() {
   const { state, all, active, count, increment, undo, reset, select, addCustom, removeCustom, setOption } = useDhikr();
   const { t, lang } = useT();
-  const read = (d: Dhikr) => (lang === 'de' && d.readingDe) || d.reading;
-  const meaning = (d: Dhikr) => (d.custom ? t.dhikr.customMeaning : (lang === 'de' && d.meaningDe) || d.meaning);
+  const read = (d: Dhikr) => (lang !== 'tr' && d.readingDe) || d.reading;
+  const meaning = (d: Dhikr) => (d.custom ? t.dhikr.customMeaning : (lang === 'de' && d.meaningDe) || (lang === 'en' && d.meaningEn) || d.meaning);
   const [adding, setAdding] = useState(false);
   const [newName, setNewName] = useState('');
   const [newTarget, setNewTarget] = useState('100');

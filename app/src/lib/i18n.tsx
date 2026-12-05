@@ -9,9 +9,10 @@ export type LangSetting = 'auto' | Lang;
 export function deviceLang(): Lang {
   try {
     const code = getLocales()[0]?.languageCode;
-    return code === 'de' ? 'de' : 'tr';
+    // Türkçe ve Almanca telefonlar kendi dilinde; diğer tüm diller İngilizce açılır.
+    return code === 'tr' ? 'tr' : code === 'de' ? 'de' : 'en';
   } catch {
-    return 'tr';
+    return 'en';
   }
 }
 
