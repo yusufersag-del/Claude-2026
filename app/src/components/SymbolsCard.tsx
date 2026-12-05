@@ -3,7 +3,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { fetchSymbols, saveSymbols, SymbolInfo, SymbolKey } from '@/lib/community';
+import { CertKey, fetchSymbols, saveSymbols, SymbolInfo, SymbolKey } from '@/lib/community';
 import { useT } from '@/lib/i18n';
 import { colors, radius, space } from '@/lib/theme';
 
@@ -18,6 +18,24 @@ const ICON: Record<SymbolKey, keyof typeof Ionicons.glyphMap> = {
   no_gelatin: 'cube-outline',
   no_pork: 'ban-outline',
 };
+// Helal sertifika kurumları (ülke kısaltmasıyla). Kullanıcı paketteki logoya göre seçer.
+const CERTIFIERS: [string, string][] = [
+  ['halal_control', 'Halal Control (DE)'],
+  ['ehz', 'EHZ (DE)'],
+  ['hqc', 'HQC (NL)'],
+  ['halal_correct', 'Halal Correct (NL)'],
+  ['hmc', 'HMC (UK)'],
+  ['hfa', 'HFA (UK)'],
+  ['gimdes', 'GİMDES (TR)'],
+  ['tse', 'TSE Helal (TR)'],
+  ['hma', 'HMA (CA)'],
+  ['isna', 'ISNA (CA/US)'],
+  ['ifanca', 'IFANCA (US)'],
+  ['hfsaa', 'HFSAA (US)'],
+  ['jakim', 'JAKIM (MY)'],
+  ['mui', 'MUI / BPJPH (ID)'],
+];
+
 // Open Food Facts etiketlerinde bu sembollere karşılık gelen ifadeler.
 const LABEL_HINTS: Record<SymbolKey, string[]> = {
   halal: ['halal'],
@@ -48,22 +66,40 @@ export function SymbolsCard({ code, labels = [], hasDoubt }: Props) {
 
   // Open Food Facts etiketlerinde geçen semboller de gösterilir.
   const fromLabels = new Set<SymbolKey>(KEYS.filter((k) => labels.some((l) => LABEL_HINTS[k].some((h) => l.toLowerCase().includes(h)))));
-  const mine = new Set(info?.mine ?? []);
+  const mine = new Set<SymbolKey | CertKey>(info?.mine ?? []);
   const present = KEYS.filter((k) => fromLabels.has(k) || (info?.counts[k] ?? 0) > 0);
+  const certName = (id: string) => (id === 'other' ? s.otherCert : (CERTIFIERS.find(([c]) => c === id)?.[1] ?? id));
+  const reportedCerts = Object.entries(info?.counts ?? {})
+    .filter(([k, n]) => k.startsWith('cert:') && (n ?? 0) > 0)
+    .sort((x, y) => (y[1] ?? 0) - (x[1] ?? 0))
+    .map(([k, n]) => `${certName(k.slice(5))} (${n})`);
 
-  const toggle = async (k: SymbolKey) => {
-    if (saving) return;
-    const next = new Set(mine);
-    if (next.has(k)) next.delete(k);
-    else next.add(k);
+  const save = async (next: Set<SymbolKey | CertKey>) => {
     setSaving(true);
-    setInfo((i) => ({
-      counts: { ...(i?.counts ?? {}), [k]: Math.max(0, (i?.counts[k] ?? 0) + (next.has(k) ? 1 : -1)) },
-      mine: [...next],
-    }));
+    // Hemen göster, sonra sunucunun sayılarıyla güncelle.
+    const counts = { ...(info?.counts ?? {}) };
+    for (const k of new Set([...mine, ...next])) {
+      const d = (next.has(k) ? 1 : 0) - (mine.has(k) ? 1 : 0);
+      if (d) counts[k] = Math.max(0, (counts[k] ?? 0) + d);
+    }
+    setInfo({ counts, mine: [...next] });
     const saved = await saveSymbols(code, [...next]);
     if (saved) setInfo(saved);
     setSaving(false);
+  };
+
+  const toggle = (k: SymbolKey | CertKey) => {
+    if (saving) return;
+    const next = new Set(mine);
+    if (next.has(k)) {
+      next.delete(k);
+      // Helal logosu kaldırılınca kurum seçimleri de kalkar.
+      if (k === 'halal') for (const m of mine) if (m.startsWith('cert:')) next.delete(m);
+    } else {
+      next.add(k);
+      if (k.startsWith('cert:')) next.add('halal');
+    }
+    save(next);
   };
 
   return (
@@ -88,6 +124,29 @@ export function SymbolsCard({ code, labels = [], hasDoubt }: Props) {
         })}
       </View>
 
+      {mine.has('halal') && (
+        <View style={{ gap: space(2) }}>
+          <Text style={styles.muted}>{s.certAsk}</Text>
+          <View style={styles.chips}>
+            {[...CERTIFIERS, ['other', s.otherCert] as [string, string]].map(([id, name]) => {
+              const key: CertKey = `cert:${id}`;
+              const on = mine.has(key);
+              return (
+                <Pressable
+                  key={id}
+                  onPress={() => toggle(key)}
+                  style={[styles.certChip, on && styles.chipOn]}
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: on }}
+                >
+                  <Text style={[styles.certText, on && { color: colors.bg }]}>{name}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+      )}
+
       {present.map((k) => (
         <View key={k} style={styles.note}>
           <Ionicons name={ICON[k]} size={20} color={colors.gold} />
@@ -95,6 +154,11 @@ export function SymbolsCard({ code, labels = [], hasDoubt }: Props) {
             <Text style={styles.noteTitle}>
               {s.names[k]} · {fromLabels.has(k) && !info?.counts[k] ? s.fromDb : s.reported(info?.counts[k] ?? 0)}
             </Text>
+            {k === 'halal' && reportedCerts.length > 0 && (
+              <Text style={styles.certLine}>
+                {s.certReported}: {reportedCerts.join(', ')}
+              </Text>
+            )}
             <Text style={styles.muted}>{s.notes[k]}</Text>
           </View>
         </View>
@@ -120,6 +184,9 @@ const styles = StyleSheet.create({
     paddingVertical: space(2),
     paddingHorizontal: space(3),
   },
+  certChip: { borderWidth: 1, borderColor: colors.border, borderRadius: radius.full, paddingVertical: space(1.5), paddingHorizontal: space(3) },
+  certText: { color: colors.text, fontSize: 13, fontWeight: '600' },
+  certLine: { color: colors.text, fontSize: 13, fontWeight: '600' },
   chipOn: { backgroundColor: colors.gold },
   chipText: { color: colors.gold, fontWeight: '700', fontSize: 14 },
   note: { flexDirection: 'row', gap: space(3), backgroundColor: colors.goldSoft, borderRadius: radius.sm, padding: space(3) },

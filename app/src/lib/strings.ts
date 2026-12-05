@@ -160,6 +160,9 @@ const tr = {
         no_gelatin: 'Üretici jelatin içermediğini belirtiyor. Diğer maddeler için içindekilere bakın.',
         no_pork: 'Üretici domuz içermediğini belirtiyor. Diğer hayvansal maddelerin helal kesimden olduğu anlamına gelmez.',
       },
+      certAsk: 'Hangi kurumun helal logosu var? (Bilmiyorsanız boş bırakın.)',
+      certReported: 'Bildirilen kurum',
+      otherCert: 'Diğer kurum',
       doubtNote: 'Bu üründe şüpheli maddeler var. Bu sembolleri göz önünde bulundurarak kararı siz verin.',
     },
     photos: {
@@ -433,6 +436,9 @@ const de: Dict = {
         no_gelatin: 'Laut Hersteller ohne Gelatine. Für andere Zutaten bitte die Zutatenliste beachten.',
         no_pork: 'Laut Hersteller ohne Schwein. Das heißt nicht, dass andere tierische Zutaten halal geschlachtet sind.',
       },
+      certAsk: 'Von welcher Stelle ist das Halal-Logo? (Leer lassen, wenn unbekannt.)',
+      certReported: 'Gemeldete Stelle',
+      otherCert: 'Andere Stelle',
       doubtNote: 'Dieses Produkt enthält zweifelhafte Zutaten. Berücksichtigen Sie diese Symbole und entscheiden Sie selbst.',
     },
     photos: {

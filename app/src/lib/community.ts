@@ -54,7 +54,9 @@ export async function shareCommunity(code: string, data: { name: string; brand: 
 }
 
 export type SymbolKey = 'halal' | 'kosher' | 'kosher_dairy' | 'vegan' | 'vegetarian' | 'no_alcohol' | 'no_gelatin' | 'no_pork';
-export type SymbolInfo = { counts: Partial<Record<SymbolKey, number>>; mine: SymbolKey[] };
+/** Helal sertifika kurumu: 'cert:gimdes' gibi. */
+export type CertKey = `cert:${string}`;
+export type SymbolInfo = { counts: Partial<Record<SymbolKey | CertKey, number>>; mine: (SymbolKey | CertKey)[] };
 const SYMBOLS_API = 'https://api.gethalalyst.com/v1/symbols/';
 
 /** Kullanıcıların bu ürün için bildirdiği paket sembolleri. Bağlantı yoksa null. */
@@ -68,7 +70,7 @@ export async function fetchSymbols(code: string): Promise<SymbolInfo | null> {
 }
 
 /** Bu cihazın bildirdiği sembolleri kaydeder; güncel sayıları döner. */
-export async function saveSymbols(code: string, symbols: SymbolKey[]): Promise<SymbolInfo | null> {
+export async function saveSymbols(code: string, symbols: (SymbolKey | CertKey)[]): Promise<SymbolInfo | null> {
   try {
     const res = await fetch(SYMBOLS_API + code, {
       method: 'PUT',
