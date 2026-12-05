@@ -116,10 +116,10 @@ Barkodu tara, içeriği kontrol et. Namaz vakitleri, kıble pusulası ve zikirma
 Yeni: Fotoğraftan zikir – bir duanın fotoğrafını çekin, okurken aynı ekranda sayın. Reklam yok, üyelik yok.
 ```
 
-### Anahtar kelimeler — App Store (görünmez, aramada kullanılır) (104/100)
+### Anahtar kelimeler — App Store (görünmez, aramada kullanılır) (98/100)
 
 ```
-halal,katkı,e-kodu,ezan,vakti,pusula,zikirmatik,tesbih,imsakiye,dua,müslüman,diyanet,ramazan,içindekiler
+halal,katkı,e-kodu,ezan,vakti,pusula,zikirmatik,tesbih,imsakiye,dua,müslüman,diyanet,ramazan,kuran
 ```
 
 ### Yenilikler (ilk sürüm) (106/4000)
