@@ -81,7 +81,7 @@ export default function ProductScreen() {
         if (cancelled) return;
         const analysis = analyze(product);
         setState({ kind: 'ready', product, analysis, text: product.ingredientsText });
-        addScan({ code, name: product.name, brand: product.brand, verdict: analysis.verdict, at: Date.now() });
+        addScan({ code, name: product.name, brand: product.brand, verdict: analysis.verdict, certified: analysis.certified, at: Date.now() });
       })
       .catch((e) => {
         if (!cancelled) setState({ kind: e instanceof NotFoundError ? 'notFound' : 'error' });
@@ -107,7 +107,7 @@ export default function ProductScreen() {
     setTyped(text);
     if (code) {
       const a = analyze({ ingredientsText: text, labels: baseProduct?.labels });
-      addScan({ code, name: baseProduct?.name ?? '', brand: baseProduct?.brand ?? '', verdict: a.verdict, at: Date.now() });
+      addScan({ code, name: baseProduct?.name ?? '', brand: baseProduct?.brand ?? '', verdict: a.verdict, certified: a.certified, at: Date.now() });
     }
   };
 
@@ -116,6 +116,8 @@ export default function ProductScreen() {
     : typedResult
       ? { kind: 'ready', product: baseProduct, analysis: typedResult, text: typed ?? '' }
       : state;
+  // "Helal" ifadesi sadece ambalajında helal sertifikası olan ürünlerde kullanılır.
+  const certifiedOk = current.kind === 'ready' && current.analysis.certified && current.analysis.verdict === 'helal';
   const needsEntry =
     !typedResult && !manual && (state.kind === 'notFound' || (state.kind === 'ready' && state.analysis.verdict === 'unknown'));
 
@@ -168,17 +170,19 @@ export default function ProductScreen() {
             )}
 
             <View style={[styles.verdict, { borderColor: VERDICT_COLOR[current.analysis.verdict] }]}>
-              <Ionicons name={VERDICT_ICON[current.analysis.verdict]} size={64} color={VERDICT_COLOR[current.analysis.verdict]} />
+              <Ionicons
+                name={certifiedOk ? 'shield-checkmark' : VERDICT_ICON[current.analysis.verdict]}
+                size={64}
+                color={VERDICT_COLOR[current.analysis.verdict]}
+              />
               <Text style={[styles.verdictText, { color: VERDICT_COLOR[current.analysis.verdict] }]}>
-                {t.halal.verdict[current.analysis.verdict]}
+                {certifiedOk ? t.halal.verdictCertified : t.halal.verdict[current.analysis.verdict]}
               </Text>
               <Text style={styles.verdictNote}>
-                {current.analysis.certified && current.analysis.verdict === 'helal'
-                  ? t.halal.certifiedNote
-                  : t.halal.verdictNote[current.analysis.verdict]}
+                {certifiedOk ? t.halal.certifiedNote : t.halal.verdictNote[current.analysis.verdict]}
               </Text>
               <View style={styles.tags}>
-                {current.analysis.certified && <Text style={styles.tag}>✓ {t.halal.certified}</Text>}
+                {current.analysis.certified && !certifiedOk && <Text style={styles.tag}>✓ {t.halal.certified}</Text>}
                 {current.analysis.vegan ? (
                   <Text style={styles.tag}>🌱 {t.halal.vegan}</Text>
                 ) : (
@@ -251,7 +255,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     padding: space(6),
   },
-  verdictText: { fontSize: 34, fontWeight: '900', letterSpacing: 1 },
+  verdictText: { fontSize: 28, fontWeight: '900', letterSpacing: 1, textAlign: 'center' },
   verdictNote: { color: colors.text, fontSize: 15, textAlign: 'center', lineHeight: 21 },
   tags: { flexDirection: 'row', gap: space(2), flexWrap: 'wrap', justifyContent: 'center' },
   tag: {

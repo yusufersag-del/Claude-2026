@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
 import type { Verdict } from './halalEngine';
 
-export type ScanItem = { code: string; name: string; brand: string; verdict: Verdict; at: number };
+export type ScanItem = { code: string; name: string; brand: string; verdict: Verdict; certified?: boolean; at: number };
 
 const KEY = 'scans.v1';
 const MAX = 30;

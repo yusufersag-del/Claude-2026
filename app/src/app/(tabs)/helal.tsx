@@ -116,7 +116,9 @@ function Header({ query, setQuery }: { query: string; setQuery: (q: string) => v
                   </Text>
                   {!!h.brand && <Text style={styles.source}>{h.brand}</Text>}
                 </View>
-                <Text style={styles.historyVerdict}>{t.halal.verdict[h.verdict]}</Text>
+                <Text style={styles.historyVerdict}>
+                  {h.certified && h.verdict === 'helal' ? t.halal.verdictCertified : t.halal.verdict[h.verdict]}
+                </Text>
               </Pressable>
             ))}
           </View>
