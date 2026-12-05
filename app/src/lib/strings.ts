@@ -135,6 +135,19 @@ const tr = {
     sourceOff: 'Ürün bilgisi: Open Food Facts (açık veritabanı)',
     manualTitle: 'Yazdığınız içindekiler',
     autoNote: 'Analiz, içindekiler yazısına göre otomatik yapılır. Üretici bilgisi eksik veya hatalı olabilir.',
+    symbols: {
+      title: 'Paketteki semboller',
+      ask: 'Pakette bu sembollerden biri varsa işaretleyin. Bilgi amaçlıdır, sonucu değiştirmez.',
+      names: { halal: 'Helal logosu', kosher: 'Koşer (Ⓤ, K)', vegan: 'Vegan' },
+      reported: (n: number) => (n === 1 ? '1 kişi bildirdi' : `${n} kişi bildirdi`),
+      fromDb: 'ürün bilgisinde geçiyor',
+      notes: {
+        halal: 'Kullanıcılar pakette helal logosu olduğunu bildirdi. Logoyu ve sertifika kurumunu kendiniz kontrol edin.',
+        kosher: 'Koşer ürünler domuz içermez. Yalnızca Ⓤ işareti (pareve) varsa et ve süt kaynaklı madde de içermez. Alkol içerebilir; helal sertifikası yerine geçmez.',
+        vegan: 'Vegan ürünler hayvansal madde içermez. Alkol içerebilir; helal sertifikası yerine geçmez.',
+      },
+      doubtNote: 'Bu üründe şüpheli maddeler var. Bu sembolü göz önünde bulundurarak kararı siz verin.',
+    },
     photos: {
       title: 'Fotoğraflardan barkod',
       button: 'Fotoğraflardan barkod oku',
@@ -380,6 +393,19 @@ const de: Dict = {
     sourceOff: 'Produktdaten: Open Food Facts (offene Datenbank)',
     manualTitle: 'Ihre eingegebenen Zutaten',
     autoNote: 'Die Analyse erfolgt automatisch anhand der Zutatenliste. Herstellerangaben können unvollständig oder fehlerhaft sein.',
+    symbols: {
+      title: 'Symbole auf der Packung',
+      ask: 'Markieren Sie, ob eines dieser Symbole auf der Packung ist. Nur zur Information, das Ergebnis ändert sich nicht.',
+      names: { halal: 'Halal-Logo', kosher: 'Koscher (Ⓤ, K)', vegan: 'Vegan' },
+      reported: (n: number) => (n === 1 ? '1 Person gemeldet' : `${n} Personen gemeldet`),
+      fromDb: 'laut Produktdaten',
+      notes: {
+        halal: 'Nutzer haben ein Halal-Logo auf der Packung gemeldet. Bitte Logo und Zertifizierungsstelle selbst prüfen.',
+        kosher: 'Koschere Produkte enthalten kein Schwein. Nur mit Ⓤ (pareve) enthalten sie auch nichts von Fleisch oder Milch. Alkohol ist möglich; ersetzt kein Halal-Zertifikat.',
+        vegan: 'Vegane Produkte enthalten nichts Tierisches. Alkohol ist möglich; ersetzt kein Halal-Zertifikat.',
+      },
+      doubtNote: 'Dieses Produkt enthält zweifelhafte Zutaten. Berücksichtigen Sie dieses Symbol und entscheiden Sie selbst.',
+    },
     photos: {
       title: 'Barcodes aus Fotos',
       button: 'Barcodes aus Fotos lesen',

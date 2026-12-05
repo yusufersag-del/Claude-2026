@@ -3,6 +3,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { SymbolsCard } from '@/components/SymbolsCard';
 import { VERDICT_COLOR, VERDICT_ICON } from '@/components/verdict';
 import { analyze, Analysis, Finding } from '@/lib/halalEngine';
 import { useT } from '@/lib/i18n';
@@ -295,6 +296,14 @@ export default function ProductScreen() {
             </View>
 
             {needsEntry && <IngredientEntry askName={!fromOff?.name} canShare={!!code} onAnalyze={onTyped} />}
+
+            {!!code && (
+              <SymbolsCard
+                code={code}
+                labels={current.product?.labels}
+                hasDoubt={current.analysis.findings.some((f) => f.status === 'supheli')}
+              />
+            )}
 
             {current.analysis.findings.length > 0 && (
               <View style={{ gap: space(2) }}>

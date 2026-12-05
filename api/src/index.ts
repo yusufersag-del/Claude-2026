@@ -1,6 +1,8 @@
 // Halalyst API — ortak ürün veri bankası.
 // GET  /v1/products/:code  → en çok onaylanan içindekiler bilgisi
 // POST /v1/products/:code  → kullanıcının girdiği içindekiler bilgisini kaydeder / onaylar
+// GET  /v1/symbols/:code?client=…  → kullanıcıların bildirdiği paket sembolleri (helal, koşer, vegan)
+// PUT  /v1/symbols/:code   → bu cihazın bildirdiği sembolleri günceller
 interface Env {
   DB: D1Database;
   AI: Ai;
@@ -96,7 +98,7 @@ function validGtin(code: string) {
 
 const CORS = {
   'access-control-allow-origin': '*',
-  'access-control-allow-methods': 'GET, POST, OPTIONS',
+  'access-control-allow-methods': 'GET, POST, PUT, OPTIONS',
   'access-control-allow-headers': 'content-type',
 };
 
@@ -111,6 +113,44 @@ async function textHash(text: string) {
   const norm = text.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}%]+/gu, ' ').trim();
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(norm));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+const SYMBOLS = ['halal', 'kosher', 'vegan'];
+
+async function getSymbols(env: Env, code: string, client: string) {
+  const { results } = await env.DB.prepare('SELECT symbol, COUNT(*) AS n, SUM(client = ?) AS mine FROM symbols WHERE code = ? GROUP BY symbol')
+    .bind(client, code)
+    .all<{ symbol: string; n: number; mine: number }>();
+  const counts: Record<string, number> = {};
+  const mine: string[] = [];
+  for (const r of results) {
+    counts[r.symbol] = r.n;
+    if (r.mine) mine.push(r.symbol);
+  }
+  return json({ counts, mine });
+}
+
+/** Bu cihazın bu ürün için bildirdiği sembolleri verilen listeyle değiştirir. */
+async function putSymbols(env: Env, code: string, req: Request) {
+  let body: Record<string, unknown>;
+  try {
+    body = await req.json();
+  } catch {
+    return json({ error: 'bad_json' }, 400);
+  }
+  const client = clean(body.client, 64);
+  if (!/^[a-z0-9-]{16,64}$/.test(client)) return json({ error: 'bad_client' }, 400);
+  const list = Array.isArray(body.symbols) ? [...new Set(body.symbols.filter((x): x is string => typeof x === 'string' && SYMBOLS.includes(x)))] : [];
+  const now = Date.now();
+  const recent = await env.DB.prepare('SELECT COUNT(*) AS n FROM symbols WHERE client = ? AND created_at > ?')
+    .bind(client, now - 86_400_000)
+    .first<{ n: number }>();
+  if ((recent?.n ?? 0) >= MAX_PER_DAY * 3) return json({ error: 'rate_limited' }, 429);
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM symbols WHERE code = ? AND client = ?').bind(code, client),
+    ...list.map((sym) => env.DB.prepare('INSERT INTO symbols (code, client, symbol, created_at) VALUES (?, ?, ?, ?)').bind(code, client, sym, now)),
+  ]);
+  return getSymbols(env, code, client);
 }
 
 async function getProduct(env: Env, code: string) {
@@ -245,6 +285,9 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === '/' || url.pathname === '/health') return json({ ok: true, service: 'halalyst-api' });
     if (url.pathname === '/v1/ocr' && req.method === 'POST') return ocr(env, req);
+    const sm = url.pathname.match(/^\/v1\/symbols\/(\d{8,14})$/);
+    if (sm && req.method === 'GET') return getSymbols(env, sm[1], clean(url.searchParams.get('client'), 64));
+    if (sm && req.method === 'PUT') return putSymbols(env, sm[1], req);
     const m = url.pathname.match(/^\/v1\/products\/(\d{8,14})$/);
     if (!m) return json({ error: 'not_found' }, 404);
     if (req.method === 'GET') return getProduct(env, m[1]);

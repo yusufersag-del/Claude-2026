@@ -32,3 +32,13 @@ CREATE TABLE IF NOT EXISTS ocr_usage (
   n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, client)
 );
+
+-- Kullanıcıların bildirdiği paket sembolleri (helal logosu, koşer, vegan). Sadece bilgi amaçlıdır,
+-- sonucu değiştirmez. Her cihaz bir ürün için her sembolü bir kez bildirebilir.
+CREATE TABLE IF NOT EXISTS symbols (
+  code TEXT NOT NULL,
+  client TEXT NOT NULL,
+  symbol TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (code, client, symbol)
+);
