@@ -5,5 +5,5 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "routes": [{ "pattern": "api.gethalalyst.com", "custom_domain": true }],
-  "d1_databases": [{ "binding": "DB", "database_name": "halalyst", "database_id": "REPLACE_ME" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "halalyst", "database_id": "01dec19d-28eb-4f52-ae32-48c74ef77da7" }]
 }
