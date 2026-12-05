@@ -15,7 +15,7 @@ export type CommunityProduct = {
 };
 
 let clientId: string | null = null;
-async function getClientId() {
+export async function getClientId() {
   if (clientId) return clientId;
   clientId = await AsyncStorage.getItem(CLIENT_KEY);
   if (!clientId) {

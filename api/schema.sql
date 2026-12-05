@@ -24,3 +24,11 @@ CREATE TABLE IF NOT EXISTS submissions (
   PRIMARY KEY (code, client)
 );
 CREATE INDEX IF NOT EXISTS submissions_client ON submissions (client, created_at);
+
+-- Fotoğraftan yazı okuma kullanım sayacı (ücretsiz kotayı aşmamak ve kötüye kullanımı önlemek için).
+CREATE TABLE IF NOT EXISTS ocr_usage (
+  day TEXT NOT NULL,
+  client TEXT NOT NULL,
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, client)
+);

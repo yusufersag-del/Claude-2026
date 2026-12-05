@@ -3,9 +3,17 @@
 // POST /v1/products/:code  → kullanıcının girdiği içindekiler bilgisini kaydeder / onaylar
 interface Env {
   DB: D1Database;
+  AI: Ai;
+  OCR_MODEL: string;
 }
 
 const MAX_PER_DAY = 40; // bir cihazın günde gönderebileceği en fazla ürün
+const OCR_PER_CLIENT_DAY = 25; // bir cihazın günde okutabileceği en fazla fotoğraf
+const OCR_TOTAL_DAY = 400; // tüm kullanıcılar için günlük üst sınır (ücretsiz kotada kalmak için)
+const OCR_PROMPT =
+  'This photo shows a food package. Transcribe ONLY the ingredient list (Zutaten / İçindekiler / Ingredients) exactly as printed, ' +
+  'in its original language, including E-numbers and percentages. Do not translate, explain or add anything. ' +
+  'If there is no readable ingredient list, answer exactly: NONE';
 const CORS = {
   'access-control-allow-origin': '*',
   'access-control-allow-methods': 'GET, POST, OPTIONS',
@@ -84,11 +92,61 @@ async function postProduct(env: Env, code: string, req: Request) {
   return json({ status: 'saved' }, 201);
 }
 
+/** Fotoğraftaki içindekiler yazısını okur. Fotoğraf saklanmaz. */
+async function ocr(env: Env, req: Request) {
+  let body: Record<string, unknown>;
+  try {
+    body = await req.json();
+  } catch {
+    return json({ error: 'bad_json' }, 400);
+  }
+  const image = typeof body.image === 'string' ? body.image.replace(/^data:image\/\w+;base64,/, '') : '';
+  const client = clean(body.client, 64);
+  if (!/^[a-z0-9-]{16,64}$/.test(client)) return json({ error: 'bad_client' }, 400);
+  if (image.length < 1000 || image.length > 2_000_000 || !/^[A-Za-z0-9+/=]+$/.test(image)) return json({ error: 'bad_image' }, 400);
+
+  const day = new Date().toISOString().slice(0, 10);
+  const usage = await env.DB.prepare(
+    `SELECT COALESCE(SUM(n), 0) AS total, COALESCE(SUM(CASE WHEN client = ? THEN n END), 0) AS mine FROM ocr_usage WHERE day = ?`,
+  )
+    .bind(client, day)
+    .first<{ total: number; mine: number }>();
+  if ((usage?.mine ?? 0) >= OCR_PER_CLIENT_DAY || (usage?.total ?? 0) >= OCR_TOTAL_DAY) return json({ error: 'rate_limited' }, 429);
+  await env.DB.prepare(
+    'INSERT INTO ocr_usage (day, client, n) VALUES (?, ?, 1) ON CONFLICT (day, client) DO UPDATE SET n = n + 1',
+  )
+    .bind(day, client)
+    .run();
+
+  try {
+    const out = (await env.AI.run(env.OCR_MODEL as keyof AiModels, {
+      messages: [
+        {
+          role: 'user',
+          content: [
+            { type: 'text', text: OCR_PROMPT },
+            { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${image}` } },
+          ],
+        },
+      ],
+      max_tokens: 900,
+      temperature: 0,
+    } as never)) as { response?: string };
+    const text = (out.response ?? '').trim();
+    if (!text || /^NONE\.?$/i.test(text)) return json({ error: 'no_text' }, 422);
+    return json({ text: text.slice(0, 3000) });
+  } catch (e) {
+    console.error('ocr failed', e);
+    return json({ error: 'ocr_failed' }, 502);
+  }
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
     const url = new URL(req.url);
     if (url.pathname === '/' || url.pathname === '/health') return json({ ok: true, service: 'halalyst-api' });
+    if (url.pathname === '/v1/ocr' && req.method === 'POST') return ocr(env, req);
     const m = url.pathname.match(/^\/v1\/products\/(\d{8,14})$/);
     if (!m) return json({ error: 'not_found' }, 404);
     if (req.method === 'GET') return getProduct(env, m[1]);

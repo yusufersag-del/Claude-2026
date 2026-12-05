@@ -2,12 +2,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { VERDICT_COLOR, VERDICT_ICON } from '@/components/verdict';
 import { analyze, Analysis, Finding } from '@/lib/halalEngine';
 import { useT } from '@/lib/i18n';
 import { fetchCommunity, shareCommunity } from '@/lib/community';
 import { fetchProduct, NotFoundError, Product } from '@/lib/openFoodFacts';
+import { OcrError, scanIngredients } from '@/lib/ocr';
 import { addScan } from '@/lib/scanHistory';
 import { colors, radius, space } from '@/lib/theme';
 
@@ -37,13 +38,43 @@ function IngredientEntry({ askName, canShare, onAnalyze }: EntryProps) {
   const [text, setText] = useState('');
   const [name, setName] = useState('');
   const [share, setShare] = useState(true);
+  const [reading, setReading] = useState(false);
+  const [read, setRead] = useState(false);
+
+  const runScan = async (source: 'camera' | 'library') => {
+    setReading(true);
+    try {
+      const found = await scanIngredients(source);
+      if (found) {
+        setText(found);
+        setRead(true);
+      }
+    } catch (e) {
+      const key = (typeof e === 'string' ? e : 'failed') as OcrError;
+      Alert.alert(t.halal.ocrButton, t.halal.ocrErrors[key] ?? t.halal.ocrErrors.failed);
+    } finally {
+      setReading(false);
+    }
+  };
+  const startScan = () =>
+    Alert.alert(t.halal.ocrButton, undefined, [
+      { text: t.dhikr.photoCamera, onPress: () => runScan('camera') },
+      { text: t.dhikr.photoLibrary, onPress: () => runScan('library') },
+      { text: t.dhikr.cancel, style: 'cancel' },
+    ]);
   return (
     <View style={[styles.card, { gap: space(3) }]}>
       <Text style={styles.title}>{t.halal.enterTitle}</Text>
-      <View style={styles.hintBox}>
-        <Ionicons name="scan-outline" size={20} color={colors.gold} />
-        <Text style={[styles.muted, { flex: 1, color: colors.text }]}>{t.halal.ocrHint}</Text>
-      </View>
+      <Pressable
+        style={[styles.primaryBtn, styles.photoBtn, reading && { opacity: 0.6 }]}
+        disabled={reading}
+        onPress={startScan}
+        accessibilityRole="button"
+      >
+        {reading ? <ActivityIndicator color={colors.bg} /> : <Ionicons name="camera" size={22} color={colors.bg} />}
+        <Text style={styles.primaryText}>{reading ? t.halal.ocrReading : t.halal.ocrButton}</Text>
+      </Pressable>
+      <Text style={styles.muted}>{read ? t.halal.ocrCheck : t.halal.ocrNote}</Text>
       {askName && (
         <TextInput
           value={name}
@@ -343,6 +374,7 @@ const styles = StyleSheet.create({
   findingRow: { flexDirection: 'row', gap: space(3), alignItems: 'flex-start' },
   findingText: { color: colors.text, fontSize: 15, lineHeight: 21 },
   ingredients: { color: colors.text, fontSize: 14, lineHeight: 21 },
+  photoBtn: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: space(2), alignSelf: 'stretch' },
   hintBox: { flexDirection: 'row', gap: space(2), backgroundColor: colors.goldSoft, borderRadius: radius.sm, padding: space(3) },
   textArea: { minHeight: 120, color: colors.text, fontSize: 15, backgroundColor: colors.bg, borderRadius: radius.md, padding: space(3) },
   nameInput: { color: colors.text, fontSize: 15, backgroundColor: colors.bg, borderRadius: radius.md, padding: space(3) },
