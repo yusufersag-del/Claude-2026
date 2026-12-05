@@ -27,13 +27,15 @@ export async function pickBarcodePhotos(): Promise<string[]> {
   return res.canceled ? [] : res.assets.map((a) => a.uri);
 }
 
-async function resized(uri: string, max: number, base64: boolean) {
+async function resized(uri: string, max: number, base64: boolean, rotate = false) {
   const ctx = ImageManipulator.manipulate(uri);
+  if (rotate) ctx.rotate(90);
   ctx.resize({ width: max });
   const ref = await ctx.renderAsync();
   // Dikey fotoğraflarda yükseklik sınırlansın diye ölçüye göre tekrar küçültülür.
   if (ref.height > ref.width) {
     const ctx2 = ImageManipulator.manipulate(uri);
+    if (rotate) ctx2.rotate(90);
     ctx2.resize({ height: max });
     return (await ctx2.renderAsync()).saveAsync({ format: SaveFormat.JPEG, compress: 0.75, base64 });
   }
@@ -61,7 +63,21 @@ async function readOnDevice(uri: string): Promise<string[]> {
         [DecodeHintType.TRY_HARDER, true],
       ]),
     );
-    const result = reader.decode(new BinaryBitmap(new HybridBinarizer(new RGBLuminanceSource(lum, raw.width, raw.height))));
+    // Barkod yan duruyorsa: görüntü 90° döndürülerek tekrar denenir.
+    const rotated = new Uint8ClampedArray(lum.length);
+    for (let y = 0; y < raw.height; y++) {
+      for (let x = 0; x < raw.width; x++) rotated[x * raw.height + (raw.height - 1 - y)] = lum[y * raw.width + x];
+    }
+    let result;
+    for (const [data, w, h] of [[lum, raw.width, raw.height], [rotated, raw.height, raw.width]] as const) {
+      try {
+        result = reader.decode(new BinaryBitmap(new HybridBinarizer(new RGBLuminanceSource(data, w, h))));
+        break;
+      } catch {
+        reader.reset();
+      }
+    }
+    if (!result) return [];
     const code = cleanBarcode(result.getText());
     return code ? [code] : [];
   } catch {
@@ -70,15 +86,12 @@ async function readOnDevice(uri: string): Promise<string[]> {
 }
 
 export type PhotoReadError = 'no_code' | 'limit' | 'failed';
+export type PhotoRead = { codes: string[]; unverified?: boolean };
 
-/** Bir fotoğraftaki barkodları okur. Hiç bulunamazsa PhotoReadError fırlatır. */
-export async function readBarcodes(uri: string): Promise<string[]> {
-  const local = await readOnDevice(uri);
-  if (local.length) return local;
-
+async function askServer(uri: string, rotate: boolean): Promise<PhotoRead> {
   let r: Response;
   try {
-    const img = await resized(uri, 1600, true);
+    const img = await resized(uri, 1600, true, rotate);
     r = await fetch(API, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -90,8 +103,23 @@ export async function readBarcodes(uri: string): Promise<string[]> {
   if (r.status === 422) throw 'no_code' as PhotoReadError;
   if (r.status === 429) throw 'limit' as PhotoReadError;
   if (!r.ok) throw 'failed' as PhotoReadError;
-  const j = (await r.json()) as { codes?: string[] };
+  const j = (await r.json()) as { codes?: string[]; unverified?: boolean };
   const codes = (j.codes ?? []).map((c) => cleanBarcode(c)).filter((c): c is string => !!c);
   if (!codes.length) throw 'no_code' as PhotoReadError;
-  return codes;
+  return { codes, unverified: j.unverified };
+}
+
+/** Bir fotoğraftaki barkodları okur. Hiç bulunamazsa PhotoReadError fırlatır. */
+export async function readBarcodes(uri: string): Promise<PhotoRead> {
+  const local = await readOnDevice(uri);
+  if (local.length) return { codes: local };
+  try {
+    return await askServer(uri, false);
+  } catch (e) {
+    if (e !== 'no_code') throw e;
+    // Yan duran barkodlar döndürülmüş fotoğrafta daha iyi okunabiliyor: bir kez daha denenir.
+    const second = await askServer(uri, true);
+    // Doğrulanmış ilk okuma yoksa, doğrulanmış ikinci okuma tercih edilir.
+    return second;
+  }
 }

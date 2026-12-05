@@ -17,7 +17,7 @@ type Info = { name: string; brand: string; verdict?: Verdict; certified?: boolea
 type Row =
   | { key: string; uri: string; kind: 'reading' }
   | { key: string; uri: string; kind: 'error'; error: PhotoReadError }
-  | { key: string; uri: string; kind: 'code'; code: string; info?: Info | 'none' | 'loading' };
+  | { key: string; uri: string; kind: 'code'; code: string; unverified?: boolean; info?: Info | 'none' | 'loading' };
 
 async function lookup(code: string, lang: Parameters<typeof fetchProduct>[1]): Promise<Info | 'none'> {
   let product: Product | null = null;
@@ -67,13 +67,14 @@ export default function PhotosScreen() {
     // Sırayla okunur: telefon yorulmaz, sunucu sınırı aşılmaz.
     for (const row of fresh) {
       let codes: string[];
+      let unverified: boolean | undefined;
       try {
-        codes = await readBarcodes(row.uri);
+        ({ codes, unverified } = await readBarcodes(row.uri));
       } catch (e) {
         update(row.key, (r) => [{ key: r.key, uri: r.uri, kind: 'error', error: (typeof e === 'string' ? e : 'failed') as PhotoReadError }]);
         continue;
       }
-      update(row.key, (r) => codes.map((code, i) => ({ key: `${r.key}-${i}`, uri: r.uri, kind: 'code', code, info: 'loading' })));
+      update(row.key, (r) => codes.map((code, i) => ({ key: `${r.key}-${i}`, uri: r.uri, kind: 'code', code, unverified, info: 'loading' })));
       for (const [i, code] of codes.entries()) {
         const k = `${row.key}-${i}`;
         lookup(code, lang)
@@ -117,6 +118,7 @@ export default function PhotosScreen() {
                   </Text>
                   {!!info?.brand && <Text style={styles.muted}>{info.brand}</Text>}
                   <Text style={styles.muted}>{r.code}</Text>
+                  {r.unverified && r.info === 'none' && <Text style={styles.warn}>{t.halal.photos.unverified}</Text>}
                   {verdict && (
                     <Text style={[styles.verdict, { color }]}>
                       {info?.certified && verdict === 'helal' ? t.halal.verdictCertified : t.halal.verdict[verdict]}
@@ -159,4 +161,5 @@ const styles = StyleSheet.create({
   name: { color: colors.text, fontSize: 16, fontWeight: '700' },
   verdict: { fontSize: 14, fontWeight: '800', marginTop: 2 },
   muted: { color: colors.textMuted, fontSize: 13 },
+  warn: { color: colors.doubtful, fontSize: 13 },
 });

@@ -145,6 +145,7 @@ const tr = {
       reading: 'Okunuyor…',
       readingOne: 'Barkod okunuyor…',
       notInDb: 'Ürün veri bankasında yok',
+      unverified: 'Numarayı fotoğraftaki barkodla karşılaştırın; yanlış okunmuş olabilir.',
       addIngredients: 'İçindekileri eklemek için dokunun',
       permission: 'Fotoğraflara erişim izni verilmedi. Ayarlar\'dan izin verebilirsiniz.',
       errors: {
@@ -389,6 +390,7 @@ const de: Dict = {
       reading: 'Wird gelesen…',
       readingOne: 'Barcode wird gelesen…',
       notInDb: 'Produkt nicht in der Datenbank',
+      unverified: 'Bitte die Nummer mit dem Foto vergleichen; sie könnte falsch erkannt sein.',
       addIngredients: 'Tippen, um Zutaten einzugeben',
       permission: 'Kein Zugriff auf Fotos. Sie können ihn in den Einstellungen erlauben.',
       errors: {

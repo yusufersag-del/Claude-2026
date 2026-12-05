@@ -16,9 +16,74 @@ const OCR_PROMPT =
   'If there is no readable ingredient list, answer exactly: NONE';
 const BARCODE_PER_CLIENT_DAY = 60; // fotoğraftan barkod okuma (cihazda okunamayanlar için)
 const BARCODE_PROMPT =
-  'This photo shows one or more product barcodes (EAN-13, EAN-8, UPC). Read the digits printed under each barcode. ' +
+  'This photo shows one or more retail product barcodes (EAN-13, EAN-8 or UPC-A). The photo may be rotated, sideways or upside down, ' +
+  'and the package may be curved. For each barcode, read the human-readable digits printed under/beside the bars, in order from the ' +
+  'start of the barcode to its end. Include the small single digits printed outside the bars at the start and at the end ' +
+  '(UPC-A is printed like "0 12345 67890 5" = 12 digits; EAN-13 like "4 006381 333931" = 13 digits). ' +
   'Answer with only the digits of each barcode, one barcode per line, no spaces or other text. ' +
   'If no barcode digits are readable, answer exactly: NONE';
+
+const BARCODE_MODELS = ['@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/mistralai/mistral-small-3.1-24b-instruct'];
+
+async function vision(env: Env, model: string, prompt: string, image: string, maxTokens: number) {
+  const out = (await env.AI.run(model as keyof AiModels, {
+    messages: [
+      {
+        role: 'user',
+        content: [
+          { type: 'text', text: prompt },
+          { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${image}` } },
+        ],
+      },
+    ],
+    max_tokens: maxTokens,
+    temperature: 0,
+  } as never)) as { response?: unknown };
+  const r = out.response;
+  return (typeof r === 'string' ? r : r == null ? '' : JSON.stringify(r)).trim();
+}
+
+/** Okunan rakam dizilerinden, tek rakam eksik/fazla/yanlış varsayımıyla geçerli barkod adayları. */
+function repairs(seqs: string[]) {
+  const out = new Set<string>();
+  for (const q of seqs) {
+    if (q.length < 7 || q.length > 14) continue;
+    const variants = new Set<string>();
+    for (let i = 0; i <= q.length; i++) for (let d = 0; d <= 9; d++) variants.add(q.slice(0, i) + d + q.slice(i)); // eksik rakam
+    for (let i = 0; i < q.length; i++) {
+      variants.add(q.slice(0, i) + q.slice(i + 1)); // fazla rakam
+      for (let d = 0; d <= 9; d++) variants.add(q.slice(0, i) + d + q.slice(i + 1)); // yanlış rakam
+    }
+    for (const v of variants) if (validGtin(v)) out.add(v);
+  }
+  return [...out];
+}
+
+/** Adaylardan veri bankamızda veya Open Food Facts'te gerçekten bulunan ilkini döner. */
+async function firstExisting(env: Env, candidates: string[]) {
+  if (!candidates.length || candidates.length > 60) return null;
+  const marks = candidates.map(() => '?').join(',');
+  const own = await env.DB.prepare(`SELECT code FROM entries WHERE code IN (${marks}) LIMIT 1`)
+    .bind(...candidates)
+    .first<{ code: string }>();
+  if (own) return own.code;
+  const found = await Promise.all(
+    candidates.slice(0, 30).map(async (c) => {
+      try {
+        const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${c}.json?fields=code`, {
+          headers: { 'User-Agent': 'Halalyst/0.1 (barcode check)' },
+        });
+        if (!r.ok) return null;
+        const j = (await r.json()) as { status?: number };
+        return j.status === 1 ? c : null;
+      } catch {
+        return null;
+      }
+    }),
+  );
+  const hits = found.filter((c): c is string => !!c);
+  return hits.length === 1 ? hits[0] : null; // birden fazla aday varsa tahmin etmeyiz
+}
 
 /** GTIN kontrol hanesi doğru mu (EAN-8, UPC-A, EAN-13, GTIN-14). */
 function validGtin(code: string) {
@@ -137,27 +202,32 @@ async function ocr(env: Env, req: Request) {
     .run();
 
   try {
-    const out = (await env.AI.run(env.OCR_MODEL as keyof AiModels, {
-      messages: [
-        {
-          role: 'user',
-          content: [
-            { type: 'text', text: barcode ? BARCODE_PROMPT : OCR_PROMPT },
-            { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${image}` } },
-          ],
-        },
-      ],
-      max_tokens: barcode ? 120 : 900,
-      temperature: 0,
-    } as never)) as { response?: string };
-    const text = (out.response ?? '').trim();
-    if (barcode) {
-      const codes = [...new Set((text.match(/\d[\d ]{6,20}\d/g) ?? []).map((c) => c.replace(/ /g, '')))].filter(validGtin);
-      if (!codes.length) return json({ error: 'no_text' }, 422);
-      return json({ codes });
+    if (!barcode) {
+      const text = await vision(env, env.OCR_MODEL, OCR_PROMPT, image, 900);
+      if (!text || /^NONE\.?$/i.test(text)) return json({ error: 'no_text' }, 422);
+      return json({ text: text.slice(0, 3000) });
     }
-    if (!text || /^NONE\.?$/i.test(text)) return json({ error: 'no_text' }, 422);
-    return json({ text: text.slice(0, 3000) });
+    // Barkod: iki model birlikte okur; biri yanılırsa diğeri tutabilir.
+    const reads = await Promise.allSettled(BARCODE_MODELS.map((m) => vision(env, m, BARCODE_PROMPT, image, 120)));
+    const seqs = reads.flatMap((r) => (r.status === 'fulfilled' ? (r.value.match(/\d[\d ]{5,20}\d/g) ?? []).map((c) => c.replace(/ /g, '')) : []));
+    if (reads.every((r) => r.status === 'rejected')) throw (reads[0] as PromiseRejectedResult).reason;
+    const perModel = reads.map((r) =>
+      r.status === 'fulfilled' ? new Set((r.value.match(/\d[\d ]{5,20}\d/g) ?? []).map((c) => c.replace(/ /g, '')).filter(validGtin)) : new Set<string>(),
+    );
+    // 1) İki model aynı geçerli numarayı okuduysa kesin kabul.
+    const agreed = [...perModel[0]].filter((c) => perModel.slice(1).every((m) => m.has(c)));
+    if (agreed.length) return json({ codes: agreed });
+    // 2) Geçerli adaylardan veri bankasında gerçekten bulunan.
+    const exact = [...new Set(seqs.filter(validGtin))];
+    const padded = [...new Set(seqs.filter((q) => q.length === 11 || q.length === 12).map((q) => '0' + q).filter(validGtin))];
+    const direct = await firstExisting(env, [...exact, ...padded.filter((c) => !exact.includes(c))]);
+    if (direct) return json({ codes: [direct] });
+    // 3) Bir rakam eksik veya yanlış okunduysa olası düzeltmeler: sadece gerçekten var olan ürün kabul edilir.
+    const repaired = await firstExisting(env, repairs(seqs));
+    if (repaired) return json({ codes: [repaired] });
+    // 4) Doğrulanamayan geçerli numara: kullanıcı fotoğrafla karşılaştırsın.
+    if (exact.length) return json({ codes: exact.slice(0, 1), unverified: true });
+    return json({ error: 'no_text', raw: seqs.join(' ').slice(0, 80) }, 422);
   } catch (e) {
     console.error('ocr failed', e);
     return json({ error: 'ocr_failed' }, 502);
