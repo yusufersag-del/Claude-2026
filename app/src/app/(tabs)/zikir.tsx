@@ -2,8 +2,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Haptics from 'expo-haptics';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { Alert, Image, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { deleteDhikrPhoto, photoUri, pickDhikrPhoto } from '@/lib/dhikrPhoto';
 import { Dhikr, TESBIHAT, todayStr, useDhikr } from '@/lib/dhikr';
 import { useT } from '@/lib/i18n';
 import { colors, radius, space } from '@/lib/theme';
@@ -16,6 +17,28 @@ export default function DhikrScreen() {
   const [adding, setAdding] = useState(false);
   const [newName, setNewName] = useState('');
   const [newTarget, setNewTarget] = useState('100');
+  const [newPhoto, setNewPhoto] = useState<string | null>(null);
+  const [viewer, setViewer] = useState(false);
+  const { width: winW, height: winH } = useWindowDimensions();
+
+  const choosePhoto = async (source: 'camera' | 'library') => {
+    try {
+      const name = await pickDhikrPhoto(source);
+      if (!name) return;
+      deleteDhikrPhoto(newPhoto ?? undefined);
+      setNewPhoto(name);
+    } catch {
+      Alert.alert(t.dhikr.photoPermission);
+    }
+  };
+
+  const toggleAdding = () => {
+    if (adding && newPhoto) {
+      deleteDhikrPhoto(newPhoto);
+      setNewPhoto(null);
+    }
+    setAdding((v) => !v);
+  };
 
   const inRound = count % active.target;
   const shown = count > 0 && inRound === 0 ? active.target : inRound;
@@ -33,10 +56,11 @@ export default function DhikrScreen() {
   };
 
   const saveCustom = () => {
-    const name = newName.trim();
+    const name = newName.trim() || (newPhoto ? t.dhikr.photoDefault : '');
     const target = Math.max(1, Math.min(100000, parseInt(newTarget, 10) || 100));
     if (!name) return;
-    addCustom(name, target);
+    addCustom(name, target, newPhoto ?? undefined);
+    setNewPhoto(null);
     setNewName('');
     setNewTarget('100');
     setAdding(false);
@@ -60,7 +84,7 @@ export default function DhikrScreen() {
               </Pressable>
             );
           })}
-          <Pressable onPress={() => setAdding((v) => !v)} style={styles.chip} accessibilityLabel={t.dhikr.addLabel}>
+          <Pressable onPress={toggleAdding} style={styles.chip} accessibilityLabel={t.dhikr.addLabel}>
             <Ionicons name="add" size={18} color={colors.gold} />
           </Pressable>
         </ScrollView>
@@ -87,12 +111,49 @@ export default function DhikrScreen() {
                 <Text style={styles.saveText}>{t.dhikr.add}</Text>
               </Pressable>
             </View>
-            <Text style={styles.hint}>{t.dhikr.longPressHint}</Text>
+            {newPhoto ? (
+              <View style={styles.photoRow}>
+                <Image source={{ uri: photoUri(newPhoto) }} style={styles.thumb} />
+                <Pressable
+                  style={styles.photoBtn}
+                  onPress={() => {
+                    deleteDhikrPhoto(newPhoto);
+                    setNewPhoto(null);
+                  }}
+                >
+                  <Ionicons name="trash-outline" size={18} color={colors.text} />
+                  <Text style={styles.photoBtnText}>{t.dhikr.photoRemove}</Text>
+                </Pressable>
+              </View>
+            ) : (
+              <>
+                <Text style={styles.hint}>{t.dhikr.photoAdd}</Text>
+                <View style={styles.photoRow}>
+                  <Pressable style={styles.photoBtn} onPress={() => choosePhoto('camera')}>
+                    <Ionicons name="camera-outline" size={18} color={colors.gold} />
+                    <Text style={styles.photoBtnText}>{t.dhikr.photoCamera}</Text>
+                  </Pressable>
+                  <Pressable style={styles.photoBtn} onPress={() => choosePhoto('library')}>
+                    <Ionicons name="images-outline" size={18} color={colors.gold} />
+                    <Text style={styles.photoBtnText}>{t.dhikr.photoLibrary}</Text>
+                  </Pressable>
+                </View>
+              </>
+            )}
+            <Text style={styles.hint}>
+              {t.dhikr.photoNote} {t.dhikr.longPressHint}
+            </Text>
           </View>
         )}
 
         {/* Zikir metni */}
         <View style={styles.textBlock}>
+          {!!active.photo && (
+            <Pressable onPress={() => setViewer(true)} style={{ alignSelf: 'stretch' }} accessibilityRole="imagebutton">
+              <Image source={{ uri: photoUri(active.photo) }} style={styles.photo} resizeMode="contain" />
+              <Text style={[styles.hint, { textAlign: 'center' }]}>{t.dhikr.photoOpen}</Text>
+            </Pressable>
+          )}
           {!!active.arabic && <Text style={styles.arabic}>{active.arabic}</Text>}
           <Text style={styles.reading}>{read(active)}</Text>
           <Text style={styles.meaning}>{meaning(active)}</Text>
@@ -171,6 +232,37 @@ export default function DhikrScreen() {
           </View>
         </View>
       </ScrollView>
+
+      {/* Fotoğrafı tam ekran oku ve aynı anda say */}
+      <Modal visible={viewer && !!active.photo} animationType="fade" onRequestClose={() => setViewer(false)}>
+        <SafeAreaView style={styles.viewer}>
+          <View style={styles.viewerHeader}>
+            <Pressable style={styles.viewerClose} onPress={() => setViewer(false)} accessibilityLabel={t.dhikr.close}>
+              <Ionicons name="close" size={28} color={colors.text} />
+            </Pressable>
+          </View>
+          <ScrollView
+            style={{ flex: 1 }}
+            contentContainerStyle={{ alignItems: 'center', justifyContent: 'center', flexGrow: 1 }}
+            maximumZoomScale={4}
+            minimumZoomScale={1}
+            centerContent
+          >
+            {!!active.photo && (
+              <Image source={{ uri: photoUri(active.photo) }} style={{ width: winW, height: winH - 320 }} resizeMode="contain" />
+            )}
+          </ScrollView>
+          <Pressable
+            onPress={tap}
+            style={({ pressed }) => [styles.viewerCounter, pressed && styles.counterPressed]}
+            accessibilityRole="button"
+            accessibilityLabel={t.dhikr.countA11y(shown, active.target)}
+          >
+            <Text style={styles.viewerCount}>{shown}</Text>
+            <Text style={styles.target}>/ {active.target}</Text>
+          </Pressable>
+        </SafeAreaView>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -203,6 +295,35 @@ const styles = StyleSheet.create({
   saveBtn: { backgroundColor: colors.gold, borderRadius: radius.sm, paddingHorizontal: space(5), justifyContent: 'center' },
   saveText: { color: colors.bg, fontWeight: '700' },
   hint: { color: colors.textMuted, fontSize: 12 },
+  photoRow: { flexDirection: 'row', gap: space(2), alignItems: 'center', flexWrap: 'wrap' },
+  photoBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space(2),
+    paddingVertical: space(2),
+    paddingHorizontal: space(3),
+    borderRadius: radius.full,
+    backgroundColor: colors.bg,
+  },
+  photoBtnText: { color: colors.text, fontSize: 14 },
+  thumb: { width: 64, height: 64, borderRadius: radius.sm, backgroundColor: colors.bg },
+  photo: { width: '100%', height: 220, borderRadius: radius.md, backgroundColor: colors.surface },
+  viewer: { flex: 1, backgroundColor: '#000' },
+  viewerHeader: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: space(4), paddingVertical: space(2) },
+  viewerClose: { padding: space(2), backgroundColor: colors.surface, borderRadius: radius.full },
+  viewerCounter: {
+    alignSelf: 'center',
+    width: 150,
+    height: 150,
+    borderRadius: 75,
+    marginVertical: space(4),
+    backgroundColor: colors.surfaceHigh,
+    borderWidth: 3,
+    borderColor: colors.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  viewerCount: { color: colors.text, fontSize: 48, fontWeight: '700', fontVariant: ['tabular-nums'] },
   textBlock: { alignItems: 'center', gap: space(1), minHeight: 110, justifyContent: 'center' },
   arabic: { color: colors.text, fontSize: 32, textAlign: 'center' },
   reading: { color: colors.gold, fontSize: 20, fontWeight: '600', textAlign: 'center' },

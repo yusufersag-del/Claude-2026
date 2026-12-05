@@ -66,6 +66,14 @@
           "backgroundColor": "#0B2A20",
           "resizeMode": "contain"
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Zikir yapmak istediğiniz metnin fotoğrafını seçmek için galerinize erişim gerekir. Fotoğraf sadece telefonunuzda saklanır.",
+          "cameraPermission": "Barkod okumak ve zikir metninin fotoğrafını çekmek için kamera gerekir.",
+          "microphonePermission": false
+        }
       ]
     ],
     "scheme": "halalyst",

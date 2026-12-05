@@ -1,5 +1,6 @@
 // Zikirmatik verileri ve kayıtları.
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { deleteDhikrPhoto } from './dhikrPhoto';
 import { createContext, ReactNode, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 export type Dhikr = {
@@ -11,6 +12,7 @@ export type Dhikr = {
   meaningDe?: string;
   target: number;
   custom?: boolean;
+  photo?: string; // zikir metninin fotoğrafı (dosya adı, sadece cihazda)
 };
 
 export const PRESETS: Dhikr[] = [
@@ -64,7 +66,7 @@ type Ctx = {
   undo: () => void;
   reset: () => void;
   select: (id: string) => void;
-  addCustom: (reading: string, target: number) => void;
+  addCustom: (reading: string, target: number, photo?: string) => void;
   removeCustom: (id: string) => void;
   setOption: (patch: Partial<Pick<Stored, 'haptics' | 'tesbihat'>>) => void;
 };
@@ -151,19 +153,21 @@ export function DhikrProvider({ children }: { children: ReactNode }) {
 
   const select = (id: string) => setState((s) => ({ ...s, activeId: id }));
 
-  const addCustom = (reading: string, target: number) =>
+  const addCustom = (reading: string, target: number, photo?: string) =>
     setState((s) => {
       const id = `custom-${Date.now()}`;
-      const d: Dhikr = { id, arabic: '', reading, meaning: '', target, custom: true };
+      const d: Dhikr = { id, arabic: '', reading, meaning: '', target, custom: true, photo };
       return { ...s, custom: [...s.custom, d], activeId: id, tesbihat: false };
     });
 
-  const removeCustom = (id: string) =>
+  const removeCustom = (id: string) => {
+    deleteDhikrPhoto(state.custom.find((d) => d.id === id)?.photo);
     setState((s) => ({
       ...s,
       custom: s.custom.filter((d) => d.id !== id),
       activeId: s.activeId === id ? PRESETS[0].id : s.activeId,
     }));
+  };
 
   const setOption = (patch: Partial<Pick<Stored, 'haptics' | 'tesbihat'>>) =>
     setState((s) => {
