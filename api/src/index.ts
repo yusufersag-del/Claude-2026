@@ -25,6 +25,21 @@ const BARCODE_PROMPT =
   'Answer with only the digits of each barcode, one barcode per line, no spaces or other text. ' +
   'If no barcode digits are readable, answer exactly: NONE';
 
+const SYMBOL_PROMPT =
+  'Look at this food package photo and list ONLY certification symbols or label claims that are clearly visible. ' +
+  'Allowed answers (use these exact keys): halal, kosher, kosher_dairy, kosher_meat, kosher_passover, kosher_plain_k, vegan, vegetarian, ' +
+  'no_alcohol, no_gelatin, no_pork, and halal certifiers as cert:ifanca, cert:isna, cert:hma, cert:hfsaa, cert:hmc, cert:hfa, ' +
+  'cert:halal_control, cert:ehz, cert:hqc, cert:halal_correct, cert:avs, cert:gimdes, cert:tse, cert:jakim, cert:mui. ' +
+  'Kosher symbols: U in a circle (OU), COR, MK, K in a circle (OK), K in a star (Star-K), Kof-K, cRc in a triangle, KLBD; ' +
+  'a D/DE next to it = kosher_dairy, M or Meat = kosher_meat, P = kosher_passover; a lone letter K without any shape = kosher_plain_k. ' +
+  'Do not guess from the product type or ingredients; only report symbols or words you can actually see printed. ' +
+  'Answer with the keys separated by commas, or exactly NONE.';
+const SYMBOL_KEYS = new Set([
+  'halal', 'kosher', 'kosher_dairy', 'kosher_meat', 'kosher_passover', 'kosher_plain_k', 'vegan', 'vegetarian',
+  'no_alcohol', 'no_gelatin', 'no_pork',
+  ...['ifanca', 'isna', 'hma', 'hfsaa', 'hmc', 'hfa', 'halal_control', 'ehz', 'hqc', 'halal_correct', 'avs', 'gimdes', 'tse', 'jakim', 'mui'].map((c) => `cert:${c}`),
+]);
+
 const BARCODE_MODELS = ['@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/mistralai/mistral-small-3.1-24b-instruct'];
 
 async function vision(env: Env, model: string, prompt: string, image: string, maxTokens: number) {
@@ -231,7 +246,7 @@ async function ocr(env: Env, req: Request) {
   const client = clean(body.client, 64);
   if (!/^[a-z0-9-]{16,64}$/.test(client)) return json({ error: 'bad_client' }, 400);
   if (image.length < 1000 || image.length > 2_000_000 || !/^[A-Za-z0-9+/=]+$/.test(image)) return json({ error: 'bad_image' }, 400);
-  const barcode = body.mode === 'barcode';
+  const barcode = body.mode === 'barcode' || body.mode === 'symbols';
   const key = barcode ? `b:${client}` : client;
   const perClient = barcode ? BARCODE_PER_CLIENT_DAY : OCR_PER_CLIENT_DAY;
 
@@ -249,6 +264,18 @@ async function ocr(env: Env, req: Request) {
     .run();
 
   try {
+    if (body.mode === 'symbols') {
+      // İki model ayrı ayrı bakar; sadece ikisinin de gördüğü semboller kabul edilir (yanlış alarmı azaltmak için).
+      const reads = await Promise.allSettled(BARCODE_MODELS.map((m) => vision(env, m, SYMBOL_PROMPT, image, 120)));
+      const sets = reads.map((r) =>
+        r.status === 'fulfilled' ? new Set(r.value.toLowerCase().split(/[\s,]+/).map((x) => x.replace(/[^a-z_:]/g, '')).filter((x) => SYMBOL_KEYS.has(x))) : null,
+      );
+      const ok = sets.filter((x): x is Set<string> => !!x);
+      if (!ok.length) throw (reads[0] as PromiseRejectedResult).reason;
+      const both = [...ok[0]].filter((k) => ok.every((st) => st.has(k)));
+      const debug = client.startsWith('claude-test') ? { raw: reads.map((r) => (r.status === 'fulfilled' ? r.value : 'ERR')) } : {};
+      return json({ symbols: both, ...debug });
+    }
     if (!barcode) {
       const text = await vision(env, env.OCR_MODEL, OCR_PROMPT, image, 900);
       if (!text || /^NONE\.?$/i.test(text)) return json({ error: 'no_text' }, 422);
