@@ -24,8 +24,12 @@ export type Analysis = {
   vegan: boolean;
   vegetarian: boolean;
   findings: Finding[];
-  /** Sertifika veya vegan etiketi yüzünden dikkate alınmayan bulgular. */
+  /** Sertifika, sembol veya vegan etiketi yüzünden dikkate alınmayan bulgular. */
   cleared: Finding[];
+  /** Kullanıcıların onayladığı, tanınmış bir kurumun helal logosu var (veri bankası sertifikası değil). */
+  halalLogo: boolean;
+  /** Şüpheleri gideren sembol (sonuç ekranında açıklama için). */
+  clearedBy?: 'certified' | 'halalLogo' | 'vegan' | 'kosher' | 'vegetarian';
   hasIngredients: boolean;
 };
 
@@ -307,14 +311,28 @@ export type AnalyzeInput = {
   additives?: string[];
   /** Open Food Facts biçiminde etiketler: "en:halal", "en:vegan"... */
   labels?: string[];
+  /**
+   * Pakette olduğu onaylanmış semboller: 'halal_cert' (tanınmış kurumun helal logosu), 'vegan',
+   * 'kosher' (pareve koşer), 'vegetarian'. Diğer semboller sonucu değiştirmez.
+   */
+  symbols?: string[];
 };
+
+// Vejetaryen sembolü sadece jelatin ve hayvansal yağ kaynaklı şüpheleri giderir (peynir mayası vb. kalır).
+const VEGETARIAN_CLEARS = new Set([
+  'gelatin', 'collagen', 'animalFat', 'emulsifier', 'glycerin', 'meat',
+  ...['e422', 'e470a', 'e471', 'e472e', 'e481', ...EXTRA_DOUBTFUL.filter((c) => /^e4/.test(c)), 'e570'].map((c) => `code:${c}`),
+]);
 
 export function analyze(input: AnalyzeInput): Analysis {
   const text = normalize(input.ingredientsText ?? '').replace(/\s+/g, ' ');
   const labels = (input.labels ?? []).map((l) => normalize(l));
   const certified = labels.some((l) => l.includes('halal'));
-  const vegan = labels.some((l) => /(^|:)vegan$/.test(l));
-  const vegetarian = vegan || labels.some((l) => /(^|:)vegetarian$/.test(l));
+  const sym = new Set(input.symbols ?? []);
+  const halalLogo = !certified && sym.has('halal_cert');
+  const vegan = labels.some((l) => /(^|:)vegan$/.test(l)) || sym.has('vegan');
+  const kosher = sym.has('kosher');
+  const vegetarian = vegan || labels.some((l) => /(^|:)vegetarian$/.test(l)) || sym.has('vegetarian');
 
   const all: Finding[] = [];
   for (const rule of RULES) {
@@ -358,10 +376,21 @@ export function analyze(input: AnalyzeInput): Analysis {
   // Vegan/vejetaryen etiketi hayvansal şüpheleri, helal sertifikası tüm şüpheleri giderir.
   const cleared: Finding[] = [];
   const findings: Finding[] = [];
+  let clearedBy: Analysis['clearedBy'];
   for (const f of findings0) {
-    const clear =
-      f.status === 'supheli' && (certified || (vegetarian && (f.kind === 'animal' || f.kind === 'meat' || f.kind === 'insect')));
-    (clear ? cleared : findings).push(f);
+    let by: Analysis['clearedBy'];
+    if (f.status === 'supheli') {
+      const animalSide = f.kind === 'animal' || f.kind === 'meat' || f.kind === 'insect';
+      if (certified) by = 'certified';
+      else if (halalLogo) by = 'halalLogo';
+      else if (vegan && animalSide) by = 'vegan';
+      else if (kosher && animalSide) by = 'kosher';
+      else if (vegetarian && VEGETARIAN_CLEARS.has(f.id)) by = 'vegetarian';
+    }
+    if (by) {
+      cleared.push(f);
+      clearedBy ??= by;
+    } else findings.push(f);
   }
   const order: Record<Status, number> = { haram: 0, supheli: 1, helal: 2 };
   findings.sort((a, b) => order[a.status] - order[b.status]);
@@ -369,10 +398,10 @@ export function analyze(input: AnalyzeInput): Analysis {
   const hasIngredients = text.length > 2 || codes.size > 0;
   let verdict: Verdict;
   if (findings.some((f) => f.status === 'haram')) verdict = 'haram';
-  else if (certified) verdict = 'helal';
+  else if (certified || halalLogo) verdict = 'helal';
   else if (!hasIngredients) verdict = 'unknown';
   else if (findings.some((f) => f.status === 'supheli')) verdict = 'supheli';
   else verdict = 'helal';
 
-  return { verdict, certified, vegan, vegetarian, findings, cleared, hasIngredients };
+  return { verdict, certified, vegan, vegetarian, findings, cleared, hasIngredients, halalLogo, clearedBy };
 }

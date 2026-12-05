@@ -7,7 +7,7 @@ import { SymbolsCard } from '@/components/SymbolsCard';
 import { VERDICT_COLOR, VERDICT_ICON } from '@/components/verdict';
 import { analyze, Analysis, Finding } from '@/lib/halalEngine';
 import { useT } from '@/lib/i18n';
-import { fetchCommunity, shareCommunity } from '@/lib/community';
+import { effectiveSymbols, fetchCommunity, shareCommunity, SymbolInfo } from '@/lib/community';
 import { fetchProduct, NotFoundError, Product } from '@/lib/openFoodFacts';
 import { OcrError, scanIngredients } from '@/lib/ocr';
 import { addScan } from '@/lib/scanHistory';
@@ -121,6 +121,7 @@ export default function ProductScreen() {
   const code = typeof params.code === 'string' ? params.code : undefined;
   const manualText = typeof params.text === 'string' ? params.text : undefined;
   const [state, setState] = useState<State>({ kind: 'loading' });
+  const [symInfo, setSymInfo] = useState<SymbolInfo | null>(null);
 
   const manual = useMemo(
     () => (manualText ? analyze({ ingredientsText: manualText }) : null),
@@ -198,13 +199,42 @@ export default function ProductScreen() {
     }
   };
 
-  const current: State = manual
+  const base: State = manual
     ? { kind: 'ready', analysis: manual, text: manualText ?? '' }
     : typedResult
       ? { kind: 'ready', product: baseProduct, analysis: typedResult, text: typed ?? '' }
       : state;
+  // Pakette olduğu onaylanan semboller (helal logosu, vegan, koşer, vejetaryen) sonucu yeniden hesaplatır.
+  const symbols = effectiveSymbols(symInfo);
+  const current: State =
+    base.kind === 'ready' && symbols.length && !manual
+      ? {
+          ...base,
+          analysis: analyze({ ingredientsText: base.text, additives: base.product?.additives, labels: base.product?.labels, symbols }),
+        }
+      : base;
+  const shownVerdict = current.kind === 'ready' ? current.analysis.verdict : undefined;
+  const symbolKey = symbols.join(',');
+  useEffect(() => {
+    // Semboller sonucu değiştirdiyse geçmişteki kaydı da güncelle.
+    if (!code || !symbolKey || current.kind !== 'ready' || !current.analysis.hasIngredients) return;
+    addScan({
+      code,
+      name: current.product?.name ?? '',
+      brand: current.product?.brand ?? '',
+      verdict: current.analysis.verdict,
+      certified: current.analysis.certified,
+      at: Date.now(),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [code, symbolKey, shownVerdict]);
   // "Helal" ifadesi sadece ambalajında helal sertifikası olan ürünlerde kullanılır.
   const certifiedOk = current.kind === 'ready' && current.analysis.certified && current.analysis.verdict === 'helal';
+  const logoOk = current.kind === 'ready' && current.analysis.halalLogo && current.analysis.verdict === 'helal';
+  const symbolCleared =
+    current.kind === 'ready' && current.analysis.verdict === 'helal' && !certifiedOk && !logoOk && current.analysis.clearedBy
+      ? current.analysis.clearedBy
+      : undefined;
   const needsEntry =
     !typedResult && !manual && (state.kind === 'notFound' || (state.kind === 'ready' && state.analysis.verdict === 'unknown'));
 
@@ -275,15 +305,21 @@ export default function ProductScreen() {
 
             <View style={[styles.verdict, { borderColor: VERDICT_COLOR[current.analysis.verdict] }]}>
               <Ionicons
-                name={certifiedOk ? 'shield-checkmark' : VERDICT_ICON[current.analysis.verdict]}
+                name={certifiedOk || logoOk ? 'shield-checkmark' : VERDICT_ICON[current.analysis.verdict]}
                 size={64}
                 color={VERDICT_COLOR[current.analysis.verdict]}
               />
               <Text style={[styles.verdictText, { color: VERDICT_COLOR[current.analysis.verdict] }]}>
-                {certifiedOk ? t.halal.verdictCertified : t.halal.verdict[current.analysis.verdict]}
+                {certifiedOk ? t.halal.verdictCertified : logoOk ? t.halal.verdictLogo : t.halal.verdict[current.analysis.verdict]}
               </Text>
               <Text style={styles.verdictNote}>
-                {certifiedOk ? t.halal.certifiedNote : t.halal.verdictNote[current.analysis.verdict]}
+                {certifiedOk
+                  ? t.halal.certifiedNote
+                  : logoOk
+                    ? t.halal.logoNote
+                    : symbolCleared
+                      ? t.halal.symbolClearedNote(t.halal.symbols.names[symbolCleared === 'kosher' ? 'kosher' : symbolCleared === 'vegan' ? 'vegan' : 'vegetarian'])
+                      : t.halal.verdictNote[current.analysis.verdict]}
               </Text>
               <View style={styles.tags}>
                 {current.analysis.certified && !certifiedOk && <Text style={styles.tag}>✓ {t.halal.certified}</Text>}
@@ -302,6 +338,7 @@ export default function ProductScreen() {
                 code={code}
                 labels={current.product?.labels}
                 hasDoubt={current.analysis.findings.some((f) => f.status === 'supheli')}
+                onChange={setSymInfo}
               />
             )}
 
@@ -318,7 +355,7 @@ export default function ProductScreen() {
 
             {current.analysis.cleared.length > 0 && (
               <View style={{ gap: space(2) }}>
-                <Text style={styles.sectionTitle}>{t.halal.cleared}</Text>
+                <Text style={styles.sectionTitle}>{current.analysis.clearedBy && current.analysis.clearedBy !== 'certified' ? t.halal.clearedBySymbol : t.halal.cleared}</Text>
                 <View style={[styles.card, { opacity: 0.7 }]}>
                   {current.analysis.cleared.map((f) => (
                     <FindingRow key={f.id} f={f} />

@@ -82,3 +82,18 @@ export async function saveSymbols(code: string, symbols: (SymbolKey | CertKey)[]
     return null;
   }
 }
+
+/**
+ * Sonucu etkileyen semboller: kullanıcının kendi işaretledikleri veya en az iki kişinin bildirdikleri.
+ * Tek kişinin bildirimi herkesin sonucunu değiştirmesin diye.
+ * Döner: 'halal_cert' (tanınmış kurum logosu), 'vegan', 'kosher', 'vegetarian'.
+ */
+export function effectiveSymbols(info: SymbolInfo | null): string[] {
+  if (!info) return [];
+  const mine = new Set<string>(info.mine);
+  const ok = (k: string) => mine.has(k) || ((info.counts as Record<string, number | undefined>)[k] ?? 0) >= 2;
+  const out: string[] = [];
+  if (Object.keys(info.counts).some((k) => k.startsWith('cert:') && k !== 'cert:other' && ok(k))) out.push('halal_cert');
+  for (const k of ['vegan', 'kosher', 'vegetarian']) if (ok(k)) out.push(k);
+  return out;
+}

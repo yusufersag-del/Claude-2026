@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { VERDICT_COLOR, VERDICT_ICON } from '@/components/verdict';
-import { fetchCommunity } from '@/lib/community';
+import { effectiveSymbols, fetchCommunity, fetchSymbols } from '@/lib/community';
 import { analyze, Verdict } from '@/lib/halalEngine';
 import { useT } from '@/lib/i18n';
 import { fetchProduct, NotFoundError, Product } from '@/lib/openFoodFacts';
@@ -13,7 +13,7 @@ import { pickBarcodePhotos, PhotoReadError, readBarcodes } from '@/lib/photoBarc
 import { addScan } from '@/lib/scanHistory';
 import { colors, radius, space } from '@/lib/theme';
 
-type Info = { name: string; brand: string; verdict?: Verdict; certified?: boolean };
+type Info = { name: string; brand: string; verdict?: Verdict; certified?: boolean; halalLogo?: boolean };
 type Row =
   | { key: string; uri: string; kind: 'reading' }
   | { key: string; uri: string; kind: 'error'; error: PhotoReadError }
@@ -39,9 +39,10 @@ async function lookup(code: string, lang: Parameters<typeof fetchProduct>[1]): P
   }
   if (!text && !product) return 'none';
   if (!text) return { name, brand };
-  const a = analyze({ ...(product ?? { additives: [], labels: [] }), ingredientsText: text });
+  const symbols = effectiveSymbols(await fetchSymbols(code));
+  const a = analyze({ ...(product ?? { additives: [], labels: [] }), ingredientsText: text, symbols });
   addScan({ code, name, brand, verdict: a.verdict, certified: a.certified, at: Date.now() });
-  return { name, brand, verdict: a.verdict, certified: a.certified };
+  return { name, brand, verdict: a.verdict, certified: a.certified, halalLogo: a.halalLogo };
 }
 
 export default function PhotosScreen() {
@@ -125,7 +126,11 @@ export default function PhotosScreen() {
                   {r.unverified && r.info === 'none' && <Text style={styles.warn}>{t.halal.photos.unverified}</Text>}
                   {verdict && (
                     <Text style={[styles.verdict, { color }]}>
-                      {info?.certified && verdict === 'helal' ? t.halal.verdictCertified : t.halal.verdict[verdict]}
+                      {info?.certified && verdict === 'helal'
+                        ? t.halal.verdictCertified
+                        : info?.halalLogo && verdict === 'helal'
+                          ? t.halal.verdictLogo
+                          : t.halal.verdict[verdict]}
                     </Text>
                   )}
                   {(r.info === 'none' || (info && !verdict)) && <Text style={styles.muted}>{t.halal.photos.addIngredients}</Text>}

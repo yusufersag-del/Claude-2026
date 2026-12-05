@@ -265,14 +265,21 @@ async function ocr(env: Env, req: Request) {
 
   try {
     if (body.mode === 'symbols') {
-      // İki model ayrı ayrı bakar; sadece ikisinin de gördüğü semboller kabul edilir (yanlış alarmı azaltmak için).
+      // İki model ayrı ayrı bakar; ikisinin bulduğu her şey önerilir (kullanıcı uygulamada onaylar).
       const reads = await Promise.allSettled(BARCODE_MODELS.map((m) => vision(env, m, SYMBOL_PROMPT, image, 120)));
-      const sets = reads.map((r) =>
-        r.status === 'fulfilled' ? new Set(r.value.toLowerCase().split(/[\s,]+/).map((x) => x.replace(/[^a-z_:]/g, '')).filter((x) => SYMBOL_KEYS.has(x))) : null,
-      );
-      const ok = sets.filter((x): x is Set<string> => !!x);
-      if (!ok.length) throw (reads[0] as PromiseRejectedResult).reason;
-      const both = [...ok[0]].filter((k) => ok.every((st) => st.has(k)));
+      if (reads.every((r) => r.status === 'rejected')) throw (reads[0] as PromiseRejectedResult).reason;
+      const found = new Set<string>();
+      for (const r of reads) {
+        if (r.status !== 'fulfilled') continue;
+        const t = r.value.toLowerCase();
+        const tokens = t.split(/[\s,;]+/).map((y) => y.replace(/[^a-z_:ⓤ]/g, ''));
+        for (const x of tokens) if (SYMBOL_KEYS.has(x)) found.add(x);
+        if (tokens.some((x) => x === 'u' || x === 'ou' || x === 'ⓤ')) found.add('kosher');
+        // Modeller bazen anahtar yerine tarif yazıyor.
+        if (/u in a circle|\(ou\)|\bou\b|ⓤ|\bcor\b|star-k|kof-k|klbd|\bcrc\b|\bmk\b|k in a circle|k in a star/.test(t)) found.add('kosher');
+      }
+      if (found.has('kosher_plain_k') && found.has('kosher')) found.delete('kosher_plain_k');
+      const both = [...found];
       const debug = client.startsWith('claude-test') ? { raw: reads.map((r) => (r.status === 'fulfilled' ? r.value : 'ERR')) } : {};
       return json({ symbols: both, ...debug });
     }

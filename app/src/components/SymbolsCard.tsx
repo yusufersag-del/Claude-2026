@@ -3,9 +3,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { CertKey, fetchSymbols, saveSymbols, SymbolInfo, SymbolKey } from '@/lib/community';
 import { useT } from '@/lib/i18n';
+import { detectSymbols, OcrError } from '@/lib/ocr';
 import { colors, radius, space } from '@/lib/theme';
 
 const KEYS: SymbolKey[] = ['halal', 'kosher', 'kosher_dairy', 'vegan', 'vegetarian', 'no_alcohol', 'no_gelatin', 'no_pork'];
@@ -49,13 +50,17 @@ const LABEL_HINTS: Record<SymbolKey, string[]> = {
   no_pork: ['no-pork', 'pork-free', 'without-pork', 'ohne-schwein', 'schweinefleischfrei'],
 };
 
-type Props = { code: string; labels?: string[]; hasDoubt: boolean };
+type Props = { code: string; labels?: string[]; hasDoubt: boolean; onChange?: (info: SymbolInfo | null) => void };
 
-export function SymbolsCard({ code, labels = [], hasDoubt }: Props) {
+export function SymbolsCard({ code, labels = [], hasDoubt, onChange }: Props) {
   const { t } = useT();
   const s = t.halal.symbols;
   const [info, setInfo] = useState<SymbolInfo | null>(null);
   const [saving, setSaving] = useState(false);
+  useEffect(() => {
+    onChange?.(info);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [info]);
 
   useEffect(() => {
     let cancelled = false;
@@ -89,6 +94,52 @@ export function SymbolsCard({ code, labels = [], hasDoubt }: Props) {
     setSaving(false);
   };
 
+  const [detecting, setDetecting] = useState(false);
+  const runDetect = async (source: 'camera' | 'library') => {
+    setDetecting(true);
+    let found: string[] | null;
+    try {
+      found = await detectSymbols(source);
+    } catch (e) {
+      const key = (typeof e === 'string' ? e : 'failed') as OcrError;
+      Alert.alert(s.detect, t.halal.ocrErrors[key] ?? t.halal.ocrErrors.failed);
+      setDetecting(false);
+      return;
+    }
+    setDetecting(false);
+    if (!found) return;
+    // Kartta seçilebilen semboller önerilir; koşer "M/P/tek K" sadece bilgi olarak söylenir.
+    const markable = new Set<SymbolKey | CertKey>();
+    const infoOnly: string[] = [];
+    for (const f of found) {
+      if ((KEYS as string[]).includes(f)) markable.add(f as SymbolKey);
+      else if (f.startsWith('cert:')) {
+        markable.add('halal');
+        markable.add(CERTIFIERS.some(([c]) => `cert:${c}` === f) ? (f as CertKey) : 'cert:other');
+      } else if (f === 'kosher_meat' || f === 'kosher_passover' || f === 'kosher_plain_k') infoOnly.push(s.detectInfo[f]);
+    }
+    if (!markable.size && !infoOnly.length) {
+      Alert.alert(s.detect, s.detectNone);
+      return;
+    }
+    const names = [...markable].map((k) => (k.startsWith('cert:') ? certName(k.slice(5)) : s.names[k as SymbolKey]));
+    const message = [names.length ? names.join(', ') : '', ...infoOnly].filter(Boolean).join('\n\n');
+    if (!markable.size) {
+      Alert.alert(s.detectFound, message);
+      return;
+    }
+    Alert.alert(s.detectFound, `${message}\n\n${s.detectAsk}`, [
+      { text: s.detectNo, style: 'cancel' },
+      { text: s.detectYes, onPress: () => save(new Set([...mine, ...markable])) },
+    ]);
+  };
+  const startDetect = () =>
+    Alert.alert(s.detect, s.detectHint, [
+      { text: t.dhikr.photoCamera, onPress: () => runDetect('camera') },
+      { text: t.dhikr.photoLibrary, onPress: () => runDetect('library') },
+      { text: t.dhikr.cancel, style: 'cancel' },
+    ]);
+
   const toggle = (k: SymbolKey | CertKey) => {
     if (saving) return;
     const next = new Set(mine);
@@ -107,6 +158,10 @@ export function SymbolsCard({ code, labels = [], hasDoubt }: Props) {
     <View style={styles.card}>
       <Text style={styles.title}>{s.title}</Text>
       <Text style={styles.muted}>{s.ask}</Text>
+      <Pressable style={[styles.detectBtn, detecting && { opacity: 0.6 }]} onPress={startDetect} disabled={detecting} accessibilityRole="button">
+        {detecting ? <ActivityIndicator color={colors.bg} /> : <Ionicons name="camera" size={18} color={colors.bg} />}
+        <Text style={styles.detectText}>{detecting ? s.detecting : s.detect}</Text>
+      </Pressable>
       <Pressable onPress={() => router.push('/semboller')} style={styles.guideLink} accessibilityRole="link">
         <Ionicons name="book-outline" size={16} color={colors.gold} />
         <Text style={styles.guideText}>{t.halal.guide.link}</Text>
@@ -192,6 +247,8 @@ const styles = StyleSheet.create({
   certChip: { borderWidth: 1, borderColor: colors.border, borderRadius: radius.full, paddingVertical: space(1.5), paddingHorizontal: space(3) },
   certText: { color: colors.text, fontSize: 13, fontWeight: '600' },
   certLine: { color: colors.text, fontSize: 13, fontWeight: '600' },
+  detectBtn: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: space(2), backgroundColor: colors.gold, borderRadius: radius.full, paddingVertical: space(2.5) },
+  detectText: { color: colors.bg, fontWeight: '800', fontSize: 15 },
   guideLink: { flexDirection: 'row', alignItems: 'center', gap: space(1) },
   guideText: { color: colors.gold, fontSize: 14, fontWeight: '700', textDecorationLine: 'underline' },
   chipOn: { backgroundColor: colors.gold },
