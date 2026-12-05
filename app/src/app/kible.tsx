@@ -3,7 +3,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Haptics from 'expo-haptics';
 import * as Location from 'expo-location';
-import { Stack } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useT } from '@/lib/i18n';
@@ -48,9 +48,13 @@ export default function QiblaScreen() {
   const { settings } = useSettings();
   const place = settings.place;
   const qibla = qiblaDirection(place);
-  const [status, setStatus] = useState<Status>(Platform.OS === 'web' ? 'unsupported' : 'starting');
-  const [heading, setHeading] = useState<number | null>(null);
-  const [rotation] = useState(() => new Animated.Value(0));
+  // Web'de pusula sensörü yok. ?demo=<derece> sadece web'de, mağaza ekran görüntüleri içindir.
+  const { demo } = useLocalSearchParams<{ demo?: string }>();
+  const demoHeading = Platform.OS === 'web' && typeof demo === 'string' && demo !== '' ? Number(demo) : NaN;
+  const hasDemo = !Number.isNaN(demoHeading);
+  const [status, setStatus] = useState<Status>(hasDemo ? 'ok' : Platform.OS === 'web' ? 'unsupported' : 'starting');
+  const [heading, setHeading] = useState<number | null>(hasDemo ? demoHeading : null);
+  const [rotation] = useState(() => new Animated.Value(hasDemo ? -demoHeading : 0));
   const unwrapped = useRef<number | null>(null);
   const wasAligned = useRef(false);
 
