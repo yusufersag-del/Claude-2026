@@ -227,6 +227,11 @@ async function ocr(env: Env, req: Request) {
     if (repaired) return json({ codes: [repaired] });
     // 4) Doğrulanamayan geçerli numara: kullanıcı fotoğrafla karşılaştırsın.
     if (exact.length) return json({ codes: exact.slice(0, 1), unverified: true });
+    // Geçici hata ayıklama kaydı: sadece okunan rakamlar (fotoğraf yok).
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS debug_reads (at INTEGER, size INTEGER, raw TEXT)').run();
+    await env.DB.prepare('INSERT INTO debug_reads VALUES (?, ?, ?)')
+      .bind(Date.now(), image.length, reads.map((r) => (r.status === 'fulfilled' ? r.value : 'ERR ' + String(r.reason))).join(' || ').slice(0, 300))
+      .run();
     return json({ error: 'no_text', raw: seqs.join(' ').slice(0, 80) }, 422);
   } catch (e) {
     console.error('ocr failed', e);
