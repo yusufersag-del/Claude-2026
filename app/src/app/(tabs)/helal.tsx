@@ -59,106 +59,110 @@ function Header({ query, setQuery }: { query: string; setQuery: (q: string) => v
     <View style={{ gap: space(2), marginBottom: space(2) }}>
       <Text style={styles.title}>{t.halal.title}</Text>
 
-      {/* 1) Barkodla sorgulama: kamera, fotoğraflar veya numara */}
-      <View style={styles.group}>
-        <View style={styles.groupHead}>
-          <Ionicons name="barcode-outline" size={24} color={colors.gold} />
-          <View style={{ flex: 1 }}>
-            <Text style={styles.groupTitle}>{t.halal.hub.barcodeTitle}</Text>
-          </View>
-        </View>
-        <View style={styles.row}>
-          <Pressable style={[styles.bigBtn, { flex: 1 }]} onPress={() => router.push('/tara')} accessibilityRole="button">
-            <Ionicons name="scan-outline" size={22} color={colors.bg} />
-            <Text style={styles.bigBtnText} numberOfLines={1} adjustsFontSizeToFit>{t.halal.hub.camera}</Text>
-          </Pressable>
-          <Pressable style={[styles.outlineBtn, { flex: 1 }]} onPress={() => router.push('/fotolar')} accessibilityRole="button">
-            <Ionicons name="images-outline" size={20} color={colors.gold} />
-            <Text style={styles.outlineBtnText} numberOfLines={1} adjustsFontSizeToFit>{t.halal.hub.photos}</Text>
-          </Pressable>
-        </View>
-        <View style={[styles.search, styles.barcodeBox]}>
-          <Ionicons name="keypad-outline" size={18} color={colors.textMuted} />
-          <TextInput
-            value={barcode}
-            onChangeText={setBarcode}
-            placeholder={t.halal.barcodePh}
-            placeholderTextColor={colors.textMuted}
-            style={styles.input}
-            keyboardType="number-pad"
-            returnKeyType="search"
-            onSubmitEditing={lookup}
-          />
-          <Pressable onPress={lookup} style={styles.smallBtn} accessibilityRole="button">
-            <Text style={styles.smallBtnText}>{t.halal.go}</Text>
-          </Pressable>
-        </View>
-        {barcodeError && <Text style={styles.error}>{t.halal.invalidBarcode}</Text>}
-      </View>
+      {/* Ana özellikler: her biri ayrı kutuda, aralarında boşluk */}
+      <View style={{ gap: space(4) }}>
 
-      {/* 2) İçindekiler analizi: fotoğraf çek, fotoğraf yükle veya yaz */}
-      <View style={styles.group}>
-        <View style={styles.groupHead}>
-          <Ionicons name="document-text-outline" size={24} color={colors.gold} />
-          <View style={{ flex: 1 }}>
-            <Text style={styles.groupTitle}>{t.halal.hub.ingTitle}</Text>
-            <Text style={styles.groupNote}>{t.halal.hub.ingNote}</Text>
+        {/* 1) Barkodla sorgulama: kamera, fotoğraflar veya numara */}
+        <View style={styles.group}>
+          <View style={styles.groupHead}>
+            <Ionicons name="barcode-outline" size={24} color={colors.gold} />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.groupTitle}>{t.halal.hub.barcodeTitle}</Text>
+            </View>
           </View>
-        </View>
-        {reading ? (
-          <View style={[styles.outlineBtn, { opacity: 0.8 }]}>
-            <ActivityIndicator color={colors.gold} />
-            <Text style={styles.outlineBtnText} numberOfLines={1} adjustsFontSizeToFit>{t.halal.ocrReading}</Text>
-          </View>
-        ) : (
           <View style={styles.row}>
-            <Pressable style={[styles.outlineBtn, { flex: 1 }]} onPress={() => runScan('camera')} accessibilityRole="button">
-              <Ionicons name="camera-outline" size={20} color={colors.gold} />
-              <Text style={styles.outlineBtnText} numberOfLines={1} adjustsFontSizeToFit>{t.halal.hub.takePhoto}</Text>
+            <Pressable style={[styles.bigBtn, { flex: 1 }]} onPress={() => router.push('/tara')} accessibilityRole="button">
+              <Ionicons name="scan-outline" size={22} color={colors.bg} />
+              <Text style={styles.bigBtnText} numberOfLines={1} adjustsFontSizeToFit>{t.halal.hub.camera}</Text>
             </Pressable>
-            <Pressable style={[styles.outlineBtn, { flex: 1 }]} onPress={() => runScan('library')} accessibilityRole="button">
-              <Ionicons name="cloud-upload-outline" size={20} color={colors.gold} />
-              <Text style={styles.outlineBtnText} numberOfLines={1} adjustsFontSizeToFit>{t.halal.hub.upload}</Text>
+            <Pressable style={[styles.outlineBtn, { flex: 1 }]} onPress={() => router.push('/fotolar')} accessibilityRole="button">
+              <Ionicons name="images-outline" size={20} color={colors.gold} />
+              <Text style={styles.outlineBtnText} numberOfLines={1} adjustsFontSizeToFit>{t.halal.hub.photos}</Text>
             </Pressable>
           </View>
-        )}
-        {ingError && <Text style={styles.error}>{ingError}</Text>}
-        {read && <Text style={styles.groupNote}>{t.halal.ocrCheck}</Text>}
-        <TextInput
-          value={text}
-          onChangeText={(v) => {
-            setText(v);
-            if (!v) setRead(false);
-          }}
-          placeholder={t.halal.hub.typePh}
-          placeholderTextColor={colors.textMuted}
-          style={styles.textArea}
-          multiline
-          textAlignVertical="top"
-        />
-        {!!text.trim() && (
-          <Pressable
-            style={styles.analyzeBtn}
-            onPress={() => router.push({ pathname: '/urun', params: { text } })}
-            accessibilityRole="button"
-          >
-            <Text style={styles.analyzeText}>{t.halal.analyze}</Text>
-          </Pressable>
-        )}
-      </View>
-
-      {/* 3) Sembol rehberi */}
-      <Pressable style={styles.guideRow} onPress={() => router.push('/semboller')} accessibilityRole="button">
-        <Ionicons name="book-outline" size={22} color={colors.gold} />
-        <View style={{ flex: 1 }}>
-          <Text style={styles.guideTitle}>{t.halal.guide.button}</Text>
-          <Text style={styles.groupNote} numberOfLines={1}>{t.halal.hub.guideNote}</Text>
+          <View style={[styles.search, styles.barcodeBox]}>
+            <Ionicons name="keypad-outline" size={18} color={colors.textMuted} />
+            <TextInput
+              value={barcode}
+              onChangeText={setBarcode}
+              placeholder={t.halal.barcodePh}
+              placeholderTextColor={colors.textMuted}
+              style={styles.input}
+              keyboardType="number-pad"
+              returnKeyType="search"
+              onSubmitEditing={lookup}
+            />
+            <Pressable onPress={lookup} style={styles.smallBtn} accessibilityRole="button">
+              <Text style={styles.smallBtnText}>{t.halal.go}</Text>
+            </Pressable>
+          </View>
+          {barcodeError && <Text style={styles.error}>{t.halal.invalidBarcode}</Text>}
         </View>
-        <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
-      </Pressable>
+
+        {/* 2) İçindekiler analizi: fotoğraf çek, fotoğraf yükle veya yaz */}
+        <View style={styles.group}>
+          <View style={styles.groupHead}>
+            <Ionicons name="document-text-outline" size={24} color={colors.gold} />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.groupTitle}>{t.halal.hub.ingTitle}</Text>
+              <Text style={styles.groupNote}>{t.halal.hub.ingNote}</Text>
+            </View>
+          </View>
+          {reading ? (
+            <View style={[styles.outlineBtn, { opacity: 0.8 }]}>
+              <ActivityIndicator color={colors.gold} />
+              <Text style={styles.outlineBtnText} numberOfLines={1} adjustsFontSizeToFit>{t.halal.ocrReading}</Text>
+            </View>
+          ) : (
+            <View style={styles.row}>
+              <Pressable style={[styles.outlineBtn, { flex: 1 }]} onPress={() => runScan('camera')} accessibilityRole="button">
+                <Ionicons name="camera-outline" size={20} color={colors.gold} />
+                <Text style={styles.outlineBtnText} numberOfLines={1} adjustsFontSizeToFit>{t.halal.hub.takePhoto}</Text>
+              </Pressable>
+              <Pressable style={[styles.outlineBtn, { flex: 1 }]} onPress={() => runScan('library')} accessibilityRole="button">
+                <Ionicons name="cloud-upload-outline" size={20} color={colors.gold} />
+                <Text style={styles.outlineBtnText} numberOfLines={1} adjustsFontSizeToFit>{t.halal.hub.upload}</Text>
+              </Pressable>
+            </View>
+          )}
+          {ingError && <Text style={styles.error}>{ingError}</Text>}
+          {read && <Text style={styles.groupNote}>{t.halal.ocrCheck}</Text>}
+          <TextInput
+            value={text}
+            onChangeText={(v) => {
+              setText(v);
+              if (!v) setRead(false);
+            }}
+            placeholder={t.halal.hub.typePh}
+            placeholderTextColor={colors.textMuted}
+            style={styles.textArea}
+            multiline
+            textAlignVertical="top"
+          />
+          {!!text.trim() && (
+            <Pressable
+              style={styles.analyzeBtn}
+              onPress={() => router.push({ pathname: '/urun', params: { text } })}
+              accessibilityRole="button"
+            >
+              <Text style={styles.analyzeText}>{t.halal.analyze}</Text>
+            </Pressable>
+          )}
+        </View>
+
+        {/* 3) Sembol rehberi */}
+        <Pressable style={styles.guideRow} onPress={() => router.push('/semboller')} accessibilityRole="button">
+          <Ionicons name="book-outline" size={22} color={colors.gold} />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.guideTitle}>{t.halal.guide.button}</Text>
+            <Text style={styles.groupNote} numberOfLines={1}>{t.halal.hub.guideNote}</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
+        </Pressable>
+      </View>
 
       {history.length > 0 && (
-        <View style={{ gap: space(2) }}>
+        <View style={styles.historySection}>
           <View style={styles.sectionRow}>
             <Text style={styles.sectionTitle}>{t.halal.recent}</Text>
             <Pressable onPress={clearScans} hitSlop={8}>
@@ -188,7 +192,7 @@ function Header({ query, setQuery }: { query: string; setQuery: (q: string) => v
         </View>
       )}
 
-      <Text style={[styles.sectionTitle, { marginTop: space(2) }]}>{t.halal.ecodes}</Text>
+      <Text style={[styles.sectionTitle, styles.ecodesTitle]}>{t.halal.ecodes}</Text>
       <View style={styles.search}>
         <Ionicons name="search" size={18} color={colors.textMuted} />
         <TextInput
@@ -302,6 +306,14 @@ const styles = StyleSheet.create({
   },
   analyzeBtn: { backgroundColor: colors.gold, borderRadius: radius.full, paddingVertical: space(3), alignItems: 'center' },
   analyzeText: { color: colors.bg, fontWeight: '800', fontSize: 16 },
+  historySection: {
+    gap: space(2),
+    marginTop: space(6),
+    paddingTop: space(4),
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.border,
+  },
+  ecodesTitle: { marginTop: space(6), paddingTop: space(4), borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
   sectionRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   sectionTitle: { color: colors.textMuted, fontSize: 14, fontWeight: '600' },
   link: { color: colors.gold, fontSize: 13 },
