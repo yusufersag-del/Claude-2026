@@ -67,6 +67,9 @@ const tr = {
     photoOpen: 'Büyütmek için dokunun',
     photoNote: 'Fotoğraf sadece bu telefonda saklanır.',
     close: 'Kapat',
+    newDhikr: 'Yeni zikir',
+    photoDhikr: 'Fotoğraftan zikir',
+    cancel: 'Vazgeç',
   },
   halal: {
     title: 'Helal Rehberi',
@@ -272,6 +275,9 @@ const de: Dict = {
     photoOpen: 'Zum Vergrößern tippen',
     photoNote: 'Das Foto wird nur auf diesem Telefon gespeichert.',
     close: 'Schließen',
+    newDhikr: 'Neuer Dhikr',
+    photoDhikr: 'Dhikr aus Foto',
+    cancel: 'Abbrechen',
   },
   halal: {
     title: 'Halal-Ratgeber',

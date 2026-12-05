@@ -21,16 +21,25 @@ export default function DhikrScreen() {
   const [viewer, setViewer] = useState(false);
   const { width: winW, height: winH } = useWindowDimensions();
 
-  const choosePhoto = async (source: 'camera' | 'library') => {
+  const choosePhoto = async (source: 'camera' | 'library', openForm = false) => {
     try {
       const name = await pickDhikrPhoto(source);
       if (!name) return;
       deleteDhikrPhoto(newPhoto ?? undefined);
       setNewPhoto(name);
+      if (openForm) setAdding(true);
     } catch {
       Alert.alert(t.dhikr.photoPermission);
     }
   };
+
+  // "Fotoğraftan zikir": önce kaynak sorulur, fotoğraf seçilince ekleme kartı açılır.
+  const startPhotoDhikr = () =>
+    Alert.alert(t.dhikr.photoDhikr, t.dhikr.photoNote, [
+      { text: t.dhikr.photoCamera, onPress: () => choosePhoto('camera', true) },
+      { text: t.dhikr.photoLibrary, onPress: () => choosePhoto('library', true) },
+      { text: t.dhikr.cancel, style: 'cancel' },
+    ]);
 
   const toggleAdding = () => {
     if (adding && newPhoto) {
@@ -84,10 +93,23 @@ export default function DhikrScreen() {
               </Pressable>
             );
           })}
-          <Pressable onPress={toggleAdding} style={styles.chip} accessibilityLabel={t.dhikr.addLabel}>
-            <Ionicons name="add" size={18} color={colors.gold} />
-          </Pressable>
         </ScrollView>
+
+        {/* Ekleme seçenekleri: her zaman görünür */}
+        <View style={styles.quickRow}>
+          <Pressable
+            style={[styles.quickBtn, adding && !newPhoto && styles.quickBtnActive]}
+            onPress={toggleAdding}
+            accessibilityRole="button"
+          >
+            <Ionicons name={adding ? 'close' : 'add-circle-outline'} size={20} color={colors.gold} />
+            <Text style={styles.quickText}>{t.dhikr.newDhikr}</Text>
+          </Pressable>
+          <Pressable style={styles.quickBtn} onPress={startPhotoDhikr} accessibilityRole="button">
+            <Ionicons name="camera-outline" size={20} color={colors.gold} />
+            <Text style={styles.quickText}>{t.dhikr.photoDhikr}</Text>
+          </Pressable>
+        </View>
 
         {adding && (
           <View style={styles.addCard}>
@@ -295,6 +317,21 @@ const styles = StyleSheet.create({
   saveBtn: { backgroundColor: colors.gold, borderRadius: radius.sm, paddingHorizontal: space(5), justifyContent: 'center' },
   saveText: { color: colors.bg, fontWeight: '700' },
   hint: { color: colors.textMuted, fontSize: 12 },
+  quickRow: { flexDirection: 'row', gap: space(2) },
+  quickBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: space(2),
+    paddingVertical: space(3),
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.gold,
+    backgroundColor: colors.surface,
+  },
+  quickBtnActive: { backgroundColor: colors.goldSoft },
+  quickText: { color: colors.text, fontSize: 15, fontWeight: '600' },
   photoRow: { flexDirection: 'row', gap: space(2), alignItems: 'center', flexWrap: 'wrap' },
   photoBtn: {
     flexDirection: 'row',
