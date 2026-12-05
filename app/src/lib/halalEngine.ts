@@ -190,6 +190,41 @@ const EXTRA_DOUBTFUL = [
   'e473', 'e474', 'e475', 'e476', 'e477', 'e478', 'e479b', 'e482', 'e483', 'e491', 'e492', 'e493', 'e494', 'e495',
   'e570', 'e572', 'e627', 'e640', 'e921', 'e1518',
 ];
+
+// Katkı maddeleri E-kodu yerine adıyla da yazılır ("Polysorbate 80" = E433). Ad bulunursa kod gibi değerlendirilir.
+// Sıra önemli: özel adlar genel adlardan önce gelir. Yazılar normalize edilmiş haldedir (küçük harf, aksansız).
+const NAME_CODES: [string[], string][] = [
+  [['polysorbate 20', 'polysorbat 20', 'polisorbat 20'], 'e432'],
+  [['polysorbate 80', 'polysorbat 80', 'polisorbat 80'], 'e433'],
+  [['polysorbate 40', 'polysorbat 40', 'polisorbat 40'], 'e434'],
+  [['polysorbate 60', 'polysorbat 60', 'polisorbat 60'], 'e435'],
+  [['polysorbate 65', 'polysorbat 65', 'polisorbat 65'], 'e436'],
+  [['polysorbate', 'polysorbat', 'polisorbat'], 'e433'],
+  [['sorbitan tristearat', 'sorbitantristearat'], 'e492'],
+  [['sorbitan monostearat', 'sorbitanmonostearat', 'sorbitan monostearate', 'sorbitan stearat'], 'e491'],
+  [['polyglycerol polyricinoleate', 'polyglycerin-polyricinoleat', 'polyglycerinpolyricinoleat', 'polyricinoleat', 'polyricinoleate', 'pgpr', 'poligliserol poliricinoleat'], 'e476'],
+  [['polyglycerol ester', 'polyglycerinester', 'polyglycerin-ester', 'esters de polyglycerol', 'poligliserol ester'], 'e475'],
+  [['sucrose ester', 'zuckerester', 'saccharoseester', 'sucroester', 'sakaroz ester'], 'e473'],
+  [['sucroglycerid', 'zuckerglycerid'], 'e474'],
+  [['propylene glycol ester', 'propylenglycolester', 'propylenglykolester'], 'e477'],
+  [['calcium stearoyl', 'calciumstearoyl', 'kalsiyum stearoil'], 'e482'],
+  [['stearoyl lactylat', 'stearoyl-2-lactylat', 'stearoyl-lactylat', 'stearoyl lactylate', 'natriumstearoyl', 'sodyum stearoil'], 'e481'],
+  [['datem', 'diacetylweinsaureester', 'diacetyl tartaric acid ester', 'mono- and diacetyl tartaric'], 'e472e'],
+  [['citronensaureester', 'citric acid esters of mono', 'sitrik asit esterleri'], 'e472c'],
+  [['milchsaureester', 'lactic acid esters of mono', 'laktik asit esterleri'], 'e472b'],
+  [['essigsaureester', 'acetic acid esters of mono', 'asetik asit esterleri'], 'e472a'],
+  [['magnesium stearate', 'magnesiumstearat', 'magnezyum stearat'], 'e470b'],
+  [['calcium stearate', 'calciumstearat', 'kalsiyum stearat', 'salts of fatty acids', 'salze von speisefettsauren', 'yag asidi tuzlari'], 'e470a'],
+  [['stearic acid', 'stearinsaure', 'stearik asit', 'acide stearique'], 'e570'],
+  [['disodium inosinate', 'dinatriuminosinat', 'disodyum inosinat', 'inosinate disodique'], 'e631'],
+  [['disodium guanylate', 'dinatriumguanylat', 'disodyum guanilat', 'guanylate disodique'], 'e627'],
+  [['ribonucleotide', 'ribonukleotid', 'ribonukleotit'], 'e635'],
+  [['shellac', 'schellack', 'sellak', 'gomme laque'], 'e904'],
+  [['bone phosphate', 'knochenphosphat', 'kemik fosfati'], 'e542'],
+  [['l-cystin', 'l-cystine'], 'e921'],
+  [['glycine', 'glycin', 'glisin'], 'e640'],
+];
+
 const ALCOHOL_CODES = new Set(['e1510']);
 const INSECT_CODES = new Set(['e120', 'e904']);
 
@@ -290,6 +325,15 @@ export function analyze(input: AnalyzeInput): Analysis {
     ...extractECodes(input.ingredientsText ?? ''),
     ...(input.additives ?? []).map((a) => a.replace(/^[a-z]{2}:/i, '').toLowerCase().replace(/\s|-/g, '')),
   ]);
+  const named = new Map<string, string>();
+  for (const [names, code] of NAME_CODES) {
+    if (named.has(code)) continue;
+    const hit = text ? names.find((n) => text.includes(n)) : undefined;
+    if (hit && ![...named.values()].some((v) => v.includes(hit))) {
+      named.set(code, hit);
+      codes.add(code);
+    }
+  }
   for (const c of codes) {
     if (!/^e\d{3,4}[a-i]?$/.test(c)) continue;
     if (c === 'e428' || c === 'e441') {
@@ -299,6 +343,7 @@ export function analyze(input: AnalyzeInput): Analysis {
       continue;
     }
     const f = codeFinding(c);
+    if (f && named.has(c)) f.match = `${named.get(c)} (${c.toUpperCase()})`;
     if (f && !all.some((x) => x.id === f.id)) all.push(f);
   }
   // Aynı maddenin hem adı hem kodu geçerse tek bulgu kalsın.
