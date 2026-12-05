@@ -118,7 +118,7 @@ async function textHash(text: string) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-const SYMBOLS = ['halal', 'kosher', 'vegan'];
+const SYMBOLS = ['halal', 'kosher', 'kosher_dairy', 'vegan', 'vegetarian', 'no_alcohol', 'no_gelatin', 'no_pork'];
 
 async function getSymbols(env: Env, code: string, client: string) {
   const { results } = await env.DB.prepare('SELECT symbol, COUNT(*) AS n, SUM(client = ?) AS mine FROM symbols WHERE code = ? GROUP BY symbol')

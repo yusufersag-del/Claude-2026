@@ -53,7 +53,7 @@ export async function shareCommunity(code: string, data: { name: string; brand: 
   }
 }
 
-export type SymbolKey = 'halal' | 'kosher' | 'vegan';
+export type SymbolKey = 'halal' | 'kosher' | 'kosher_dairy' | 'vegan' | 'vegetarian' | 'no_alcohol' | 'no_gelatin' | 'no_pork';
 export type SymbolInfo = { counts: Partial<Record<SymbolKey, number>>; mine: SymbolKey[] };
 const SYMBOLS_API = 'https://api.gethalalyst.com/v1/symbols/';
 

@@ -7,8 +7,28 @@ import { fetchSymbols, saveSymbols, SymbolInfo, SymbolKey } from '@/lib/communit
 import { useT } from '@/lib/i18n';
 import { colors, radius, space } from '@/lib/theme';
 
-const KEYS: SymbolKey[] = ['halal', 'kosher', 'vegan'];
-const ICON: Record<SymbolKey, keyof typeof Ionicons.glyphMap> = { halal: 'ribbon-outline', kosher: 'star-outline', vegan: 'leaf-outline' };
+const KEYS: SymbolKey[] = ['halal', 'kosher', 'kosher_dairy', 'vegan', 'vegetarian', 'no_alcohol', 'no_gelatin', 'no_pork'];
+const ICON: Record<SymbolKey, keyof typeof Ionicons.glyphMap> = {
+  halal: 'ribbon-outline',
+  kosher: 'star-outline',
+  kosher_dairy: 'water-outline',
+  vegan: 'leaf-outline',
+  vegetarian: 'nutrition-outline',
+  no_alcohol: 'wine-outline',
+  no_gelatin: 'cube-outline',
+  no_pork: 'ban-outline',
+};
+// Open Food Facts etiketlerinde bu sembollere karşılık gelen ifadeler.
+const LABEL_HINTS: Record<SymbolKey, string[]> = {
+  halal: ['halal'],
+  kosher: ['kosher', 'koscher'],
+  kosher_dairy: [],
+  vegan: ['vegan'],
+  vegetarian: ['vegetarian', 'vegetarisch'],
+  no_alcohol: ['alcohol-free', 'no-alcohol', 'without-alcohol', 'alkoholfrei', 'sans-alcool'],
+  no_gelatin: ['no-gelatin', 'gelatin-free', 'without-gelatin', 'ohne-gelatine', 'gelatinefrei'],
+  no_pork: ['no-pork', 'pork-free', 'without-pork', 'ohne-schwein', 'schweinefleischfrei'],
+};
 
 type Props = { code: string; labels?: string[]; hasDoubt: boolean };
 
@@ -27,9 +47,7 @@ export function SymbolsCard({ code, labels = [], hasDoubt }: Props) {
   }, [code]);
 
   // Open Food Facts etiketlerinde geçen semboller de gösterilir.
-  const fromLabels = new Set<SymbolKey>(
-    KEYS.filter((k) => labels.some((l) => l.toLowerCase().includes(k === 'halal' ? 'halal' : k === 'kosher' ? 'kosher' : 'vegan'))),
-  );
+  const fromLabels = new Set<SymbolKey>(KEYS.filter((k) => labels.some((l) => LABEL_HINTS[k].some((h) => l.toLowerCase().includes(h)))));
   const mine = new Set(info?.mine ?? []);
   const present = KEYS.filter((k) => fromLabels.has(k) || (info?.counts[k] ?? 0) > 0);
 
@@ -78,10 +96,10 @@ export function SymbolsCard({ code, labels = [], hasDoubt }: Props) {
               {s.names[k]} · {fromLabels.has(k) && !info?.counts[k] ? s.fromDb : s.reported(info?.counts[k] ?? 0)}
             </Text>
             <Text style={styles.muted}>{s.notes[k]}</Text>
-            {hasDoubt && k !== 'halal' && <Text style={styles.warn}>{s.doubtNote}</Text>}
           </View>
         </View>
       ))}
+      {hasDoubt && present.length > 0 && <Text style={styles.warn}>{s.doubtNote}</Text>}
     </View>
   );
 }
