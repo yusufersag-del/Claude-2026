@@ -27,15 +27,15 @@ export async function pickBarcodePhotos(): Promise<string[]> {
   return res.canceled ? [] : res.assets.map((a) => a.uri);
 }
 
-async function resized(uri: string, max: number, base64: boolean, rotate = false) {
+async function resized(uri: string, max: number, base64: boolean, rotate = 0) {
   const ctx = ImageManipulator.manipulate(uri);
-  if (rotate) ctx.rotate(90);
+  if (rotate) ctx.rotate(rotate);
   ctx.resize({ width: max });
   const ref = await ctx.renderAsync();
   // Dikey fotoğraflarda yükseklik sınırlansın diye ölçüye göre tekrar küçültülür.
   if (ref.height > ref.width) {
     const ctx2 = ImageManipulator.manipulate(uri);
-    if (rotate) ctx2.rotate(90);
+    if (rotate) ctx2.rotate(rotate);
     ctx2.resize({ height: max });
     return (await ctx2.renderAsync()).saveAsync({ format: SaveFormat.JPEG, compress: 0.75, base64 });
   }
@@ -88,7 +88,7 @@ async function readOnDevice(uri: string): Promise<string[]> {
 export type PhotoReadError = 'no_code' | 'limit' | 'failed';
 export type PhotoRead = { codes: string[]; unverified?: boolean };
 
-async function askServer(uri: string, rotate: boolean): Promise<PhotoRead> {
+async function askServer(uri: string, rotate: number): Promise<PhotoRead> {
   let r: Response;
   try {
     const img = await resized(uri, 1600, true, rotate);
@@ -113,13 +113,24 @@ async function askServer(uri: string, rotate: boolean): Promise<PhotoRead> {
 export async function readBarcodes(uri: string): Promise<PhotoRead> {
   const local = await readOnDevice(uri);
   if (local.length) return { codes: local };
-  try {
-    return await askServer(uri, false);
-  } catch (e) {
-    if (e !== 'no_code') throw e;
-    // Yan duran barkodlar döndürülmüş fotoğrafta daha iyi okunabiliyor: bir kez daha denenir.
-    const second = await askServer(uri, true);
-    // Doğrulanmış ilk okuma yoksa, doğrulanmış ikinci okuma tercih edilir.
-    return second;
+  // Barkod yan veya ters duruyor olabilir: doğrulanmış bir okuma çıkana kadar dört yön denenir.
+  const unverified: string[] = [];
+  let lastError: PhotoReadError = 'no_code';
+  for (const rotate of [0, 90, 180, 270]) {
+    try {
+      const r = await askServer(uri, rotate);
+      if (!r.unverified) return r;
+      unverified.push(...r.codes);
+      // İki farklı yönde aynı numara okunduysa güvenilir sayılır.
+      const twice = r.codes.find((c) => unverified.filter((u) => u === c).length >= 2);
+      if (twice) return { codes: [twice] };
+    } catch (e) {
+      if (e !== 'no_code') {
+        lastError = e as PhotoReadError;
+        if (e === 'limit') break;
+      }
+    }
   }
+  if (unverified.length) return { codes: [unverified[0]], unverified: true };
+  throw lastError;
 }
