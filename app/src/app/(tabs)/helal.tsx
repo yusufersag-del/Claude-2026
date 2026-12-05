@@ -56,7 +56,7 @@ function Header({ query, setQuery }: { query: string; setQuery: (q: string) => v
   };
 
   return (
-    <View style={{ gap: space(3), marginBottom: space(2) }}>
+    <View style={{ gap: space(2), marginBottom: space(2) }}>
       <Text style={styles.title}>{t.halal.title}</Text>
 
       {/* 1) Barkodla sorgulama: kamera, fotoğraflar veya numara */}
@@ -65,17 +65,16 @@ function Header({ query, setQuery }: { query: string; setQuery: (q: string) => v
           <Ionicons name="barcode-outline" size={24} color={colors.gold} />
           <View style={{ flex: 1 }}>
             <Text style={styles.groupTitle}>{t.halal.hub.barcodeTitle}</Text>
-            <Text style={styles.groupNote}>{t.halal.hub.barcodeNote}</Text>
           </View>
         </View>
         <View style={styles.row}>
           <Pressable style={[styles.bigBtn, { flex: 1 }]} onPress={() => router.push('/tara')} accessibilityRole="button">
             <Ionicons name="scan-outline" size={22} color={colors.bg} />
-            <Text style={styles.bigBtnText}>{t.halal.hub.camera}</Text>
+            <Text style={styles.bigBtnText} numberOfLines={1} adjustsFontSizeToFit>{t.halal.hub.camera}</Text>
           </Pressable>
           <Pressable style={[styles.outlineBtn, { flex: 1 }]} onPress={() => router.push('/fotolar')} accessibilityRole="button">
             <Ionicons name="images-outline" size={20} color={colors.gold} />
-            <Text style={styles.outlineBtnText}>{t.halal.hub.photos}</Text>
+            <Text style={styles.outlineBtnText} numberOfLines={1} adjustsFontSizeToFit>{t.halal.hub.photos}</Text>
           </Pressable>
         </View>
         <View style={[styles.search, styles.barcodeBox]}>
@@ -109,17 +108,17 @@ function Header({ query, setQuery }: { query: string; setQuery: (q: string) => v
         {reading ? (
           <View style={[styles.outlineBtn, { opacity: 0.8 }]}>
             <ActivityIndicator color={colors.gold} />
-            <Text style={styles.outlineBtnText}>{t.halal.ocrReading}</Text>
+            <Text style={styles.outlineBtnText} numberOfLines={1} adjustsFontSizeToFit>{t.halal.ocrReading}</Text>
           </View>
         ) : (
           <View style={styles.row}>
             <Pressable style={[styles.outlineBtn, { flex: 1 }]} onPress={() => runScan('camera')} accessibilityRole="button">
               <Ionicons name="camera-outline" size={20} color={colors.gold} />
-              <Text style={styles.outlineBtnText}>{t.halal.hub.takePhoto}</Text>
+              <Text style={styles.outlineBtnText} numberOfLines={1} adjustsFontSizeToFit>{t.halal.hub.takePhoto}</Text>
             </Pressable>
             <Pressable style={[styles.outlineBtn, { flex: 1 }]} onPress={() => runScan('library')} accessibilityRole="button">
               <Ionicons name="cloud-upload-outline" size={20} color={colors.gold} />
-              <Text style={styles.outlineBtnText}>{t.halal.hub.upload}</Text>
+              <Text style={styles.outlineBtnText} numberOfLines={1} adjustsFontSizeToFit>{t.halal.hub.upload}</Text>
             </Pressable>
           </View>
         )}
@@ -153,7 +152,7 @@ function Header({ query, setQuery }: { query: string; setQuery: (q: string) => v
         <Ionicons name="book-outline" size={22} color={colors.gold} />
         <View style={{ flex: 1 }}>
           <Text style={styles.guideTitle}>{t.halal.guide.button}</Text>
-          <Text style={styles.groupNote}>{t.halal.guide.buttonNote}</Text>
+          <Text style={styles.groupNote} numberOfLines={1}>{t.halal.hub.guideNote}</Text>
         </View>
         <Ionicons name="chevron-forward" size={20} color={colors.textMuted} />
       </Pressable>
@@ -256,11 +255,11 @@ export default function HalalScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   container: { padding: space(5), gap: space(2), paddingBottom: space(8), maxWidth: 560, width: '100%', alignSelf: 'center' },
-  title: { color: colors.text, fontSize: 26, fontWeight: '700' },
-  group: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: space(4), gap: space(3) },
-  groupHead: { flexDirection: 'row', alignItems: 'flex-start', gap: space(3) },
-  groupTitle: { color: colors.text, fontSize: 18, fontWeight: '800' },
-  groupNote: { color: colors.textMuted, fontSize: 13, marginTop: 2, lineHeight: 18 },
+  title: { color: colors.text, fontSize: 24, fontWeight: '700' },
+  group: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: space(3), gap: space(2) },
+  groupHead: { flexDirection: 'row', alignItems: 'center', gap: space(2) },
+  groupTitle: { color: colors.text, fontSize: 17, fontWeight: '800' },
+  groupNote: { color: colors.textMuted, fontSize: 13, marginTop: 1 },
   row: { flexDirection: 'row', gap: space(2) },
   bigBtn: {
     flexDirection: 'row',
@@ -269,7 +268,7 @@ const styles = StyleSheet.create({
     gap: space(2),
     backgroundColor: colors.gold,
     borderRadius: radius.md,
-    paddingVertical: space(3),
+    paddingVertical: space(2.5),
     paddingHorizontal: space(2),
   },
   bigBtnText: { color: colors.bg, fontSize: 15, fontWeight: '800', flexShrink: 1 },
@@ -281,20 +280,20 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.gold,
     borderRadius: radius.md,
-    paddingVertical: space(3),
+    paddingVertical: space(2.5),
     paddingHorizontal: space(2),
   },
   outlineBtnText: { color: colors.gold, fontSize: 15, fontWeight: '700', flexShrink: 1 },
-  guideRow: { flexDirection: 'row', alignItems: 'center', gap: space(3), backgroundColor: colors.surface, borderRadius: radius.lg, padding: space(4) },
+  guideRow: { flexDirection: 'row', alignItems: 'center', gap: space(2), backgroundColor: colors.surface, borderRadius: radius.lg, paddingHorizontal: space(3), paddingVertical: space(3) },
   guideTitle: { color: colors.gold, fontSize: 16, fontWeight: '800' },
   barcodeBox: { backgroundColor: colors.bg },
   search: { flexDirection: 'row', alignItems: 'center', gap: space(2), backgroundColor: colors.surface, borderRadius: radius.md, paddingHorizontal: space(3) },
-  input: { flex: 1, minWidth: 0, color: colors.text, fontSize: 16, paddingVertical: space(3) },
+  input: { flex: 1, minWidth: 0, color: colors.text, fontSize: 16, paddingVertical: space(2.5) },
   smallBtn: { flexShrink: 0, backgroundColor: colors.surfaceHigh, borderRadius: radius.full, paddingHorizontal: space(3), paddingVertical: space(2) },
   smallBtnText: { color: colors.gold, fontWeight: '700' },
   error: { color: colors.haram, fontSize: 13 },
   textArea: {
-    minHeight: 90,
+    minHeight: 52,
     color: colors.text,
     fontSize: 15,
     backgroundColor: colors.bg,
