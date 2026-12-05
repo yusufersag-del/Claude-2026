@@ -116,7 +116,7 @@ export async function readBarcodes(uri: string): Promise<PhotoRead> {
   // Barkod yan veya ters duruyor olabilir: doğrulanmış bir okuma çıkana kadar dört yön denenir.
   const unverified: string[] = [];
   let lastError: PhotoReadError = 'no_code';
-  for (const rotate of [0, 90, 180, 270]) {
+  for (const rotate of [0, 180, 90, 270]) {
     try {
       const r = await askServer(uri, rotate);
       if (!r.unverified) return r;

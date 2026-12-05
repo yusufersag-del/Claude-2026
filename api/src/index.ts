@@ -87,6 +87,9 @@ async function firstExisting(env: Env, candidates: string[]) {
   return hits.length === 1 ? hits[0] : null; // birden fazla aday varsa tahmin etmeyiz
 }
 
+/** 13 haneli ve 0 ile başlayan EAN, aynı ürünün 12 haneli UPC halidir. */
+const normCode = (c: string) => (c.length === 13 && c.startsWith('0') ? c.slice(1) : c);
+
 /** GTIN kontrol hanesi doğru mu (EAN-8, UPC-A, EAN-13, GTIN-14). */
 function validGtin(code: string) {
   if (!/^(\d{8}|\d{12,14})$/.test(code)) return false;
@@ -252,26 +255,21 @@ async function ocr(env: Env, req: Request) {
     const seqs = reads.flatMap((r) => (r.status === 'fulfilled' ? (r.value.match(/\d[\d ]{5,20}\d/g) ?? []).map((c) => c.replace(/ /g, '')) : []));
     if (reads.every((r) => r.status === 'rejected')) throw (reads[0] as PromiseRejectedResult).reason;
     const perModel = reads.map((r) =>
-      r.status === 'fulfilled' ? new Set((r.value.match(/\d[\d ]{5,20}\d/g) ?? []).map((c) => c.replace(/ /g, '')).filter(validGtin)) : new Set<string>(),
+      r.status === 'fulfilled' ? new Set((r.value.match(/\d[\d ]{5,20}\d/g) ?? []).map((c) => c.replace(/ /g, '')).filter(validGtin).map(normCode)) : new Set<string>(),
     );
     // 1) İki model aynı geçerli numarayı okuduysa kesin kabul.
     const agreed = [...perModel[0]].filter((c) => perModel.slice(1).every((m) => m.has(c)));
-    if (agreed.length) return json({ codes: agreed });
+    if (agreed.length) return json({ codes: [...new Set(agreed.map(normCode))] });
     // 2) Geçerli adaylardan veri bankasında gerçekten bulunan.
     const exact = [...new Set(seqs.filter(validGtin))];
     const padded = [...new Set(seqs.filter((q) => q.length === 11 || q.length === 12).map((q) => '0' + q).filter(validGtin))];
     const direct = await firstExisting(env, [...exact, ...padded.filter((c) => !exact.includes(c))]);
-    if (direct) return json({ codes: [direct] });
+    if (direct) return json({ codes: [normCode(direct)] });
     // 3) Bir rakam eksik veya yanlış okunduysa olası düzeltmeler: sadece gerçekten var olan ürün kabul edilir.
     const repaired = await firstExisting(env, repairs(seqs));
-    if (repaired) return json({ codes: [repaired] });
+    if (repaired) return json({ codes: [normCode(repaired)] });
     // 4) Doğrulanamayan geçerli numara: kullanıcı fotoğrafla karşılaştırsın.
-    if (exact.length) return json({ codes: exact.slice(0, 1), unverified: true });
-    // Geçici hata ayıklama kaydı: sadece okunan rakamlar (fotoğraf yok).
-    await env.DB.prepare('CREATE TABLE IF NOT EXISTS debug_reads (at INTEGER, size INTEGER, raw TEXT)').run();
-    await env.DB.prepare('INSERT INTO debug_reads VALUES (?, ?, ?)')
-      .bind(Date.now(), image.length, reads.map((r) => (r.status === 'fulfilled' ? r.value : 'ERR ' + String(r.reason))).join(' || ').slice(0, 300))
-      .run();
+    if (exact.length) return json({ codes: [normCode(exact[0])], unverified: true });
     return json({ error: 'no_text', raw: seqs.join(' ').slice(0, 80) }, 422);
   } catch (e) {
     console.error('ocr failed', e);
