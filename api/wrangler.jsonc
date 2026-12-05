@@ -1,0 +1,9 @@
+{
+  // Halalyst API: ortak ürün veri bankası. Yayın: cd api && npx wrangler deploy
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "halalyst-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "api.gethalalyst.com", "custom_domain": true }],
+  "d1_databases": [{ "binding": "DB", "database_name": "halalyst", "database_id": "REPLACE_ME" }]
+}

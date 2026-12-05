@@ -2,10 +2,11 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { VERDICT_COLOR, VERDICT_ICON } from '@/components/verdict';
 import { analyze, Analysis, Finding } from '@/lib/halalEngine';
 import { useT } from '@/lib/i18n';
+import { fetchCommunity, shareCommunity } from '@/lib/community';
 import { fetchProduct, NotFoundError, Product } from '@/lib/openFoodFacts';
 import { addScan } from '@/lib/scanHistory';
 import { colors, radius, space } from '@/lib/theme';
@@ -14,7 +15,7 @@ type State =
   | { kind: 'loading' }
   | { kind: 'notFound' }
   | { kind: 'error' }
-  | { kind: 'ready'; product?: Product; analysis: Analysis; text: string };
+  | { kind: 'ready'; product?: Product; analysis: Analysis; text: string; community?: number };
 
 function FindingRow({ f }: { f: Finding }) {
   const { t, lang } = useT();
@@ -29,9 +30,13 @@ function FindingRow({ f }: { f: Finding }) {
   );
 }
 
-function IngredientEntry({ onAnalyze }: { onAnalyze: (text: string) => void }) {
+type EntryProps = { askName: boolean; canShare: boolean; onAnalyze: (text: string, name: string, share: boolean) => void };
+
+function IngredientEntry({ askName, canShare, onAnalyze }: EntryProps) {
   const { t } = useT();
   const [text, setText] = useState('');
+  const [name, setName] = useState('');
+  const [share, setShare] = useState(true);
   return (
     <View style={[styles.card, { gap: space(3) }]}>
       <Text style={styles.title}>{t.halal.enterTitle}</Text>
@@ -39,6 +44,15 @@ function IngredientEntry({ onAnalyze }: { onAnalyze: (text: string) => void }) {
         <Ionicons name="scan-outline" size={20} color={colors.gold} />
         <Text style={[styles.muted, { flex: 1, color: colors.text }]}>{t.halal.ocrHint}</Text>
       </View>
+      {askName && (
+        <TextInput
+          value={name}
+          onChangeText={setName}
+          placeholder={t.halal.productNamePh}
+          placeholderTextColor={colors.textMuted}
+          style={styles.nameInput}
+        />
+      )}
       <TextInput
         value={text}
         onChangeText={setText}
@@ -51,11 +65,20 @@ function IngredientEntry({ onAnalyze }: { onAnalyze: (text: string) => void }) {
       <Pressable
         style={[styles.primaryBtn, { alignSelf: 'stretch', alignItems: 'center' }, !text.trim() && { opacity: 0.5 }]}
         disabled={!text.trim()}
-        onPress={() => onAnalyze(text.trim())}
+        onPress={() => onAnalyze(text.trim(), name.trim(), canShare && share)}
         accessibilityRole="button"
       >
         <Text style={styles.primaryText}>{t.halal.analyze}</Text>
       </Pressable>
+      {canShare && (
+        <View style={styles.shareRow}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.shareTitle}>{t.halal.shareTitle}</Text>
+            <Text style={styles.muted}>{t.halal.shareNote}</Text>
+          </View>
+          <Switch value={share} onValueChange={setShare} trackColor={{ true: colors.gold, false: colors.border }} thumbColor={colors.text} />
+        </View>
+      )}
     </View>
   );
 }
@@ -76,16 +99,39 @@ export default function ProductScreen() {
   useEffect(() => {
     if (!code) return;
     let cancelled = false;
-    fetchProduct(code, lang)
-      .then((product) => {
-        if (cancelled) return;
-        const analysis = analyze(product);
-        setState({ kind: 'ready', product, analysis, text: product.ingredientsText });
-        addScan({ code, name: product.name, brand: product.brand, verdict: analysis.verdict, certified: analysis.certified, at: Date.now() });
-      })
-      .catch((e) => {
-        if (!cancelled) setState({ kind: e instanceof NotFoundError ? 'notFound' : 'error' });
-      });
+    (async () => {
+      let product: Product | null = null;
+      try {
+        product = await fetchProduct(code, lang);
+      } catch (e) {
+        if (!(e instanceof NotFoundError)) {
+          if (!cancelled) setState({ kind: 'error' });
+          return;
+        }
+      }
+      // Open Food Facts'te ürün veya içindekiler yoksa Halalyst kullanıcılarının veri bankasına bak.
+      let community: number | undefined;
+      if (!product?.ingredientsText) {
+        const c = await fetchCommunity(code);
+        if (c) {
+          community = c.confirmations;
+          product = {
+            code,
+            name: product?.name || c.name,
+            brand: product?.brand || c.brand,
+            image: product?.image,
+            ingredientsText: c.ingredientsText,
+            additives: product?.additives ?? [],
+            labels: product?.labels ?? [],
+          };
+        }
+      }
+      if (cancelled) return;
+      if (!product) return setState({ kind: 'notFound' });
+      const analysis = analyze(product);
+      setState({ kind: 'ready', product, analysis, text: product.ingredientsText, community });
+      addScan({ code, name: product.name, brand: product.brand, verdict: analysis.verdict, certified: analysis.certified, at: Date.now() });
+    })();
     return () => {
       cancelled = true;
     };
@@ -98,16 +144,25 @@ export default function ProductScreen() {
 
   // Veritabanında içindekiler yoksa kullanıcının yazdığı (veya kameradan taradığı) metin.
   const [typed, setTyped] = useState<string | null>(null);
-  const baseProduct = state.kind === 'ready' ? state.product : undefined;
+  const [typedName, setTypedName] = useState('');
+  const [shared, setShared] = useState(false);
+  const fromOff = state.kind === 'ready' ? state.product : undefined;
+  // Ürün hiç bulunamadıysa kullanıcının yazdığı adla gösterilir.
+  const baseProduct: Product | undefined =
+    fromOff ?? (code && typed ? { code, name: typedName, brand: '', ingredientsText: '', additives: [], labels: [] } : undefined);
   const typedResult = useMemo(
-    () => (typed ? analyze({ ingredientsText: typed, labels: baseProduct?.labels }) : null),
-    [typed, baseProduct],
+    () => (typed ? analyze({ ingredientsText: typed, labels: fromOff?.labels }) : null),
+    [typed, fromOff],
   );
-  const onTyped = (text: string) => {
+  const onTyped = (text: string, name: string, share: boolean) => {
     setTyped(text);
+    setTypedName(name);
     if (code) {
-      const a = analyze({ ingredientsText: text, labels: baseProduct?.labels });
-      addScan({ code, name: baseProduct?.name ?? '', brand: baseProduct?.brand ?? '', verdict: a.verdict, certified: a.certified, at: Date.now() });
+      const productName = fromOff?.name || name;
+      const brand = fromOff?.brand ?? '';
+      const a = analyze({ ingredientsText: text, labels: fromOff?.labels });
+      addScan({ code, name: productName, brand, verdict: a.verdict, certified: a.certified, at: Date.now() });
+      if (share) shareCommunity(code, { name: productName, brand, ingredientsText: text }).then(setShared);
     }
   };
 
@@ -146,7 +201,7 @@ export default function ProductScreen() {
           </View>
         )}
 
-        {needsEntry && state.kind === 'notFound' && <IngredientEntry onAnalyze={onTyped} />}
+        {needsEntry && state.kind === 'notFound' && <IngredientEntry askName canShare={!!code} onAnalyze={onTyped} />}
 
         {current.kind === 'ready' && (
           <>
@@ -166,6 +221,23 @@ export default function ProductScreen() {
                   {!!current.product.brand && <Text style={styles.muted}>{current.product.brand}</Text>}
                   <Text style={styles.muted}>{current.product.code}</Text>
                 </View>
+              </View>
+            )}
+
+            {!!current.community && (
+              <View style={styles.communityBox}>
+                <Ionicons name="people-outline" size={20} color={colors.gold} />
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.shareTitle}>{t.halal.communitySource(current.community)}</Text>
+                  {current.community < 2 && <Text style={styles.muted}>{t.halal.communityNote}</Text>}
+                </View>
+              </View>
+            )}
+
+            {shared && (
+              <View style={styles.communityBox}>
+                <Ionicons name="heart-outline" size={20} color={colors.gold} />
+                <Text style={[styles.muted, { flex: 1, color: colors.text }]}>{t.halal.sharedThanks}</Text>
               </View>
             )}
 
@@ -191,7 +263,7 @@ export default function ProductScreen() {
               </View>
             </View>
 
-            {needsEntry && <IngredientEntry onAnalyze={onTyped} />}
+            {needsEntry && <IngredientEntry askName={!fromOff?.name} canShare={!!code} onAnalyze={onTyped} />}
 
             {current.analysis.findings.length > 0 && (
               <View style={{ gap: space(2) }}>
@@ -225,7 +297,7 @@ export default function ProductScreen() {
             )}
 
             <Text style={styles.footer}>
-              {current.product ? `${t.halal.sourceOff}\n` : ''}
+              {current.community ? `${t.halal.sourceCommunity}\n` : current.product && !typed ? `${t.halal.sourceOff}\n` : ''}
               {t.halal.autoNote}
               {'\n'}
               {t.halal.disclaimer}
@@ -273,6 +345,10 @@ const styles = StyleSheet.create({
   ingredients: { color: colors.text, fontSize: 14, lineHeight: 21 },
   hintBox: { flexDirection: 'row', gap: space(2), backgroundColor: colors.goldSoft, borderRadius: radius.sm, padding: space(3) },
   textArea: { minHeight: 120, color: colors.text, fontSize: 15, backgroundColor: colors.bg, borderRadius: radius.md, padding: space(3) },
+  nameInput: { color: colors.text, fontSize: 15, backgroundColor: colors.bg, borderRadius: radius.md, padding: space(3) },
+  shareRow: { flexDirection: 'row', alignItems: 'center', gap: space(3) },
+  shareTitle: { color: colors.text, fontSize: 15, fontWeight: '600' },
+  communityBox: { flexDirection: 'row', gap: space(3), alignItems: 'center', backgroundColor: colors.goldSoft, borderRadius: radius.md, padding: space(3) },
   primaryBtn: { backgroundColor: colors.gold, borderRadius: radius.full, paddingVertical: space(3), paddingHorizontal: space(6) },
   primaryText: { color: colors.bg, fontWeight: '800', fontSize: 16 },
   footer: { color: colors.textMuted, fontSize: 12, lineHeight: 18, textAlign: 'center' },

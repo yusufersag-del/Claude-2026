@@ -1,0 +1,54 @@
+// Halalyst ortak veri bankası: Open Food Facts'te bulunmayan ürünlerin içindekiler bilgisini
+// kullanıcılar birlikte oluşturur. Kişisel bilgi gönderilmez; sadece barkod, ürün adı,
+// içindekiler metni ve rastgele bir uygulama kimliği.
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const API = 'https://api.gethalalyst.com/v1/products/';
+const CLIENT_KEY = 'client.v1';
+
+export type CommunityProduct = {
+  code: string;
+  name: string;
+  brand: string;
+  ingredientsText: string;
+  confirmations: number;
+};
+
+let clientId: string | null = null;
+async function getClientId() {
+  if (clientId) return clientId;
+  clientId = await AsyncStorage.getItem(CLIENT_KEY);
+  if (!clientId) {
+    const hex = () => Math.floor(Math.random() * 0x100000000).toString(16).padStart(8, '0');
+    clientId = `${hex()}${hex()}-${hex()}${hex()}`;
+    await AsyncStorage.setItem(CLIENT_KEY, clientId);
+  }
+  return clientId;
+}
+
+/** Veri bankasında bu barkod için bilgi varsa döner; yoksa veya bağlantı yoksa null. */
+export async function fetchCommunity(code: string): Promise<CommunityProduct | null> {
+  try {
+    const res = await fetch(API + code);
+    if (!res.ok) return null;
+    const p = (await res.json()) as CommunityProduct;
+    return p.ingredientsText ? p : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Kullanıcının girdiği içindekiler bilgisini paylaşır. Hata olursa sessizce geçer. */
+export async function shareCommunity(code: string, data: { name: string; brand: string; ingredientsText: string }) {
+  try {
+    const client = await getClientId();
+    const res = await fetch(API + code, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ ...data, client }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
