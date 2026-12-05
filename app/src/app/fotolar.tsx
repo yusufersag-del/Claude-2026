@@ -94,6 +94,10 @@ export default function PhotosScreen() {
 
   return (
     <ScrollView style={styles.safe} contentContainerStyle={styles.content}>
+      <View style={styles.tip}>
+        <Ionicons name="bulb-outline" size={22} color={colors.gold} />
+        <Text style={styles.tipText}>{t.halal.photos.tip}</Text>
+      </View>
       <Text style={styles.note}>{t.halal.photos.note}</Text>
       <Pressable style={[styles.primaryBtn, busy && { opacity: 0.6 }]} disabled={busy} onPress={choose} accessibilityRole="button">
         {busy ? <ActivityIndicator color={colors.bg} /> : <Ionicons name="images" size={20} color={colors.bg} />}
@@ -145,6 +149,8 @@ export default function PhotosScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   content: { padding: space(4), gap: space(3), paddingBottom: space(12) },
+  tip: { flexDirection: 'row', gap: space(3), alignItems: 'center', backgroundColor: colors.goldSoft, borderRadius: radius.md, padding: space(3) },
+  tipText: { flex: 1, color: colors.text, fontSize: 14, lineHeight: 20 },
   note: { color: colors.textMuted, fontSize: 14, lineHeight: 20 },
   primaryBtn: {
     flexDirection: 'row',
