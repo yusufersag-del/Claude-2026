@@ -11,6 +11,7 @@ import { useT } from '@/lib/i18n';
 import { fetchProduct, NotFoundError, Product } from '@/lib/openFoodFacts';
 import { pickBarcodePhotos, PhotoReadError, readBarcodes } from '@/lib/photoBarcode';
 import { addScan } from '@/lib/scanHistory';
+import { useSettings } from '@/lib/settings';
 import { colors, radius, space } from '@/lib/theme';
 
 type Info = { name: string; brand: string; verdict?: Verdict; certified?: boolean; halalLogo?: boolean; alcoholRisk?: boolean };
@@ -19,7 +20,7 @@ type Row =
   | { key: string; uri: string; kind: 'error'; error: PhotoReadError }
   | { key: string; uri: string; kind: 'code'; code: string; unverified?: boolean; info?: Info | 'none' | 'loading' };
 
-async function lookup(code: string, lang: Parameters<typeof fetchProduct>[1]): Promise<Info | 'none'> {
+async function lookup(code: string, lang: Parameters<typeof fetchProduct>[1], strictAlcohol: boolean): Promise<Info | 'none'> {
   let product: Product | null = null;
   try {
     product = await fetchProduct(code, lang);
@@ -40,13 +41,14 @@ async function lookup(code: string, lang: Parameters<typeof fetchProduct>[1]): P
   if (!text && !product) return 'none';
   if (!text) return { name, brand };
   const symbols = effectiveSymbols(await fetchSymbols(code));
-  const a = analyze({ ...(product ?? { additives: [], labels: [] }), ingredientsText: text, symbols });
+  const a = analyze({ ...(product ?? { additives: [], labels: [] }), ingredientsText: text, symbols, strictAlcohol });
   addScan({ code, name, brand, verdict: a.verdict, certified: a.certified, at: Date.now() });
   return { name, brand, verdict: a.verdict, certified: a.certified, halalLogo: a.halalLogo, alcoholRisk: a.alcoholRisk.length > 0 };
 }
 
 export default function PhotosScreen() {
   const { t, lang } = useT();
+  const { settings } = useSettings();
   const [rows, setRows] = useState<Row[]>([]);
   const [busy, setBusy] = useState(false);
   const started = useRef(false);
@@ -78,7 +80,7 @@ export default function PhotosScreen() {
       update(row.key, (r) => codes.map((code, i) => ({ key: `${r.key}-${i}`, uri: r.uri, kind: 'code', code, unverified, info: 'loading' })));
       for (const [i, code] of codes.entries()) {
         const k = `${row.key}-${i}`;
-        lookup(code, lang)
+        lookup(code, lang, settings.strictAlcohol)
           .then((info) => update(k, (r) => [{ ...(r as Extract<Row, { kind: 'code' }>), info }]))
           .catch(() => update(k, (r) => [{ ...(r as Extract<Row, { kind: 'code' }>), info: undefined }]));
       }

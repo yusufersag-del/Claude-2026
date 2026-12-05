@@ -183,6 +183,21 @@ export default function SettingsScreen() {
           ))}
         </Section>
 
+        <Section title={t.settings.alcohol}>
+          <Option
+            label={t.settings.alcoholCouncil}
+            note={t.settings.alcoholCouncilNote}
+            selected={!settings.strictAlcohol}
+            onPress={() => update({ strictAlcohol: false })}
+          />
+          <Option
+            label={t.settings.alcoholStrict}
+            note={t.settings.alcoholStrictNote}
+            selected={settings.strictAlcohol}
+            onPress={() => update({ strictAlcohol: true })}
+          />
+        </Section>
+
         <Section title={t.settings.asr}>
           <Option
             label={t.settings.asrStd}

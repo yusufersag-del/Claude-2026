@@ -336,6 +336,8 @@ export type AnalyzeInput = {
    * 'kosher' (pareve koşer), 'vegetarian'. Diğer semboller sonucu değiştirmez.
    */
   symbols?: string[];
+  /** Katı alkol hassasiyeti: aroma ve fermente maddeler de şüpheli sayılır (sadece helal sertifikası/logosu giderir). */
+  strictAlcohol?: boolean;
 };
 
 // Vejetaryen sembolü sadece jelatin ve hayvansal yağ kaynaklı şüpheleri giderir (peynir mayası vb. kalır).
@@ -394,6 +396,29 @@ export function analyze(input: AnalyzeInput): Analysis {
   );
 
   // Vegan/vejetaryen etiketi hayvansal şüpheleri, helal sertifikası tüm şüpheleri giderir.
+  // Alkol / alkolleşme riski: içindekilerde alkol açıkça yoksa aroma ve fermente maddelere bakılır.
+  const alcoholRisk: Analysis['alcoholRisk'] = [];
+  if (text && !findings0.some((f) => f.kind === 'alcohol')) {
+    for (const r of ALCOHOL_RISK) {
+      const hit = r.sub.find((w) => text.includes(w));
+      if (hit) alcoholRisk.push({ kind: r.kind, match: hit });
+    }
+  }
+  if (input.strictAlcohol) {
+    for (const r of alcoholRisk) {
+      findings0.push({
+        id: `alcoholRisk:${r.kind}`,
+        status: 'supheli',
+        kind: 'alcohol',
+        match: r.match,
+        reason:
+          r.kind === 'flavor'
+            ? { tr: 'Aroma verici: taşıyıcı olarak etikette yazmayan alkol içerebilir (katı alkol ayarı).', de: 'Aroma: kann nicht angegebenen Alkohol als Trägerstoff enthalten (strenge Alkohol-Einstellung).' }
+            : { tr: 'Fermente madde: mayalanmayla doğal olarak alkol oluşabilir (katı alkol ayarı).', de: 'Fermentiert: bei der Gärung kann Alkohol entstehen (strenge Alkohol-Einstellung).' },
+      });
+    }
+  }
+
   const cleared: Finding[] = [];
   const findings: Finding[] = [];
   let clearedBy: Analysis['clearedBy'];
@@ -423,14 +448,8 @@ export function analyze(input: AnalyzeInput): Analysis {
   else if (findings.some((f) => f.status === 'supheli')) verdict = 'supheli';
   else verdict = 'helal';
 
-  // Alkol zaten açıkça bulunduysa veya ürün helal sertifikalıysa (kurum bunu denetler) ayrı uyarıya gerek yok.
-  const alcoholRisk: Analysis['alcoholRisk'] = [];
-  if (text && !certified && !halalLogo && !findings.some((f) => f.kind === 'alcohol')) {
-    for (const r of ALCOHOL_RISK) {
-      const hit = r.sub.find((w) => text.includes(w));
-      if (hit) alcoholRisk.push({ kind: r.kind, match: hit });
-    }
-  }
+  // Helal sertifikalı veya kurum logolu üründe kurum bunu denetler; ayrı uyarıya gerek yok.
+  if (certified || halalLogo) alcoholRisk.length = 0;
 
   return { verdict, certified, vegan, vegetarian, findings, cleared, hasIngredients, halalLogo, clearedBy, alcoholRisk };
 }

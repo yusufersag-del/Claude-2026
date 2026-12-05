@@ -19,6 +19,7 @@ export type Settings = CalcSettings & {
   lang: LangSetting;
   notif: NotifSettings;
   notifPromptDone: boolean; // ana ekrandaki "bildirimleri aç" kartı gösterildi mi
+  strictAlcohol: boolean; // katı alkol hassasiyeti: aroma ve fermente maddeler şüpheli sayılır
 };
 
 const deviceTz = (() => {
@@ -48,6 +49,7 @@ const DEFAULTS: Settings = {
   lang: 'auto',
   notif: DEFAULT_NOTIF,
   notifPromptDone: false,
+  strictAlcohol: false,
 };
 
 const KEY = 'settings.v1';

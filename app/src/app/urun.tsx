@@ -11,6 +11,7 @@ import { effectiveSymbols, fetchCommunity, shareCommunity, SymbolInfo } from '@/
 import { fetchProduct, NotFoundError, Product } from '@/lib/openFoodFacts';
 import { OcrError, scanIngredients } from '@/lib/ocr';
 import { addScan } from '@/lib/scanHistory';
+import { useSettings } from '@/lib/settings';
 import { colors, radius, space } from '@/lib/theme';
 
 type State =
@@ -122,6 +123,8 @@ export default function ProductScreen() {
   const manualText = typeof params.text === 'string' ? params.text : undefined;
   const [state, setState] = useState<State>({ kind: 'loading' });
   const [symInfo, setSymInfo] = useState<SymbolInfo | null>(null);
+  const { settings } = useSettings();
+  const strictAlcohol = settings.strictAlcohol;
 
   const manual = useMemo(
     () => (manualText ? analyze({ ingredientsText: manualText }) : null),
@@ -206,15 +209,22 @@ export default function ProductScreen() {
       : state;
   // Pakette olduğu onaylanan semboller (helal logosu, vegan, koşer, vejetaryen) sonucu yeniden hesaplatır.
   const symbols = effectiveSymbols(symInfo);
+  // Semboller ve alkol hassasiyeti ayarı sonucu yeniden hesaplatır.
   const current: State =
-    base.kind === 'ready' && symbols.length && !manual
+    base.kind === 'ready' && (symbols.length || strictAlcohol)
       ? {
           ...base,
-          analysis: analyze({ ingredientsText: base.text, additives: base.product?.additives, labels: base.product?.labels, symbols }),
+          analysis: analyze({
+            ingredientsText: base.text,
+            additives: base.product?.additives,
+            labels: base.product?.labels,
+            symbols,
+            strictAlcohol,
+          }),
         }
       : base;
   const shownVerdict = current.kind === 'ready' ? current.analysis.verdict : undefined;
-  const symbolKey = symbols.join(',');
+  const symbolKey = symbols.join(',') + (strictAlcohol ? '|strict' : '');
   useEffect(() => {
     // Semboller sonucu değiştirdiyse geçmişteki kaydı da güncelle.
     if (!code || !symbolKey || current.kind !== 'ready' || !current.analysis.hasIngredients) return;
