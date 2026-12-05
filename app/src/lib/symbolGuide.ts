@@ -25,8 +25,8 @@ const HALAL_BODY: L = {
 };
 
 const KOSHER_BODY: L = {
-  tr: 'Domuz ve domuz kaynaklı madde içermez. Ek harf yoksa genellikle "pareve"dir: et ve süt kaynaklı madde de yoktur. Alkol içerebilir; et ürünlerinde kesim koşer usulüdür, helal kesim değildir. Helal sertifikası yerine geçmez.',
-  de: 'Enthält kein Schwein und nichts vom Schwein. Ohne Zusatzbuchstaben meist „pareve“: auch nichts von Fleisch oder Milch. Alkohol ist möglich; bei Fleisch wird koscher geschlachtet, nicht halal. Ersetzt kein Halal-Zertifikat.',
+  tr: 'Domuz ve domuz kaynaklı madde içermez. Ek harf yoksa genellikle "pareve"dir: et ve süt kaynaklı madde de yoktur. Koşer kuralları alkole izin verir; koşer olması alkol ihtimalini azaltmaz (aroma vericilere dikkat). Et ürünlerinde kesim koşer usulüdür, helal kesim değildir. Helal sertifikası yerine geçmez.',
+  de: 'Enthält kein Schwein und nichts vom Schwein. Ohne Zusatzbuchstaben meist „pareve“: auch nichts von Fleisch oder Milch. Koschere Regeln erlauben Alkohol; koscher verringert das Alkohol-Risiko nicht (auf Aromen achten). Bei Fleisch wird koscher geschlachtet, nicht halal. Ersetzt kein Halal-Zertifikat.',
 };
 
 export const GUIDE: GuideEntry[] = [

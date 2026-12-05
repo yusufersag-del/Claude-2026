@@ -339,6 +339,21 @@ export default function ProductScreen() {
 
             {needsEntry && <IngredientEntry askName={!fromOff?.name} canShare={!!code} onAnalyze={onTyped} />}
 
+            {current.analysis.alcoholRisk.length > 0 && (
+              <View style={styles.alcoholBox}>
+                <View style={styles.alcoholHead}>
+                  <Ionicons name="wine" size={22} color={colors.doubtful} />
+                  <Text style={styles.alcoholTitle}>{t.halal.alcoholRisk.title}</Text>
+                </View>
+                {current.analysis.alcoholRisk.map((r) => (
+                  <Text key={r.kind} style={styles.alcoholText}>
+                    • {t.halal.alcoholRisk[r.kind](r.match)}
+                  </Text>
+                ))}
+                <Text style={styles.alcoholNote}>{t.halal.alcoholRisk.note}</Text>
+              </View>
+            )}
+
             {!!code && (
               <SymbolsCard
                 code={code}
@@ -427,6 +442,11 @@ const styles = StyleSheet.create({
   findingText: { color: colors.text, fontSize: 15, lineHeight: 21 },
   ingredients: { color: colors.text, fontSize: 14, lineHeight: 21 },
   photoBtn: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: space(2), alignSelf: 'stretch' },
+  alcoholBox: { borderWidth: 2, borderColor: colors.doubtful, borderRadius: radius.md, padding: space(4), gap: space(2), backgroundColor: 'rgba(232,182,76,0.10)' },
+  alcoholHead: { flexDirection: 'row', alignItems: 'center', gap: space(2) },
+  alcoholTitle: { color: colors.doubtful, fontSize: 17, fontWeight: '800', flex: 1 },
+  alcoholText: { color: colors.text, fontSize: 14, lineHeight: 20 },
+  alcoholNote: { color: colors.textMuted, fontSize: 13, lineHeight: 18 },
   hintBox: { flexDirection: 'row', gap: space(2), backgroundColor: colors.goldSoft, borderRadius: radius.sm, padding: space(3) },
   textArea: { minHeight: 120, color: colors.text, fontSize: 15, backgroundColor: colors.bg, borderRadius: radius.md, padding: space(3) },
   nameInput: { color: colors.text, fontSize: 15, backgroundColor: colors.bg, borderRadius: radius.md, padding: space(3) },

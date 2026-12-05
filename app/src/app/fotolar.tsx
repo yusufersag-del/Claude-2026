@@ -13,7 +13,7 @@ import { pickBarcodePhotos, PhotoReadError, readBarcodes } from '@/lib/photoBarc
 import { addScan } from '@/lib/scanHistory';
 import { colors, radius, space } from '@/lib/theme';
 
-type Info = { name: string; brand: string; verdict?: Verdict; certified?: boolean; halalLogo?: boolean };
+type Info = { name: string; brand: string; verdict?: Verdict; certified?: boolean; halalLogo?: boolean; alcoholRisk?: boolean };
 type Row =
   | { key: string; uri: string; kind: 'reading' }
   | { key: string; uri: string; kind: 'error'; error: PhotoReadError }
@@ -42,7 +42,7 @@ async function lookup(code: string, lang: Parameters<typeof fetchProduct>[1]): P
   const symbols = effectiveSymbols(await fetchSymbols(code));
   const a = analyze({ ...(product ?? { additives: [], labels: [] }), ingredientsText: text, symbols });
   addScan({ code, name, brand, verdict: a.verdict, certified: a.certified, at: Date.now() });
-  return { name, brand, verdict: a.verdict, certified: a.certified, halalLogo: a.halalLogo };
+  return { name, brand, verdict: a.verdict, certified: a.certified, halalLogo: a.halalLogo, alcoholRisk: a.alcoholRisk.length > 0 };
 }
 
 export default function PhotosScreen() {
@@ -133,6 +133,7 @@ export default function PhotosScreen() {
                           : t.halal.verdict[verdict]}
                     </Text>
                   )}
+                  {info?.alcoholRisk && <Text style={styles.warn}>🍷 {t.halal.alcoholRisk.title}</Text>}
                   {(r.info === 'none' || (info && !verdict)) && <Text style={styles.muted}>{t.halal.photos.addIngredients}</Text>}
                 </>
               )}

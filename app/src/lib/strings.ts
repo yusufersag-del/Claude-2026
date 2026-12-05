@@ -91,6 +91,12 @@ const tr = {
     verdict: { helal: 'İÇERİK UYGUN', supheli: 'ŞÜPHELİ', haram: 'UYGUN DEĞİL', unknown: 'BİLGİ YOK' },
     verdictCertified: 'HELAL SERTİFİKALI',
     verdictLogo: 'HELAL LOGOSU VAR',
+    alcoholRisk: {
+      title: 'Dikkat: alkol / alkolleşme ihtimali',
+      flavor: (m: string) => `Aroma verici var ("${m}"): aromayı taşımak için kullanılan alkol etikette yazmayabilir.`,
+      ferment: (m: string) => `Mayalanmış / fermente madde var ("${m}"): mayalanma sırasında doğal olarak alkol oluşabilir.`,
+      note: 'JAKIM, MUIS ve MUI gibi kurullar içkiden gelmeyen ve son üründe %0,5\'in altında kalan alkolü kabul ediyor; bazı alimler hiç kabul etmiyor. Emin olmak için üreticiye sorabilir veya helal sertifikalı ürün tercih edebilirsiniz.',
+    },
     logoNote: 'Kullanıcılar pakette tanınmış bir kurumun helal logosu olduğunu bildirdi. Logoyu kendiniz kontrol edin.',
     symbolClearedNote: (name: string) => `Şüpheli maddeler paketteki "${name}" sembolüne göre giderildi. Bu ürünün helal sertifikası yok.`,
     clearedBySymbol: 'Paketteki sembole göre giderilen şüpheler',
@@ -171,7 +177,7 @@ const tr = {
       fromDb: 'ürün bilgisinde geçiyor',
       notes: {
         halal: 'Kullanıcılar pakette helal logosu olduğunu bildirdi. Logoyu ve sertifika kurumunu kendiniz kontrol edin.',
-        kosher: 'Koşer ürünler domuz içermez. Yanında D/M harfi olmayan kurum işareti (pareve) et ve süt kaynaklı madde de içermediğini gösterir; hayvansal kaynak şüphelerini giderir. Tek başına K harfi için işaretlemeyin. Alkol içerebilir; helal sertifikası yerine geçmez.',
+        kosher: 'Koşer ürünler domuz içermez. Yanında D/M harfi olmayan kurum işareti (pareve) et ve süt kaynaklı madde de içermediğini gösterir; hayvansal kaynak şüphelerini giderir. Tek başına K harfi için işaretlemeyin. Koşer olması alkol ihtimalini azaltmaz; helal sertifikası yerine geçmez.',
         kosher_dairy: 'Süt veya süt ürünü içerir; domuz içermez. Peynir mayası hayvansal olabilir, alkol içerebilir; helal sertifikası yerine geçmez.',
         vegan: 'Vegan ürünler hayvansal madde içermez. Alkol içerebilir; helal sertifikası yerine geçmez.',
         vegetarian: 'Et ve balık içermez. Süt, yumurta, peynir mayası veya alkol içerebilir; helal sertifikası yerine geçmez.',
@@ -399,6 +405,12 @@ const de: Dict = {
     verdict: { helal: 'ZUTATEN UNBEDENKLICH', supheli: 'ZWEIFELHAFT', haram: 'NICHT GEEIGNET', unknown: 'KEINE ANGABEN' },
     verdictCertified: 'HALAL-ZERTIFIZIERT',
     verdictLogo: 'HALAL-LOGO VORHANDEN',
+    alcoholRisk: {
+      title: 'Achtung: möglicher Alkohol',
+      flavor: (m: string) => `Enthält Aroma („${m}“): Alkohol als Trägerstoff für Aromen muss nicht angegeben werden.`,
+      ferment: (m: string) => `Enthält Vergorenes / Fermentiertes („${m}“): bei der Gärung kann natürlich Alkohol entstehen.`,
+      note: 'Stellen wie JAKIM, MUIS und MUI akzeptieren Alkohol, der nicht aus Getränken stammt und im Endprodukt unter 0,5 % liegt; manche Gelehrte lehnen jeden Alkohol ab. Zur Sicherheit beim Hersteller nachfragen oder halal-zertifizierte Produkte wählen.',
+    },
     logoNote: 'Nutzer haben das Halal-Logo einer bekannten Stelle auf der Packung gemeldet. Bitte das Logo selbst prüfen.',
     symbolClearedNote: (name: string) => `Zweifel wurden anhand des Symbols „${name}“ auf der Packung ausgeräumt. Kein Halal-Zertifikat.`,
     clearedBySymbol: 'Durch Symbol auf der Packung ausgeräumte Zweifel',
@@ -479,7 +491,7 @@ const de: Dict = {
       fromDb: 'laut Produktdaten',
       notes: {
         halal: 'Nutzer haben ein Halal-Logo auf der Packung gemeldet. Bitte Logo und Zertifizierungsstelle selbst prüfen.',
-        kosher: 'Koschere Produkte enthalten kein Schwein. Ein Stellen-Zeichen ohne D/M (pareve) bedeutet auch nichts von Fleisch oder Milch; räumt Zweifel an tierischen Quellen aus. Nicht für ein einzelnes K markieren. Alkohol ist möglich; ersetzt kein Halal-Zertifikat.',
+        kosher: 'Koschere Produkte enthalten kein Schwein. Ein Stellen-Zeichen ohne D/M (pareve) bedeutet auch nichts von Fleisch oder Milch; räumt Zweifel an tierischen Quellen aus. Nicht für ein einzelnes K markieren. Koscher verringert das Alkohol-Risiko nicht; ersetzt kein Halal-Zertifikat.',
         kosher_dairy: 'Enthält Milch oder Milchprodukte, kein Schwein. Lab kann tierisch sein, Alkohol ist möglich; ersetzt kein Halal-Zertifikat.',
         vegan: 'Vegane Produkte enthalten nichts Tierisches. Alkohol ist möglich; ersetzt kein Halal-Zertifikat.',
         vegetarian: 'Enthält kein Fleisch und keinen Fisch. Milch, Ei, Lab oder Alkohol sind möglich; ersetzt kein Halal-Zertifikat.',

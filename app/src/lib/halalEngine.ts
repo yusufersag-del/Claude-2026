@@ -28,6 +28,11 @@ export type Analysis = {
   cleared: Finding[];
   /** Kullanıcıların onayladığı, tanınmış bir kurumun helal logosu var (veri bankası sertifikası değil). */
   halalLogo: boolean;
+  /**
+   * Alkol / alkolleşme riski (sonucu değiştirmez, ayrıca vurgulanır): aroma vericilerde etikette yazmayan
+   * taşıyıcı alkol veya mayalanmayla doğal olarak oluşan alkol olabilir.
+   */
+  alcoholRisk: { kind: 'flavor' | 'ferment'; match: string }[];
   /** Şüpheleri gideren sembol (sonuç ekranında açıklama için). */
   clearedBy?: 'certified' | 'halalLogo' | 'vegan' | 'kosher' | 'vegetarian';
   hasIngredients: boolean;
@@ -229,6 +234,21 @@ const NAME_CODES: [string[], string][] = [
   [['glycine', 'glycin', 'glisin'], 'e640'],
 ];
 
+// Alkol riski taşıyan ifadeler (normalize edilmiş). Kesin alkol değil; kullanıcıya ayrıca vurgulanır.
+const ALCOHOL_RISK: { kind: 'flavor' | 'ferment'; sub: string[] }[] = [
+  {
+    kind: 'flavor',
+    sub: ['aroma', 'flavour', 'flavor', 'arome', 'seasoning', 'assaisonnement', 'extrakt', 'extract', 'extrait', 'cesni verici'],
+  },
+  {
+    kind: 'ferment',
+    sub: [
+      'fermentiert', 'vergoren', 'fermented', 'fermente', 'kombucha', 'kefir', 'sojasosse', 'sojasauce', 'soy sauce',
+      'soya sauce', 'sauce soja', 'soya sosu', 'malzextrakt', 'malt extract', 'malt ozu', 'boza', 'kwass', 'kvass',
+    ],
+  },
+];
+
 const ALCOHOL_CODES = new Set(['e1510']);
 const INSECT_CODES = new Set(['e120', 'e904']);
 
@@ -403,5 +423,14 @@ export function analyze(input: AnalyzeInput): Analysis {
   else if (findings.some((f) => f.status === 'supheli')) verdict = 'supheli';
   else verdict = 'helal';
 
-  return { verdict, certified, vegan, vegetarian, findings, cleared, hasIngredients, halalLogo, clearedBy };
+  // Alkol zaten açıkça bulunduysa veya ürün helal sertifikalıysa (kurum bunu denetler) ayrı uyarıya gerek yok.
+  const alcoholRisk: Analysis['alcoholRisk'] = [];
+  if (text && !certified && !halalLogo && !findings.some((f) => f.kind === 'alcohol')) {
+    for (const r of ALCOHOL_RISK) {
+      const hit = r.sub.find((w) => text.includes(w));
+      if (hit) alcoholRisk.push({ kind: r.kind, match: hit });
+    }
+  }
+
+  return { verdict, certified, vegan, vegetarian, findings, cleared, hasIngredients, halalLogo, clearedBy, alcoholRisk };
 }
