@@ -47,6 +47,15 @@ function Header({ query, setQuery }: { query: string; setQuery: (q: string) => v
         <Ionicons name="chevron-forward" size={22} color={colors.bg} />
       </Pressable>
 
+      <Pressable style={styles.photoButton} onPress={() => router.push('/fotolar')} accessibilityRole="button">
+        <Ionicons name="images-outline" size={26} color={colors.gold} />
+        <View style={{ flex: 1 }}>
+          <Text style={styles.photoTitle}>{t.halal.photos.button}</Text>
+          <Text style={styles.photoNote}>{t.halal.photos.buttonNote}</Text>
+        </View>
+        <Ionicons name="chevron-forward" size={20} color={colors.gold} />
+      </Pressable>
+
       <View style={styles.search}>
         <Ionicons name="keypad-outline" size={18} color={colors.textMuted} />
         <TextInput
@@ -191,6 +200,17 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   container: { padding: space(5), gap: space(2), paddingBottom: space(8), maxWidth: 560, width: '100%', alignSelf: 'center' },
   title: { color: colors.text, fontSize: 26, fontWeight: '700' },
+  photoButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space(3),
+    borderWidth: 1,
+    borderColor: colors.gold,
+    borderRadius: radius.lg,
+    padding: space(4),
+  },
+  photoTitle: { color: colors.gold, fontSize: 16, fontWeight: '800' },
+  photoNote: { color: colors.textMuted, fontSize: 13, marginTop: 2 },
   scanButton: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -14,6 +14,21 @@ const OCR_PROMPT =
   'This photo shows a food package. Transcribe ONLY the ingredient list (Zutaten / İçindekiler / Ingredients) exactly as printed, ' +
   'in its original language, including E-numbers and percentages. Do not translate, explain or add anything. ' +
   'If there is no readable ingredient list, answer exactly: NONE';
+const BARCODE_PER_CLIENT_DAY = 60; // fotoğraftan barkod okuma (cihazda okunamayanlar için)
+const BARCODE_PROMPT =
+  'This photo shows one or more product barcodes (EAN-13, EAN-8, UPC). Read the digits printed under each barcode. ' +
+  'Answer with only the digits of each barcode, one barcode per line, no spaces or other text. ' +
+  'If no barcode digits are readable, answer exactly: NONE';
+
+/** GTIN kontrol hanesi doğru mu (EAN-8, UPC-A, EAN-13, GTIN-14). */
+function validGtin(code: string) {
+  if (!/^(\d{8}|\d{12,14})$/.test(code)) return false;
+  const d = code.split('').map(Number);
+  const check = d.pop()!;
+  const sum = d.reverse().reduce((a, n, i) => a + n * (i % 2 === 0 ? 3 : 1), 0);
+  return (10 - (sum % 10)) % 10 === check;
+}
+
 const CORS = {
   'access-control-allow-origin': '*',
   'access-control-allow-methods': 'GET, POST, OPTIONS',
@@ -104,18 +119,21 @@ async function ocr(env: Env, req: Request) {
   const client = clean(body.client, 64);
   if (!/^[a-z0-9-]{16,64}$/.test(client)) return json({ error: 'bad_client' }, 400);
   if (image.length < 1000 || image.length > 2_000_000 || !/^[A-Za-z0-9+/=]+$/.test(image)) return json({ error: 'bad_image' }, 400);
+  const barcode = body.mode === 'barcode';
+  const key = barcode ? `b:${client}` : client;
+  const perClient = barcode ? BARCODE_PER_CLIENT_DAY : OCR_PER_CLIENT_DAY;
 
   const day = new Date().toISOString().slice(0, 10);
   const usage = await env.DB.prepare(
     `SELECT COALESCE(SUM(n), 0) AS total, COALESCE(SUM(CASE WHEN client = ? THEN n END), 0) AS mine FROM ocr_usage WHERE day = ?`,
   )
-    .bind(client, day)
+    .bind(key, day)
     .first<{ total: number; mine: number }>();
-  if ((usage?.mine ?? 0) >= OCR_PER_CLIENT_DAY || (usage?.total ?? 0) >= OCR_TOTAL_DAY) return json({ error: 'rate_limited' }, 429);
+  if ((usage?.mine ?? 0) >= perClient || (usage?.total ?? 0) >= OCR_TOTAL_DAY) return json({ error: 'rate_limited' }, 429);
   await env.DB.prepare(
     'INSERT INTO ocr_usage (day, client, n) VALUES (?, ?, 1) ON CONFLICT (day, client) DO UPDATE SET n = n + 1',
   )
-    .bind(day, client)
+    .bind(day, key)
     .run();
 
   try {
@@ -124,15 +142,20 @@ async function ocr(env: Env, req: Request) {
         {
           role: 'user',
           content: [
-            { type: 'text', text: OCR_PROMPT },
+            { type: 'text', text: barcode ? BARCODE_PROMPT : OCR_PROMPT },
             { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${image}` } },
           ],
         },
       ],
-      max_tokens: 900,
+      max_tokens: barcode ? 120 : 900,
       temperature: 0,
     } as never)) as { response?: string };
     const text = (out.response ?? '').trim();
+    if (barcode) {
+      const codes = [...new Set((text.match(/\d[\d ]{6,20}\d/g) ?? []).map((c) => c.replace(/ /g, '')))].filter(validGtin);
+      if (!codes.length) return json({ error: 'no_text' }, 422);
+      return json({ codes });
+    }
     if (!text || /^NONE\.?$/i.test(text)) return json({ error: 'no_text' }, 422);
     return json({ text: text.slice(0, 3000) });
   } catch (e) {

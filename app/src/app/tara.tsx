@@ -27,7 +27,7 @@ export default function ScanScreen() {
   const manual = (
     <Pressable style={styles.secondaryBtn} onPress={() => router.back()} accessibilityRole="button">
       <Ionicons name="keypad-outline" size={18} color={colors.text} />
-      <Text style={styles.secondaryText}>{t.halal.camera.manual}</Text>
+      <Text style={styles.secondaryText}>{t.halal.camera.manualShort}</Text>
     </Pressable>
   );
 
@@ -71,6 +71,10 @@ export default function ScanScreen() {
         <View style={styles.frame} />
         <Text style={styles.hint}>{t.halal.camera.hint}</Text>
         <View style={styles.actions}>
+          <Pressable style={styles.secondaryBtn} onPress={() => router.replace('/fotolar')} accessibilityRole="button">
+            <Ionicons name="images-outline" size={18} color={colors.text} />
+            <Text style={styles.secondaryText}>{t.halal.photos.short}</Text>
+          </Pressable>
           <Pressable style={styles.secondaryBtn} onPress={() => setTorch((v) => !v)} accessibilityRole="button">
             <Ionicons name={torch ? 'flashlight' : 'flashlight-outline'} size={18} color={colors.text} />
             <Text style={styles.secondaryText}>{t.halal.camera.torch}</Text>
@@ -103,7 +107,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     overflow: 'hidden',
   },
-  actions: { position: 'absolute', bottom: space(12), flexDirection: 'row', gap: space(3) },
+  actions: { position: 'absolute', bottom: space(12), left: space(3), right: space(3), flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space(2) },
   message: { flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center', gap: space(4), padding: space(8) },
   messageText: { color: colors.text, fontSize: 16, textAlign: 'center', lineHeight: 22 },
   primaryBtn: { backgroundColor: colors.gold, borderRadius: radius.full, paddingVertical: space(3), paddingHorizontal: space(6) },
