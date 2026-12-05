@@ -1,6 +1,7 @@
 // Paketteki semboller (helal logosu, koşer, vegan): kullanıcılar bildirir, herkes görür.
 // Sadece bilgi amaçlıdır; helal sonucunu değiştirmez, kararı kullanıcı verir.
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { CertKey, fetchSymbols, saveSymbols, SymbolInfo, SymbolKey } from '@/lib/community';
@@ -106,6 +107,10 @@ export function SymbolsCard({ code, labels = [], hasDoubt }: Props) {
     <View style={styles.card}>
       <Text style={styles.title}>{s.title}</Text>
       <Text style={styles.muted}>{s.ask}</Text>
+      <Pressable onPress={() => router.push('/semboller')} style={styles.guideLink} accessibilityRole="link">
+        <Ionicons name="book-outline" size={16} color={colors.gold} />
+        <Text style={styles.guideText}>{t.halal.guide.link}</Text>
+      </Pressable>
       <View style={styles.chips}>
         {KEYS.map((k) => {
           const on = mine.has(k);
@@ -187,6 +192,8 @@ const styles = StyleSheet.create({
   certChip: { borderWidth: 1, borderColor: colors.border, borderRadius: radius.full, paddingVertical: space(1.5), paddingHorizontal: space(3) },
   certText: { color: colors.text, fontSize: 13, fontWeight: '600' },
   certLine: { color: colors.text, fontSize: 13, fontWeight: '600' },
+  guideLink: { flexDirection: 'row', alignItems: 'center', gap: space(1) },
+  guideText: { color: colors.gold, fontSize: 14, fontWeight: '700', textDecorationLine: 'underline' },
   chipOn: { backgroundColor: colors.gold },
   chipText: { color: colors.gold, fontWeight: '700', fontSize: 14 },
   note: { flexDirection: 'row', gap: space(3), backgroundColor: colors.goldSoft, borderRadius: radius.sm, padding: space(3) },

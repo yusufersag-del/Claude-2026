@@ -56,6 +56,15 @@ function Header({ query, setQuery }: { query: string; setQuery: (q: string) => v
         <Ionicons name="chevron-forward" size={20} color={colors.gold} />
       </Pressable>
 
+      <Pressable style={styles.photoButton} onPress={() => router.push('/semboller')} accessibilityRole="button">
+        <Ionicons name="book-outline" size={26} color={colors.gold} />
+        <View style={{ flex: 1 }}>
+          <Text style={styles.photoTitle}>{t.halal.guide.button}</Text>
+          <Text style={styles.photoNote}>{t.halal.guide.buttonNote}</Text>
+        </View>
+        <Ionicons name="chevron-forward" size={20} color={colors.gold} />
+      </Pressable>
+
       <View style={styles.search}>
         <Ionicons name="keypad-outline" size={18} color={colors.textMuted} />
         <TextInput
