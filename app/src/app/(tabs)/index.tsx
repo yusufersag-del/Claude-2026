@@ -84,16 +84,16 @@ export default function PrayerTimesScreen() {
           <Ionicons name="chevron-down" size={16} color={colors.textMuted} />
         </Pressable>
         {settings.placeFromGps && (
-          <Text style={styles.gpsNote}>{t.times.gpsNote(`${place.lat.toFixed(3)}°, ${place.lng.toFixed(3)}°`)}</Text>
+          <Text style={styles.gpsNote} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2}>{t.times.gpsNote(`${place.lat.toFixed(3)}°, ${place.lng.toFixed(3)}°`)}</Text>
         )}
 
         {/* Sıradaki vakit kartı */}
         <View style={styles.hero}>
-          <Text style={styles.heroLabel}>{t.times.untilNext(nextName)}</Text>
+          <Text style={styles.heroLabel} maxFontSizeMultiplier={1.2}>{t.times.untilNext(nextName)}</Text>
           <Text style={styles.countdown} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2} accessibilityLabel={t.times.remaining(countdown)}>
             {countdown}
           </Text>
-          <Text style={styles.heroSub}>{t.times.nextAt(nextName, fmt(live.next.time), t.prayers[live.current.key])}</Text>
+          <Text style={styles.heroSub} maxFontSizeMultiplier={1.2}>{t.times.nextAt(nextName, fmt(live.next.time), t.prayers[live.current.key])}</Text>
         </View>
 
         <NotificationPrompt />
@@ -104,8 +104,8 @@ export default function PrayerTimesScreen() {
             <Ionicons name="chevron-back" size={22} color={colors.text} />
           </Pressable>
           <Pressable onPress={() => setDayOffset(0)} style={{ alignItems: 'center', flex: 1 }}>
-            <Text style={styles.dateText}>{formatLongDate(shownDate, place.tz, t.locale)}</Text>
-            <Text style={styles.hijriText}>{formatHijri(shownDate, place.tz, t.hijriMonths)}</Text>
+            <Text style={styles.dateText} maxFontSizeMultiplier={1.2}>{formatLongDate(shownDate, place.tz, t.locale)}</Text>
+            <Text style={styles.hijriText} maxFontSizeMultiplier={1.2}>{formatHijri(shownDate, place.tz, t.hijriMonths)}</Text>
             {dayOffset !== 0 && <Text style={styles.todayLink}>{t.times.backToToday}</Text>}
           </Pressable>
           <Pressable hitSlop={12} onPress={() => setDayOffset((d) => d + 1)} accessibilityLabel={t.times.nextDay}>
@@ -119,8 +119,8 @@ export default function PrayerTimesScreen() {
             const isCurrent = dayOffset === 0 && p.time.getTime() === live.current.time.getTime();
             return (
               <View key={p.key} style={[styles.row, isCurrent && styles.rowActive]}>
-                <Text style={[styles.rowName, isCurrent && styles.rowTextActive]}>{t.prayers[p.key]}</Text>
-                <Text style={[styles.rowTime, isCurrent && styles.rowTextActive]}>{fmt(p.time)}</Text>
+                <Text style={[styles.rowName, isCurrent && styles.rowTextActive]} maxFontSizeMultiplier={1.2}>{t.prayers[p.key]}</Text>
+                <Text style={[styles.rowTime, isCurrent && styles.rowTextActive]} maxFontSizeMultiplier={1.2}>{fmt(p.time)}</Text>
               </View>
             );
           })}
@@ -152,20 +152,20 @@ export default function PrayerTimesScreen() {
 const styles = StyleSheet.create({
   gpsNote: { color: colors.textMuted, fontSize: 12, textAlign: 'center', marginTop: -space(2) },
   safe: { flex: 1, backgroundColor: colors.bg },
-  container: { padding: space(5), gap: space(4), maxWidth: 560, width: '100%', alignSelf: 'center' },
+  container: { padding: space(5), paddingTop: space(3), gap: space(3), maxWidth: 560, width: '100%', alignSelf: 'center' },
   placeRow: { flexDirection: 'row', alignItems: 'center', gap: space(2), alignSelf: 'center', paddingVertical: space(1) },
   placeText: { color: colors.text, fontSize: 17, fontWeight: '600', maxWidth: 280 },
   hero: {
     backgroundColor: colors.surfaceHigh,
     borderRadius: radius.lg,
-    paddingVertical: space(7),
+    paddingVertical: space(4),
     paddingHorizontal: space(5),
     alignItems: 'center',
     borderWidth: 1,
     borderColor: colors.border,
   },
   heroLabel: { color: colors.textMuted, fontSize: 15 },
-  countdown: { color: colors.gold, fontSize: 56, fontWeight: '700', fontVariant: ['tabular-nums'], marginVertical: space(1) },
+  countdown: { color: colors.gold, fontSize: 50, fontWeight: '700', fontVariant: ['tabular-nums'], marginVertical: space(1) },
   heroSub: { color: colors.text, fontSize: 15, textAlign: 'center' },
   prompt: {
     flexDirection: 'row',
@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: space(4),
+    paddingVertical: space(3),
     paddingHorizontal: space(5),
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.border,
