@@ -1,4 +1,4 @@
-// Sekme ikonları: tesbih (zikirmatik), saatli cami (vakitler), büyüteçte onay (helal sorgu).
+// Sekme ikonları: tesbih (zikirmatik), Sultanahmet tarzı saatli cami (vakitler), büyüteçte onay (helal sorgu).
 // Seçili sekmede dolu, diğer durumda çizgi olarak çizilir.
 import { View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
@@ -54,36 +54,32 @@ export function TasbihIcon({ color, size = 24, filled = false }: Props) {
   );
 }
 
-/** Namaz vakitleri: kubbeli cami ve minare, sağ altta saat. */
+/** Namaz vakitleri: Sultanahmet tarzı cami (büyük kubbe, yan yarım kubbeler, iki kalem minare), önünde saat. */
 export function PrayerTimeIcon({ color, size = 24, filled = false }: Props) {
   const fill = filled ? color : 'none';
   const cut = colors.surface;
+  const sw = 1.1;
+  const minaret = (x: number) =>
+    `M${x - 0.7} 21 V7.2 L${x} 2 L${x + 0.7} 7.2 V21 Z`;
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24">
-      {/* Minare */}
-      <Path d="M1.7 21 V8.2 L2.85 5.2 L4 8.2 V21 Z" stroke={color} strokeWidth={1.2} strokeLinejoin="round" fill={fill} />
-      {/* Gövde ve kubbe */}
+      {/* Kalem minareler ve şerefeleri */}
+      <Path d={minaret(2.6)} stroke={color} strokeWidth={sw} strokeLinejoin="round" fill={fill} />
+      <Path d={minaret(21.4)} stroke={color} strokeWidth={sw} strokeLinejoin="round" fill={fill} />
+      <Path d="M1.4 10.2 H3.8 M1.4 14 H3.8 M20.2 10.2 H22.6 M20.2 14 H22.6" stroke={color} strokeWidth={0.9} strokeLinecap="round" />
+      {/* Gövde, yan yarım kubbeler ve ana kubbe */}
       <Path
-        d="M5.6 21 V12.4 H6.4 A4.8 4.8 0 0 1 16 12.4 H16.6 V21 Z"
+        d="M5.4 21 V14.4 A2.3 2.3 0 0 1 8 13.2 V11.4 A4 4 0 0 1 16 11.4 V13.2 A2.3 2.3 0 0 1 18.6 14.4 V21 Z"
         stroke={color}
-        strokeWidth={1.2}
+        strokeWidth={sw}
         strokeLinejoin="round"
         fill={fill}
       />
-      <Path d="M11.2 7.6 V4.6" stroke={color} strokeWidth={1.1} strokeLinecap="round" />
-      <Circle cx={11.2} cy={3.9} r={0.8} fill={color} />
-      {/* Kapı */}
-      <Path d="M9.6 21 V17.6 A1.6 1.6 0 0 1 12.8 17.6 V21" stroke={filled ? cut : color} strokeWidth={1.1} fill="none" />
+      <Path d="M12 7.4 V4.6" stroke={color} strokeWidth={1} strokeLinecap="round" />
+      <Circle cx={12} cy={4} r={0.7} fill={color} />
       {/* Saat */}
-      <Circle cx={18.2} cy={17.6} r={5} stroke={filled ? cut : color} strokeWidth={filled ? 1.6 : 1.3} fill={filled ? color : cut} />
-      <Path
-        d="M18.2 14.9 V17.6 L20 18.7"
-        stroke={filled ? cut : color}
-        strokeWidth={1.3}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-      />
+      <Circle cx={12} cy={17.3} r={2.9} stroke={filled ? cut : color} strokeWidth={1.1} fill={filled ? color : cut} />
+      <Path d="M12 15.6 V17.3 L13.2 18" stroke={filled ? cut : color} strokeWidth={1} strokeLinecap="round" strokeLinejoin="round" fill="none" />
     </Svg>
   );
 }
