@@ -6,16 +6,25 @@ import { colors } from '@/lib/theme';
 
 type Props = { color: string; size?: number; filled?: boolean };
 
-// Tesbih (kuka tesbih gibi): küçük tanelerden halka, uzun imame, ince ipte iki küçük tane ve damla şeklinde uç.
-const CX = 12;
-const CY = 6.5;
-const RX = 6.2;
-const RY = 5.6;
-const BEAD = 1;
-const BEADS = Array.from({ length: 17 }, (_, i) => {
-  const rad = ((112 + i * 19.75) * Math.PI) / 180;
-  return { x: CX + RX * Math.cos(rad), y: CY + RY * Math.sin(rad) };
-});
+// Tesbih: damla şeklinde, altta birleşen tane halkası; altında iki iri tane ve bağlı püskül.
+// Taneler damla eğrisi üzerine eşit aralıklarla dizilir.
+const BEADS = (() => {
+  const pt = (t: number) => ({ x: 12 + 8.4 * Math.sin(t) * Math.sin(t / 2), y: 6.9 + 5.7 * Math.cos(t) });
+  const from = 0.42;
+  const to = 2 * Math.PI - 0.42;
+  const samples = Array.from({ length: 401 }, (_, i) => pt(from + ((to - from) * i) / 400));
+  const lens = [0];
+  for (let i = 1; i < samples.length; i++) {
+    lens.push(lens[i - 1] + Math.hypot(samples[i].x - samples[i - 1].x, samples[i].y - samples[i - 1].y));
+  }
+  const total = lens[lens.length - 1];
+  const n = 19;
+  return Array.from({ length: n }, (_, k) => {
+    const target = (total * k) / (n - 1);
+    const i = lens.findIndex((l) => l >= target);
+    return samples[Math.max(0, i)];
+  });
+})();
 
 export function TasbihIcon({ color, size = 24, filled = false }: Props) {
   const fill = filled ? color : 'none';
@@ -23,31 +32,24 @@ export function TasbihIcon({ color, size = 24, filled = false }: Props) {
   const last = BEADS[BEADS.length - 1];
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24">
-      {/* İpin halkadan imameye inen iki ucu ve imameden uca inen ince ip */}
-      <Path d={`M${first.x} ${first.y} L12 12.6 L${last.x} ${last.y}`} stroke={color} strokeWidth={0.9} fill="none" />
-      <Path d="M12 17.4 L12 21.4" stroke={color} strokeWidth={0.8} />
+      {/* Halkanın iki ucu altta birleşir */}
+      <Path d={`M${first.x} ${first.y} L12 12.7 L${last.x} ${last.y}`} stroke={color} strokeWidth={0.9} fill="none" />
       {BEADS.map((b, i) => (
-        <Circle key={i} cx={b.x} cy={b.y} r={BEAD} stroke={color} strokeWidth={0.9} fill={fill} />
+        <Circle key={i} cx={b.x} cy={b.y} r={0.95} stroke={color} strokeWidth={0.9} fill={fill} />
       ))}
-      {/* İmame: üstte geniş, aşağı doğru incelen uzun parça */}
+      {/* İki iri tane */}
+      <Circle cx={12} cy={13.9} r={1.25} stroke={color} strokeWidth={0.9} fill={fill} />
+      <Circle cx={12} cy={16.5} r={1.25} stroke={color} strokeWidth={0.9} fill={fill} />
+      {/* Bağlı püskül: dar baş, bağ, aşağıda genişleyen saçaklar */}
       <Path
-        d="M10.9 12.7 Q12 12.1 13.1 12.7 L12.6 17.4 Q12 17.7 11.4 17.4 Z"
-        stroke={color}
-        strokeWidth={1}
-        strokeLinejoin="round"
-        fill={fill}
-      />
-      {/* İpteki iki küçük tane */}
-      <Circle cx={12} cy={18.7} r={0.8} stroke={color} strokeWidth={0.8} fill={fill} />
-      <Circle cx={12} cy={20.4} r={0.8} stroke={color} strokeWidth={0.8} fill={fill} />
-      {/* Damla şeklinde uç */}
-      <Path
-        d="M12 21.3 Q13.5 22.6 12.9 23.5 Q12 24.1 11.1 23.5 Q10.5 22.6 12 21.3 Z"
+        d="M11 17.9 Q12 17.5 13 17.9 L13.1 19.6 L15 23.6 Q12 24.3 9 23.6 L10.9 19.6 Z"
         stroke={color}
         strokeWidth={0.9}
         strokeLinejoin="round"
         fill={fill}
       />
+      <Path d="M10.8 19.5 L13.2 19.5" stroke={filled ? colors.surface : color} strokeWidth={0.8} />
+      {!filled && <Path d="M11.6 19.8 L11 23.8 M12.4 19.8 L13 23.8" stroke={color} strokeWidth={0.6} strokeLinecap="round" />}
     </Svg>
   );
 }
