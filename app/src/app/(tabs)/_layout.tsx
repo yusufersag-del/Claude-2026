@@ -1,5 +1,6 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { Tabs } from 'expo-router';
+import { TasbihIcon } from '@/components/TasbihIcon';
 import { useT } from '@/lib/i18n';
 import { colors } from '@/lib/theme';
 
@@ -11,6 +12,10 @@ function icon(outline: IconName, filled: IconName = outline) {
     return <MaterialCommunityIcons name={focused ? filled : outline} color={color as string} size={size + 2} />;
   }
   return TabIcon;
+}
+
+function TasbihTab({ color, size, focused }: { color: unknown; size: number; focused: boolean }) {
+  return <TasbihIcon color={color as string} size={size + 4} filled={focused} />;
 }
 
 export default function TabLayout() {
@@ -26,7 +31,7 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen name="index" options={{ title: t.tabs.times, tabBarIcon: icon('mosque-outline', 'mosque') }} />
-      <Tabs.Screen name="zikir" options={{ title: t.tabs.dhikr, tabBarIcon: icon('hands-pray') }} />
+      <Tabs.Screen name="zikir" options={{ title: t.tabs.dhikr, tabBarIcon: TasbihTab }} />
       <Tabs.Screen name="helal" options={{ title: t.tabs.halal, tabBarIcon: icon('food-halal') }} />
       <Tabs.Screen name="ayarlar" options={{ title: t.tabs.settings, tabBarIcon: icon('cog-outline', 'cog') }} />
     </Tabs>
