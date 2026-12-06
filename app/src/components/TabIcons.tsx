@@ -1,5 +1,6 @@
-// Sekme ikonları: tesbih (zikirmatik), Sultanahmet tarzı saatli cami (vakitler), büyüteçte onay (helal sorgu).
+// Sekme ikonları: tesbih (zikirmatik), Sultanahmet tarzı saatli cami (vakitler), büyüteçte helal yazısı (helal sorgu).
 // Seçili sekmede dolu, diğer durumda çizgi olarak çizilir.
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { colors } from '@/lib/theme';
@@ -84,9 +85,10 @@ export function PrayerTimeIcon({ color, size = 24, filled = false }: Props) {
   );
 }
 
-/** Helal sorgu: büyüteç içinde onay işareti, sürekli vurgulu (altın daire içinde). */
+/** Helal sorgu: büyüteç içinde Arapça "helal" damgası, sürekli vurgulu (altın daire içinde). */
 export function HalalCheckIcon({ size = 24, filled = false }: { size?: number; filled?: boolean }) {
   const box = size + 14;
+  const lens = size * 0.78;
   return (
     <View
       style={{
@@ -101,11 +103,26 @@ export function HalalCheckIcon({ size = 24, filled = false }: { size?: number; f
         borderColor: filled ? colors.text : colors.surface,
       }}
     >
-      <Svg width={size} height={size} viewBox="0 0 24 24">
-        <Circle cx={10} cy={10} r={6.8} stroke={colors.bg} strokeWidth={2} fill="none" />
-        <Path d="M15 15 L21 21" stroke={colors.bg} strokeWidth={2.6} strokeLinecap="round" />
-        <Path d="M7 10.2 L9.3 12.5 L13.3 8" stroke={colors.bg} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      </Svg>
+      <View style={{ width: size, height: size }}>
+        <Svg width={size} height={size} viewBox="0 0 24 24">
+          <Circle cx={10} cy={10} r={8} stroke={colors.bg} strokeWidth={1.8} fill="none" />
+          <Path d="M15.9 15.9 L21.6 21.6" stroke={colors.bg} strokeWidth={2.6} strokeLinecap="round" />
+        </Svg>
+        {/* Mercek içindeki helal yazısı */}
+        <View
+          style={{
+            position: 'absolute',
+            left: (size * 10) / 24 - lens / 2,
+            top: (size * 10) / 24 - lens / 2,
+            width: lens,
+            height: lens,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <MaterialCommunityIcons name="food-halal" size={lens * 0.66} color={colors.bg} />
+        </View>
+      </View>
     </View>
   );
 }
