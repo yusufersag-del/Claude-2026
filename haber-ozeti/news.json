@@ -558,5 +558,41 @@
         "page": "https://commons.wikimedia.org/wiki/File:John_Bolton_and_WFP_Chief_Beasley.jpg"
       }
     }
+  ],
+  "daily": [
+    {
+      "id": "2026-12-07-figure-out",
+      "phrase": "figure out",
+      "type": "Phrasal verb",
+      "meaning": "(bir şeyi) çözmek, anlamak, bulmak",
+      "note": "Günlük konuşmada 'understand' ya da 'solve' yerine çok sık kullanılır. Nesne ortaya da gelebilir: figure it out.",
+      "ex": [
+        [
+          "I can't figure out how this app works.",
+          "Bu uygulamanın nasıl çalıştığını çözemiyorum."
+        ],
+        [
+          "Don't worry, we'll figure it out together.",
+          "Merak etme, birlikte hallederiz."
+        ]
+      ]
+    },
+    {
+      "id": "2026-12-07-on-the-fence",
+      "phrase": "be on the fence (about something)",
+      "type": "Deyim",
+      "meaning": "(bir konuda) kararsız olmak",
+      "note": "İki seçenek arasında henüz karar verememek. Sohbette ve haberlerde (seçmenler, yatırımcılar) çok geçer.",
+      "ex": [
+        [
+          "I'm still on the fence about buying a new phone.",
+          "Yeni telefon alıp almamak konusunda hâlâ kararsızım."
+        ],
+        [
+          "Many voters are on the fence ahead of the election.",
+          "Seçim öncesi pek çok seçmen kararsız."
+        ]
+      ]
+    }
   ]
 }

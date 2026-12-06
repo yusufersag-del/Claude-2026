@@ -16,6 +16,7 @@ Veritabanı belgeleri (artifact db):
 - `meta/gorsel_py` → `{code}`: görsel bulma aracı (Python).
 - `ratings/<haber-id>` → `{v, topic, title, section, edition, at}`: puanlar.
 - `arsiv/<date>-<slot>` → `{json}`: eski baskılar (news.json metni).
+- `cards/<id>` → `{phrase, meaning, box, due, …}`: okurun kelime kartları (yalnızca oku; sayfa yönetir).
 
 ## 1. Hazırlık
 1. `meta/profil` belgesini oku. `meta/gorsel_py` belgesindeki kodu `~/gz/araclar/gorsel.py` olarak kaydet.
@@ -75,6 +76,12 @@ ITEM = {
   "sources": [{"name": "…", "url": "https://…"}]
 }
 ```
+- **Günün ifadeleri (`daily`, kök alanda, `tr`/`world` yanında):**
+  - SABAH baskısında 2 YENİ ifade seç. AKŞAM baskısında önceki baskının `daily` alanını aynen kopyala (aynı gün aynı iki ifade).
+  - Tekrar etmemek için önce veritabanındaki `cards` koleksiyonunu oku (`phrase` alanları) ve orada olmayan ifadeler seç.
+  - Seviye CLB 6–8. Günlük hayatta, sohbette ve iş yerinde çok kullanılan ifadeler: phrasal verb, deyim, kalıp ya da sık kelime. Türleri karıştır; mümkünse biri o günün haberleriyle bağlantılı olsun.
+  - Biçim: `"daily": [{"id": "YYYY-MM-DD-kisa-ad", "phrase": "figure out", "type": "Phrasal verb|Deyim|Kalıp|Kelime", "meaning": "Türkçe anlamı", "note": "Kısa Türkçe kullanım notu (ne zaman, kime, resmî mi)", "ex": [["İngilizce örnek cümle", "Türkçe çevirisi"], ["ikinci örnek", "çevirisi"]]}]`.
+  - Sayfa bunları kartlara kendisi ekler; veritabanına kart YAZMA.
 - **Kaynak notu:** `sources` her haberde zorunlu (1–3 kaynak, en güvenilir olan önce); sayfa bunu başlığın altında küçük not olarak gösterir.
 - **Görsel:** Önemli haberlerin çoğuna görsel ekle. Yalnızca serbest lisanslı görsel: `python3 -I araclar/gorsel.py "<İngilizce arama>" img/<id>.jpg` (`~/gz` klasöründen çalıştır). Çıktısındaki JSON'u olduğu gibi `image` alanına koy. Arama: haberin yeri, kişi, kurum veya harita (ör. "Strait of Hormuz", "Gadi Eisenkot"). Bulamazsa görselsiz bırak. Haber sitelerinin fotoğraflarını indirme (telif). Sayfa başka sitelerden görsel yükleyemez, görselin artifact dosyası olması gerekir.
 - **Video:** Dinleme pratiği için İngilizce video bağlantıları ekle (sayfa video gömemez, bağlantı dışarıda açılır). 1) Haberle ilgili doğrudan bir video raporu bulursan (Reuters, AP, BBC, DW, Al Jazeera English, Euronews, PBS NewsHour, Global News) onu koy. 2) Ayrıca her önemli habere bu haftanın YouTube aramasını ekle: `https://www.youtube.com/results?search_query=<url-encoded İngilizce arama>&sp=EgIIAw%253D%253D`, başlık "YouTube: bu haftanın İngilizce videoları", source "YouTube · EN". Türkiye haberlerine video ekleme.

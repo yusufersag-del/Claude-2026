@@ -83,6 +83,28 @@ details.how li{margin:4px 0}
 .said{margin-top:12px;font-size:15px;min-height:1.5em}.said .miss{color:var(--red);text-decoration:underline}
 .score{font-weight:600;color:var(--slate)}
 .status{font-size:13px;color:var(--mute);margin-top:8px}
+/* phrases & flashcards */
+#cards h3{font:600 22px/1.2 "Source Serif 4",Georgia,serif;margin:26px 0 4px}
+#cards .sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+.ph-card{border:1px solid var(--rule);border-top:3px solid var(--red);border-radius:4px;padding:16px;margin:12px 0;background:var(--card)}
+.ph-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ph-p{font:600 clamp(24px,6vw,30px)/1.15 "Source Serif 4",Georgia,serif;margin:2px 0 6px}
+.chip{display:inline-block;font-size:12px;background:var(--chip);padding:3px 8px;border-radius:99px;color:var(--mute)}
+.ph-m{font-weight:600;margin:4px 0}.ph-n{color:var(--mute);font-size:15px;margin:4px 0 10px}
+.ex{border-inline-start:3px solid var(--panel);padding:2px 0 2px 10px;margin:8px 0}
+.ex .sent{padding:2px 4px}.ex small{display:block;color:var(--mute);font-size:14px;padding-inline-start:4px}
+.study{background:var(--panel);border-radius:6px;padding:16px;margin-top:8px}
+.flash{display:block;width:100%;min-height:220px;border:0;border-radius:6px;background:var(--card);color:var(--ink);padding:22px 18px;text-align:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.flash .q{font:600 clamp(26px,7vw,34px)/1.15 "Source Serif 4",Georgia,serif;display:block}
+.flash .hint{display:block;color:var(--mute);font-size:13px;margin-top:14px}
+.flash .a{display:block;margin-top:14px;text-align:start;font-size:16px}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.grade .btn{justify-content:center}.grade .g0{border-color:var(--red);color:var(--red)}.grade .g2{background:var(--slate);border-color:var(--slate);color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);margin-top:10px}
+.all{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.all td,.all th{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:start;vertical-align:top}
+.all th{font-weight:600;color:var(--mute);font-size:13px}.all .del{min-height:32px;padding:0 8px;font-size:12px}
+.addc{border:0;background:none;color:var(--slate);font:600 15px/1 Inter,sans-serif;cursor:pointer;padding:0 4px;min-width:28px;min-height:28px}
+.addc[disabled]{color:var(--mute);cursor:default}
 @media(prefers-reduced-motion:reduce){.sheet{transition:none}}
 @media(max-width:420px){.voc{grid-template-columns:minmax(0,1fr)}.voc dd{margin-bottom:6px}}
 </style>
@@ -98,9 +120,19 @@ details.how li{margin:4px 0}
 <nav class="sec" aria-label="Bölümler"><div class="wrap">
   <a href="#dunya" id="navW">Dünya <small id="cW"></small></a>
   <a href="#turkiye" id="navTr">Türkiye <small id="cTr"></small></a>
+  <a href="#kelimeler" id="navK">Kelimeler <small id="cK"></small></a>
 </div></nav>
 <main class="wrap">
   <div id="list"><p class="empty">Haberler yükleniyor…</p></div>
+  <div id="cards" hidden>
+    <h3>Bugünün ifadeleri</h3>
+    <p class="sub">Her gün günlük hayatta çok kullanılan iki ifade. Otomatik olarak kartlarına eklenir.</p>
+    <div id="daily"></div>
+    <h3>Tekrar</h3>
+    <p class="sub" id="dueInfo"></p>
+    <div class="study" id="study"></div>
+    <details style="margin-top:18px"><summary style="cursor:pointer;font-weight:600;padding:8px 0">Tüm kartlar <span id="allCount"></span></summary><div class="scroll"><table class="all" id="allCards"></table></div></details>
+  </div>
   <details class="how">
     <summary>Nasıl çalışır?</summary>
     <ul>
@@ -111,6 +143,7 @@ details.how li{margin:4px 0}
       <li><b>Türkiye</b> haberleri yalnızca Türkçe, bilgilenme amaçlıdır. <b>Dünya</b> haberlerinde İngilizce okuma metni (CLB 8) vardır; başka dillerdeki kaynaklar İngilizceye çevrilir. Cümlelere dokununca sesli okunur.</li>
       <li>Kaynaklar: büyük uluslararası ajans ve yayın kuruluşları ile bağımsız Türk medyası. Türkiye'de hükümete resmi ya da gayriresmi bağlı yayın organları kullanılmaz. Her haberin kaynağı başlığın altında yazar.</li>
       <li><b>Shadowing</b> cümleleri daha kısa ve konuşma seviyene (CLB 6–7) göredir: dinle, hemen ardından aynı ritimle tekrar et. <b>Söyle</b> ile telaffuzunu kontrol et.</li>
+      <li><b>Kelimeler</b> sekmesinde her gün günlük hayatta çok kullanılan 2 yeni ifade gelir ve kartlarına eklenir. Haberlerdeki kelime kutusundan <b>+</b> ile kendin de kart ekleyebilirsin. Tekrar aralıklıdır: bildiğin kart daha seyrek (1, 3, 7, 14, 30, 60 gün), bilmediğin hemen tekrar gelir.</li>
       <li>Videolar İngilizce dinleme pratiği içindir ve uygulamanın dışında açılır. Görseller serbest lisanslı Wikimedia Commons fotoğraflarıdır.</li>
       <li>Haberleri Claude web kaynaklarından özetliyor. Önemli kararlar vermeden önce kaynak bağlantısından kontrol et.</li>
     </ul>
@@ -152,7 +185,7 @@ let news=null,ratings={},db=null,tts=null,dict=null,rate=0.85;
 try{ratings=JSON.parse(localStorage.getItem('gz-ratings')||'{}')}catch(e){}
 try{rate=parseFloat(localStorage.getItem('gz-rate'))||0.85}catch(e){}
 
-const sec=()=>location.hash==='#turkiye'?'tr':'world';
+const sec=()=>location.hash==='#turkiye'?'tr':location.hash==='#kelimeler'?'cards':'world';
 
 function nextEdition(){
   const h=new Date().getHours();
@@ -163,7 +196,7 @@ function card(it){
   const r=ratings[it.id]?.v||0;
   const imp=[1,2,3].map(n=>`<i class="${n<=it.importance?'on':''}"></i>`).join('');
   const sents=(it.en||[]).map((s,i)=>`<button class="sent" data-id="${esc(it.id)}" data-i="${i}">${esc(s)}</button>`).join('');
-  const voc=(it.vocab||[]).map(([e,t])=>`<dt>${esc(e)}</dt><dd>${esc(t)}</dd>`).join('');
+  const voc=(it.vocab||[]).map(([e,t],i)=>{const has=!!cards[cardId(e)];return `<dt>${esc(e)} <button class="addc" data-addcard="${esc(it.id)}" data-vi="${i}" ${has?'disabled aria-label="Kartlarda"':'aria-label="Kartlara ekle"'}>${has?'✓':'+'}</button></dt><dd>${esc(t)}</dd>`}).join('');
   const src=(it.sources||[]).map(s=>safeUrl(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)).join(' · ');
   const im=it.image&&/^img\/[\w.-]+$/.test(it.image.src||'')?it.image:null;
   const fig=im?`<figure class="fig"><img src="${esc(im.src)}" alt="${esc(im.alt)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${esc(im.credit)}</figcaption></figure>`:'';
@@ -193,6 +226,10 @@ function render(){
   const s=sec();
   $('#navTr').setAttribute('aria-current',s==='tr'?'page':'false');
   $('#navW').setAttribute('aria-current',s==='world'?'page':'false');
+  $('#navK').setAttribute('aria-current',s==='cards'?'page':'false');
+  $('#list').hidden=s==='cards';$('#cards').hidden=s!=='cards';
+  updateDueBadge();
+  if(s==='cards'){renderCards();return}
   if(!news)return;
   const items=news[s]||[];
   $('#list').innerHTML=items.length?items.map(card).join(''):'<p class="empty">Bu bölümde haber yok.</p>';
@@ -274,6 +311,72 @@ function micClick(){
   dict.start().catch(e=>{$('#shStatus').textContent=e&&e.code==='not_granted'?'Mikrofon izni verilmedi.':'Mikrofon açılamadı.';if(e&&e.code==='not_granted')$('#shMic').hidden=true});
 }
 
+/* ---------- flashcards (Leitner) ---------- */
+let cards={},cardsReady=false,queue=[],qi=0,flipped=false;
+try{cards=JSON.parse(localStorage.getItem('gz-cards')||'{}')}catch(e){}
+const INT=[0,1,3,7,14,30,60];
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dstr(new Date());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return dstr(d)};
+const cardId=p=>'c-'+String(p).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80);
+const dueList=()=>Object.entries(cards).filter(([,c])=>c&&c.due<=today()).map(([id])=>id);
+function saveLocal(){try{localStorage.setItem('gz-cards',JSON.stringify(cards))}catch(e){}}
+async function putCard(id,c){cards[id]=c;saveLocal();if(db){try{await db.doc('cards/'+id).set(c)}catch(e){console.warn('db',e)}}}
+async function delCard(id){delete cards[id];saveLocal();if(db){try{await db.doc('cards/'+id).delete()}catch(e){}}}
+function updateDueBadge(){const n=dueList().length;$('#cK').textContent=n?n:''}
+function exHtml(ex,plain){return (ex||[]).map(([en,tr])=>`<span class="ex" style="display:block">${plain?`<span style="font-family:'Source Serif 4',Georgia,serif">${esc(en)}</span>`:`<button class="sent">${esc(en)}</button>`}${tr?`<small>${esc(tr)}</small>`:''}</span>`).join('')}
+function renderDaily(){
+  const ds=(news&&news.daily)||[];
+  $('#daily').innerHTML=ds.length?ds.map(x=>`<div class="ph-card">
+    <div class="ph-top"><div><span class="chip">${esc(x.type)}</span><p class="ph-p">${esc(x.phrase)}</p></div>
+    <button class="btn sm" data-say="${esc(x.phrase)}">${ICON.play}Dinle</button></div>
+    <p class="ph-m">${esc(x.meaning)}</p><p class="ph-n">${esc(x.note)}</p>${exHtml(x.ex)}</div>`).join(''):'<p class="empty">Bugünün ifadeleri sabah baskısıyla gelir.</p>';
+}
+function renderStudy(){
+  const el=$('#study');const due=dueList();
+  $('#dueInfo').textContent=due.length?`Bugün tekrar edilecek ${due.length} kart var.`:'Bugünlük tekrar bitti.';
+  if(qi>=queue.length){
+    const boxes=[0,0,0,0,0,0,0];Object.values(cards).forEach(c=>boxes[Math.min(6,c.box||0)]++);
+    const total=Object.keys(cards).length;
+    el.innerHTML=(due.length?`<button class="btn pri" id="startStudy">Tekrara başla (${due.length})</button>`:`<p style="margin:0">Harika! Yeni kartlar yarın ya da sabah baskısıyla gelir.</p>`)+
+      `<div class="stats"><span>Toplam ${total} kart</span><span>Yeni/zor: ${boxes[0]+boxes[1]}</span><span>Öğreniliyor: ${boxes[2]+boxes[3]}</span><span>İyi biliniyor: ${boxes[4]+boxes[5]+boxes[6]}</span></div>`;
+    return;
+  }
+  const c=cards[queue[qi]];if(!c){qi++;return renderStudy()}
+  el.innerHTML=`<div class="sub" style="margin:0 0 8px">${qi+1} / ${queue.length}</div>
+    <button class="flash" id="flash" aria-label="Kartı çevir"><span class="q">${esc(c.phrase)}</span>
+    ${flipped?`<span class="a"><b>${esc(c.meaning)}</b>${c.note?`<br><span style="color:var(--mute)">${esc(c.note)}</span>`:''}${exHtml(c.ex,true)}</span>`:'<span class="hint">Anlamını düşün, sonra dokun</span>'}</button>
+    ${flipped?`<div class="grade"><button class="btn g0" data-grade="0">Bilmiyorum</button><button class="btn" data-grade="1">Zor</button><button class="btn g2" data-grade="2">Biliyorum</button></div>`:''}
+    <div class="row2"><button class="btn sm" data-say="${esc(c.phrase)}">${ICON.play}Dinle</button></div>`;
+}
+function renderAll(){
+  const rows=Object.entries(cards).sort((a,b)=>(a[1].due||'').localeCompare(b[1].due||''));
+  $('#allCount').textContent=`(${rows.length})`;
+  $('#allCards').innerHTML='<tr><th>İfade</th><th>Anlam</th><th>Sıradaki</th><th></th></tr>'+rows.map(([id,c])=>`<tr><td>${esc(c.phrase)}</td><td>${esc(c.meaning)}</td><td style="white-space:nowrap">${esc(c.due)}</td><td><button class="btn del" data-delcard="${esc(id)}">Sil</button></td></tr>`).join('');
+}
+function renderCards(){renderDaily();renderStudy();renderAll()}
+async function grade(g){
+  const id=queue[qi];const c={...cards[id]};const b=c.box||0;
+  if(g===0){c.box=0;c.due=today();queue.push(id)}
+  else if(g===1){c.box=Math.max(1,Math.min(b,2));c.due=addDays(1)}
+  else{c.box=Math.min(6,b+1);c.due=addDays(INT[c.box])}
+  c.seen=(c.seen||0)+1;c.last=today();
+  qi++;flipped=false;renderStudy();updateDueBadge();await putCard(id,c);
+}
+async function ensureDaily(){
+  if(!news||!news.daily||!cardsReady)return;
+  for(const x of news.daily){const id=cardId(x.phrase);if(cards[id])continue;
+    await putCard(id,{phrase:x.phrase,type:x.type||'',meaning:x.meaning||'',note:x.note||'',ex:x.ex||[],origin:'gunluk',added:today(),box:0,due:today()})}
+  updateDueBadge();if(sec()==='cards')renderCards();
+}
+async function addFromVocab(itemId,vi){
+  const it=findItem(itemId);if(!it)return;const [en,tr]=it.vocab[vi];const id=cardId(en);if(cards[id])return;
+  const w=en.toLowerCase().split(/[ (]/)[0];const sent=(it.en||[]).find(x=>x.toLowerCase().includes(w));
+  await putCard(id,{phrase:en,type:'Haberden',meaning:tr,note:it.titleEn||'',ex:sent?[[sent,'']]:[],origin:'haber',added:today(),box:0,due:today()});
+  updateDueBadge();render();
+}
+
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
@@ -281,6 +384,12 @@ document.addEventListener('click',e=>{
   else if(t.classList.contains('sent'))speakSentence(t);
   else if(t.dataset.all){const it=findItem(t.dataset.all);if(it)speak(it.en.join(' '))}
   else if(t.dataset.shadow)openShadow(t.dataset.shadow);
+  else if(t.dataset.say)speak(t.dataset.say);
+  else if(t.id==='startStudy'){queue=dueList();qi=0;flipped=false;renderStudy()}
+  else if(t.id==='flash'){flipped=!flipped;renderStudy()}
+  else if(t.dataset.grade)grade(+t.dataset.grade);
+  else if(t.dataset.addcard)addFromVocab(t.dataset.addcard,+t.dataset.vi);
+  else if(t.dataset.delcard){if(t.dataset.confirm){delCard(t.dataset.delcard).then(()=>{updateDueBadge();renderCards()})}else{t.dataset.confirm='1';t.textContent='Emin misin?'}}
   else if(t.dataset.r){rate=+t.dataset.r;try{localStorage.setItem('gz-rate',rate)}catch(e){}markRate();try{tts&&tts.setRate&&tts.setRate(rate)}catch(e){}}
 });
 function markRate(){document.querySelectorAll('#spd button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===rate)))}
@@ -302,9 +411,10 @@ fetch('news.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   $('#lvl').textContent=d.level||'';
   $('#edNote').textContent=d.note||'';
   $('#cTr').textContent=d.tr.length;$('#cW').textContent=d.world.length;
-  render();
+  render();ensureDaily();
 }).catch(()=>{$('#list').innerHTML='<p class="empty">Haberler yüklenemedi. Sayfayı yenile.</p>'});
 render();
+let dbTimer=setTimeout(()=>{if(!cardsReady){cardsReady=true;ensureDaily()}},10000);
 
 if(window.claude&&claude.use){
   claude.use('tts').then(t=>{tts=t}).catch(()=>{});
@@ -319,7 +429,15 @@ if(window.claude&&claude.use){
         $('#shStatus').textContent=c.pct>=85?'Çok iyi!':'Altı çizili kelimeleri tekrar dinleyip dene.'}});
   }).catch(()=>{});
   claude.use('db').then(d=>{
-    if(!d)return;db=d;
+    if(!d){clearTimeout(dbTimer);cardsReady=true;ensureDaily();return}db=d;
+    d.collection('cards').onSnapshot(snap=>{
+      if(snap.metadata.hasPendingWrites||snap.metadata.fromCache)return;
+      const m={};snap.docs.forEach(x=>{if(x.exists)m[x.id]=x.data()});
+      cards=m;saveLocal();clearTimeout(dbTimer);
+      const first=!cardsReady;cardsReady=true;
+      if(first)ensureDaily();
+      updateDueBadge();if(sec()==='cards'&&qi>=queue.length)renderCards();else if(sec()!=='cards')render();
+    },err=>{console.warn('db',err);cardsReady=true;ensureDaily()});
     const tm=setTimeout(()=>{},10000);
     d.collection('ratings').onSnapshot(snap=>{
       clearTimeout(tm);if(snap.metadata.hasPendingWrites)return;
@@ -327,8 +445,8 @@ if(window.claude&&claude.use){
       ratings=m;try{localStorage.setItem('gz-ratings',JSON.stringify(m))}catch(e){}
       render();
     },err=>{clearTimeout(tm);console.warn('db',err)});
-  }).catch(()=>{});
-}
+  }).catch(()=>{clearTimeout(dbTimer);cardsReady=true;ensureDaily()});
+} else {clearTimeout(dbTimer);cardsReady=true}
 }
 </script>
 </body>
