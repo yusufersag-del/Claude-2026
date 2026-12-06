@@ -28,8 +28,16 @@ Veritabanı belgeleri (artifact db):
 - Sadece tek bir habere değil, konuya ve habere benzer türe bak (ör. "Ekonomi · Borsa" ilgilenmiyorum ise borsa ağırlıklı haberleri azalt).
 
 ## 3. Haberleri topla
-- WebSearch ile son 12–24 saatin en önemli haberlerini ara. Türkiye için Türkçe ve İngilizce kaynaklar, dünya için uluslararası kaynaklar (Reuters, AP, BBC, NPR, Al Jazeera, Bloomberg vb.).
+- WebSearch ile son 12–24 saatin en önemli haberlerini ara.
+
+### KAYNAK KURALI (kesin)
+- **Türkiye'de hükümete resmi ya da gayriresmi bağlı hiçbir yayın organını kaynak olarak KULLANMA**, haberi ondan alma, `sources` içine koyma. Bunlar arasında (liste tam değil, şüphede kullanma): Anadolu Ajansı (AA, AA Finans), TRT (TRT Haber, TRT World, TRT Türk), İHA, DHA, Sabah, Daily Sabah, A Haber, A News, A Para, Takvim, Yeni Şafak, Star, Akşam, Türkiye gazetesi, Türkiye Today, TGRT, Hürriyet, Hürriyet Daily News, Milliyet, Posta, CNN Türk, Kanal D, Habertürk, Bloomberg HT, Show TV, NTV, Star TV, Haber Global, Ülke TV, 24 TV, TVNet, Yeni Akit, Haber7, Ensonhaber, Türkgün, Diriliş Postası, Daily Sabah, Kent Gazetesi ve benzeri, ayrıca İletişim Başkanlığı/parti siteleri ve SETA.
+- Resmi kurumların verileri (TÜİK, Merkez Bankası, valilik kararları) olgu olarak verilebilir, ama kaynak olarak bunları aktaran bağımsız bir yayın organını göster.
+- **Öncelikli dünya kaynakları (en önemli kanallar):** Reuters, AP, AFP, Bloomberg, BBC, Financial Times, The Economist, New York Times, Wall Street Journal, Washington Post, The Guardian, Al Jazeera English, DW, France 24, Euronews, NPR, PBS NewsHour, CNN, NBC, CBS, ABC, Politico, Le Monde, Der Spiegel, El País. Arama aracı reuters.com, apnews.com, bbc.com, dw.com, theguardian.com, ft.com, wsj.com sitelerine doğrudan erişemiyor; bu ajansların haberlerini yayımlayan sitelerden (AP için PBS/ABC/yerel istasyonlar, Reuters için Yahoo/US News/Investing.com) al ve kaynağı "Reuters (Yahoo)", "AP (PBS)" gibi yaz.
+- **Türkiye için:** Reuters, AFP, Bloomberg, BBC Türkçe, DW Türkçe, Euronews Türkçe, VOA Türkçe, Independent Türkçe ve bağımsız yerli medya (T24, Medyascope, Diken, BirGün, Cumhuriyet, Sözcü, Karar, Oksijen, bianet, Halk TV). Kıbrıs için Kıbrıs Postası, Yenidüzen, Havadis, Kıbrıs Objektif, Cyprus Mail.
+- İkinci el, küçük ya da tanınmayan sitelerden kaçın; aynı olguyu mümkünse iki bağımsız kaynakla doğrula.
 - Takip edilen hikâyelerde yeni gelişme var mı ayrıca ara.
+- **Dil kuralı:** Türkiye haberleri yalnızca Türkçe yazılır, bilgilenme amaçlıdır (İngilizce alanları YOK). Dünya haberleri İngilizce öğrenme içeriği taşır; kaynak İngilizce dışında bir dildeyse (Almanca, Fransızca, Arapça vb.) İngilizceye çevir. Dünya haberlerinde kısa Türkçe açıklama (`tr`) da bulunur.
 - Magazin ve paparazzi haberi yok. Doğrulanmamış iddiaları "iddia" diye yaz.
 
 ## 4. Seç
@@ -54,8 +62,9 @@ ITEM = {
   "importance": 1-3,
   "mustSee": true|false, "mustSeeWhy": "…" (yalnızca mustSee ise),
   "title": "Türkçe başlık",
-  "titleEn": "English headline",
+  "titleEn": "English headline" (yalnızca dünya),
   "tr": "3–6 cümle Türkçe açıklama: ne oldu, arka planı, neden önemli. Sade, yorumsuz.",
+  (Aşağıdaki en/speak/vocab/videos alanları YALNIZCA dünya haberlerinde; Türkiye haberlerinde bu alanları koyma.)
   "en": ["OKUMA metni: 4–6 cümle, CLB 8 (B2–C1) düzeyi; gerçek haber dili, bağlaçlar, deyimler, phrasal verb'ler olabilir"],
   "speak": ["SHADOWING cümleleri: 3–4 cümle, CLB 6–7 (B1+) düzeyi, 8–15 kelime, konuşmada kullanılabilir doğal kalıplar (I think…, The main reason is…, It looks like…). Haberi kendi ağzından anlatır gibi"],
   "vocab": [["english", "türkçe"], 4–6 adet; okuma metnindeki zor kelime ve kalıplar],
@@ -64,8 +73,9 @@ ITEM = {
   "sources": [{"name": "…", "url": "https://…"}]
 }
 ```
+- **Kaynak notu:** `sources` her haberde zorunlu (1–3 kaynak, en güvenilir olan önce); sayfa bunu başlığın altında küçük not olarak gösterir.
 - **Görsel:** Önemli haberlerin çoğuna görsel ekle. Yalnızca serbest lisanslı görsel: `python3 -I araclar/gorsel.py "<İngilizce arama>" img/<id>.jpg` (`~/gz` klasöründen çalıştır). Çıktısındaki JSON'u olduğu gibi `image` alanına koy. Arama: haberin yeri, kişi, kurum veya harita (ör. "Strait of Hormuz", "Gadi Eisenkot"). Bulamazsa görselsiz bırak. Haber sitelerinin fotoğraflarını indirme (telif). Sayfa başka sitelerden görsel yükleyemez, görselin artifact dosyası olması gerekir.
-- **Video:** Dinleme pratiği için İngilizce video bağlantıları ekle (sayfa video gömemez, bağlantı dışarıda açılır). 1) Haberle ilgili doğrudan bir video raporu bulursan (Reuters, AP, BBC, DW, Al Jazeera English, Euronews, PBS NewsHour, Global News) onu koy. 2) Ayrıca her önemli habere bu haftanın YouTube aramasını ekle: `https://www.youtube.com/results?search_query=<url-encoded İngilizce arama>&sp=EgIIAw%253D%253D`, başlık "YouTube: bu haftanın İngilizce videoları", source "YouTube · EN". Türkiye haberleri için de İngilizce arama yap (ör. "Turkey minimum wage 2027"); yoksa TRT World arat.
+- **Video:** Dinleme pratiği için İngilizce video bağlantıları ekle (sayfa video gömemez, bağlantı dışarıda açılır). 1) Haberle ilgili doğrudan bir video raporu bulursan (Reuters, AP, BBC, DW, Al Jazeera English, Euronews, PBS NewsHour, Global News) onu koy. 2) Ayrıca her önemli habere bu haftanın YouTube aramasını ekle: `https://www.youtube.com/results?search_query=<url-encoded İngilizce arama>&sp=EgIIAw%253D%253D`, başlık "YouTube: bu haftanın İngilizce videoları", source "YouTube · EN". Türkiye haberlerine video ekleme.
 - Önceki baskıyı veritabanına arşivle: `arsiv/<önceki date>-<önceki slot>` belgesine `{json: <onceki.json metni>}` yaz (varsa dokunma).
 - Görseller: yalnızca bu ve bir önceki baskının görselleri kalsın; daha eskileri yayımlarken `remove` ile kaldır.
 - JSON geçerli olmalı: `python3 -m json.tool news.json > /dev/null` ile kontrol et.

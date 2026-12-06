@@ -47,7 +47,7 @@ h2{font:600 clamp(22px,4.6vw,27px)/1.18 "Source Serif 4",Georgia,serif;margin:8p
 .sent:hover,.sent.on{background:light-dark(#d2e1e8,#20343f)}
 .voc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px;margin:10px 0 0;padding:10px 4px 0;border-top:1px solid light-dark(#c9d8df,#2a3d48);font-size:14px}
 .voc dt{font-weight:600}.voc dd{margin:0;color:var(--mute)}
-.src{font-size:13px;color:var(--mute);margin:10px 0 0}.src a{color:var(--slate)}
+.src{font-size:12.5px;color:var(--mute);margin:2px 0 10px}.src a{color:var(--mute);text-decoration-color:var(--rule)}
 .fig{margin:12px 0 10px}.fig img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:var(--panel)}
 .fig figcaption{font-size:12px;color:var(--mute);margin-top:4px}
 .vids{margin:12px 0 0;display:flex;flex-direction:column;gap:6px}
@@ -107,7 +107,8 @@ details.how li{margin:4px 0}
       <li>Her gün <b>08:00</b> ve <b>20:00</b>'de yeni baskı hazırlanır.</li>
       <li>Her haberin altındaki düğmelerle puan ver: <b>İlgilenmiyorum</b>, <b>İlginç</b>, <b>Takip et</b>. Sonraki baskılar bu puanlara göre seçilir. Takip ettiğin konuların yeni gelişmeleri öne çıkar, ilgilenmediğin türden haberler azalır.</li>
       <li><b>Önemli</b> etiketli haberler puanlarından bağımsız olarak her zaman gösterilir. Bunlar herkesin bilmesi gereken büyük gelişmelerdir.</li>
-      <li>İngilizce okuma metni senin okuma/dinleme seviyene (CLB 8) göre yazılır. Cümlelere dokununca sesli okunur.</li>
+      <li><b>Türkiye</b> haberleri yalnızca Türkçe, bilgilenme amaçlıdır. <b>Dünya</b> haberlerinde İngilizce okuma metni (CLB 8) vardır; başka dillerdeki kaynaklar İngilizceye çevrilir. Cümlelere dokununca sesli okunur.</li>
+      <li>Kaynaklar: büyük uluslararası ajans ve yayın kuruluşları ile bağımsız Türk medyası. Türkiye'de hükümete resmi ya da gayriresmi bağlı yayın organları kullanılmaz. Her haberin kaynağı başlığın altında yazar.</li>
       <li><b>Shadowing</b> cümleleri daha kısa ve konuşma seviyene (CLB 6–7) göredir: dinle, hemen ardından aynı ritimle tekrar et. <b>Söyle</b> ile telaffuzunu kontrol et.</li>
       <li>Videolar İngilizce dinleme pratiği içindir ve uygulamanın dışında açılır. Görseller serbest lisanslı Wikimedia Commons fotoğraflarıdır.</li>
       <li>Haberleri Claude web kaynaklarından özetliyor. Önemli kararlar vermeden önce kaynak bağlantısından kontrol et.</li>
@@ -172,17 +173,17 @@ function card(it){
     ${it.mustSee?`<span class="must">Önemli: ${esc(it.mustSeeWhy||'her durumda gösterilir')}</span>`:''}
     ${fig}
     <h2>${esc(it.title)}</h2>
-    <p class="en-t">${esc(it.titleEn)}</p>
+    ${it.titleEn?`<p class="en-t">${esc(it.titleEn)}</p>`:''}
+    ${src?`<p class="src">Kaynak: ${src}</p>`:''}
     <p class="tr">${esc(it.tr)}</p>
-    <div class="panel">
+    ${sents?`<div class="panel">
       <div class="ph"><b>English · oku, dokun, dinle</b>
         <span style="display:flex;gap:6px"><button class="btn sm" data-all="${esc(it.id)}">${ICON.play}Tümünü dinle</button>
         <button class="btn sm pri" data-shadow="${esc(it.id)}">${ICON.wave}Shadowing</button></span></div>
       ${sents}
       ${voc?`<dl class="voc">${voc}</dl>`:''}
-    </div>
+    </div>`:''}
     ${vids?`<div class="vids" aria-label="Videolar">${vids}</div>`:''}
-    ${src?`<p class="src">Kaynak: ${src}</p>`:''}
     <div class="rate" role="group" aria-label="Puanla">${rb(-1,'down')}${rb(1,'up')}${rb(2,'fol')}</div>
   </article>`;
 }
@@ -297,7 +298,7 @@ markRate();
 fetch('news.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   news=d;
   $('#edLabel').textContent=d.edition.label;$('#nextEd').textContent=nextEdition();
-  $('#lvl').textContent='Seviye: '+(d.level||'');
+  $('#lvl').textContent=d.level||'';
   $('#edNote').textContent=d.note||'';
   $('#cTr').textContent=d.tr.length;$('#cW').textContent=d.world.length;
   render();

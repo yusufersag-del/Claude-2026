@@ -5,8 +5,8 @@
     "label": "7 Aralık 2026 Pazartesi · Sabah baskısı",
     "generatedAt": "2026-12-07T00:03:32+03:00"
   },
-  "level": "Okuma/dinleme CLB 8 · Konuşma CLB 6",
-  "note": "Henüz puan yok (ratings boş), seçimi yine genel önem sırasına göre yaptım; önceki baskıdaki hikâyeleri yalnızca yeni gelişme varsa 'son durum' olarak verdim. Yeni: okuma metni CLB 8, shadowing cümleleri CLB 6–7; görseller ve İngilizce video bağlantıları eklendi.",
+  "level": "İngilizce (Dünya): okuma/dinleme CLB 8 · konuşma CLB 6",
+  "note": "Hükümete bağlı kaynaklar çıkarıldı, haberler bağımsız kaynaklarla yeniden doğrulandı. Türkiye haberleri yalnızca Türkçe; İngilizce pratik Dünya bölümünde.",
   "tr": [
     {
       "id": "2026-12-07-tr-kktc-secim",
@@ -15,62 +15,23 @@
       "mustSee": true,
       "mustSeeWhy": "Seçim sonucu: KKTC'de hükümet değişiyor, Kıbrıs politikası ve Türkiye ilişkileri etkilenir",
       "title": "KKTC'de erken seçim: CTP birinci, çoğunluğa bir sandalye uzak",
-      "titleEn": "Northern Cyprus snap election: opposition CTP comes first",
-      "tr": "Kuzey Kıbrıs'ta 6 Aralık'ta ilk kez genel ve yerel seçimler aynı gün yapıldı. Kesin olmayan sonuçlara göre muhalefetteki Cumhuriyetçi Türk Partisi (CTP) yaklaşık %40 oyla birinci oldu. Başbakan Ünal Üstel'in Ulusal Birlik Partisi (UBP) %30–32 civarında kaldı. Tahminlere göre CTP 50 sandalyenin 25'ini alıyor, yani tek başına çoğunluğa bir sandalye eksik; koalisyon gerekecek. CTP yerel seçimlerde de Girne ve Gazimağusa'da önde. Kesin sonuçları Yüksek Seçim Kurulu açıklayacak.",
-      "en": [
-        "Northern Cyprus held parliamentary and local elections on the same day for the first time, and the result points to a change of government.",
-        "According to unofficial results, the opposition Republican Turkish Party (CTP) took around forty percent of the vote, comfortably ahead of Prime Minister Ünal Üstel's National Unity Party.",
-        "Even so, projections leave the CTP one seat short of an outright majority in the fifty-seat assembly, so it will have to find a coalition partner.",
-        "The CTP, which has traditionally been more open to reunification talks, also led the mayoral races in Kyrenia and Famagusta.",
-        "Ankara will be watching closely, since the island's politics are tightly linked to Turkey's own policy on Cyprus."
-      ],
-      "vocab": [
-        [
-          "snap election",
-          "erken seçim"
-        ],
-        [
-          "outright majority",
-          "tek başına çoğunluk"
-        ],
-        [
-          "projection",
-          "tahmin, projeksiyon"
-        ],
-        [
-          "reunification",
-          "yeniden birleşme"
-        ],
-        [
-          "one seat short",
-          "bir sandalye eksik"
-        ]
-      ],
+      "tr": "Kuzey Kıbrıs'ta 6 Aralık'ta ilk kez genel ve yerel seçimler aynı gün yapıldı. Sandıkların %90'ı açıldığında (resmi olmayan sonuç) muhalefetteki Cumhuriyetçi Türk Partisi (CTP) %40,2 ile birinci, Başbakan Ünal Üstel'in Ulusal Birlik Partisi (UBP) %31,6 ile ikinci, TDP %7,9 ile üçüncü. Sandalye tahmini: CTP 25, UBP 18, TDP 3, YDP 3, DP 1. Yani CTP 50 sandalyelik mecliste tek başına çoğunluğa bir sandalye uzak; CTP-TDP koalisyonu olası görülüyor. Halkın Partisi %4,98 ile barajın hemen altında kaldı. Katılım %62,3. Kesin sonucu YSK açıklayacak.",
       "sources": [
+        {
+          "name": "Kıbrıs Objektif",
+          "url": "https://www.kibrisobjektif.com/sandiklarin-yuzde-90i-acildibirinci-ctp-ikinci-ubp-ucuncu-siradaki-parti-ise-tdp/"
+        },
+        {
+          "name": "Havadis",
+          "url": "https://www.havadiskibris.com/sandiklarin-yuzde-70i-acildiresmi-olmayan-sonuclara-gore-ctp-oylarin-yuzde-40-21ini-aldi/"
+        },
+        {
+          "name": "Cumhuriyet",
+          "url": "https://www.cumhuriyet.com.tr/siyaset/kktc-de-ilk-sonuclar-ctp-yi-gosteriyor-407-milletvekili-adayi-yaristi-2562548"
+        },
         {
           "name": "Bold Medya",
           "url": "https://boldmedya.com/2026/12/06/kktcde-secim-muhalefetteki-ctp-yuzde-4022-oyla-ilk-sirada/"
-        },
-        {
-          "name": "Kıbrıs Objektif",
-          "url": "https://www.kibrisobjektif.com/kktc-2026-milletvekilligi-erken-genel-seciminin-kesin-olmayan-sonuclari-aciklaniyor/"
-        },
-        {
-          "name": "Türkgün",
-          "url": "https://www.turkgun.com/dunya/kktc-secim-sonuclari-2026-kibris-secimleri/423627"
-        }
-      ],
-      "speak": [
-        "The opposition party won the election in Northern Cyprus.",
-        "It got about forty percent of the vote.",
-        "But it is one seat short, so it needs a partner.",
-        "I think this could change the island's politics."
-      ],
-      "videos": [
-        {
-          "title": "YouTube: bu haftanın İngilizce videoları",
-          "url": "https://www.youtube.com/results?search_query=Northern+Cyprus+election+CTP&sp=EgIIAw%253D%253D",
-          "source": "YouTube · EN"
         }
       ],
       "image": {
@@ -86,62 +47,16 @@
       "importance": 3,
       "mustSee": true,
       "mustSeeWhy": "Kredi, mevduat ve kur için haftanın en önemli kararı; herkesi etkiler",
-      "title": "Yılın son faiz kararı perşembe: ekonomistler %36'da sabit bekliyor",
-      "titleEn": "Central bank's last rate decision of the year comes on Thursday",
-      "tr": "Merkez Bankası yılın son faiz kararını 10 Aralık Perşembe saat 14.00'te açıklayacak. Politika faizi şu an %36. AA Finans anketindeki 20 ekonomistin 19'u faizin değişmemesini, biri 100 baz puan indirim bekliyor. Kasım'da enflasyonun yeniden %30'un üzerine çıkması indirimi zorlaştırıyor. Aynı hafta ABD Merkez Bankası (Fed) da faiz kararını verecek, Türkiye'de sanayi üretimi ve cari denge verileri açıklanacak. Geçen hafta dolar 50,99 TL'den, BIST 100 endeksi 10.922 puandan kapandı.",
-      "en": [
-        "Turkey's central bank will announce its final interest-rate decision of the year on Thursday, with the policy rate currently standing at thirty-six percent.",
-        "Nineteen of twenty economists surveyed by Anadolu Agency expect the bank to hold rates steady, while only one predicts a cut of one hundred basis points.",
-        "The case for easing has weakened after annual inflation climbed back above thirty percent in November.",
-        "Markets will also be watching the US Federal Reserve, which meets the same week, as well as Turkish data on industrial output and the current account."
-      ],
-      "vocab": [
-        [
-          "hold rates steady",
-          "faizi sabit tutmak"
-        ],
-        [
-          "basis point",
-          "baz puan (0,01 puan)"
-        ],
-        [
-          "easing",
-          "parasal gevşeme"
-        ],
-        [
-          "the case for",
-          "…lehine gerekçe"
-        ],
-        [
-          "current account",
-          "cari denge"
-        ]
-      ],
+      "title": "Yılın son faiz kararı perşembe: piyasa %36'da sabit kalmasını bekliyor",
+      "tr": "Merkez Bankası yılın son faiz kararını 10 Aralık Perşembe açıklayacak. Politika faizi şu an %36; Ekim'de %37'den indirilmişti. O dönemde Aralık'ta bir 100 baz puanlık indirim daha bekleniyordu. Bloomberg'in aktardığına göre döviz rezervlerinin sert düşmesi ve Kasım'da enflasyonun yeniden %30'un üzerine çıkmasıyla piyasalar indirim beklentisini neredeyse tamamen geri çekti; ağırlıklı beklenti faizin sabit kalması. Aynı hafta ABD Merkez Bankası (Fed) da faiz kararını verecek.",
       "sources": [
         {
-          "name": "Takvim",
-          "url": "https://www.takvim.com.tr/ekonomi/2026/12/04/merkez-bankasinin-yilin-son-faiz-karari-icin-beklentiler-belli-oldu-20-ekonomistin-19u-yuzde-36nin-korunmasini-bekliyor"
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-26/turkey-s-traders-see-slower-rate-cut-pace-as-reserves-shrink"
         },
         {
-          "name": "AA",
-          "url": "https://www.aa.com.tr/tr/ekonomi/bu-hafta-yatirim-araclarinin-performansi/4148187"
-        },
-        {
-          "name": "Bloomberg HT",
-          "url": "https://www.bloomberght.com/kuresel-piyasalar-fed-e-odaklandi-3796696"
-        }
-      ],
-      "speak": [
-        "The central bank will decide on interest rates on Thursday.",
-        "Most economists think the rate will stay the same.",
-        "The main reason is that inflation went up again.",
-        "This decision affects loans, savings and the lira."
-      ],
-      "videos": [
-        {
-          "title": "YouTube: bu haftanın İngilizce videoları",
-          "url": "https://www.youtube.com/results?search_query=Turkey+central+bank+interest+rate+decision&sp=EgIIAw%253D%253D",
-          "source": "YouTube · EN"
+          "name": "Investing.com",
+          "url": "https://www.investing.com/news/economy-news/turkeys-central-bank-cuts-key-rate-to-36-from-37-93CH-4967221"
         }
       ],
       "image": {
@@ -156,58 +71,20 @@
       "topic": "Günlük hayat · Hava",
       "importance": 2,
       "mustSee": false,
-      "title": "Kar nedeniyle bazı illerde okullar bugün tatil, İstanbul'da eğitim sürüyor",
-      "titleEn": "Heavy snow closes schools in several provinces on Monday",
-      "tr": "Sibirya kaynaklı soğuk hava nedeniyle Kocaeli, Düzce ve Erzurum'da 7 Aralık Pazartesi eğitime bir gün ara verildi. Sakarya'da yalnızca taşımalı eğitim yapılmıyor. İstanbul Valisi Davut Gül, kentte hayatı olumsuz etkileyecek kar beklenmediğini, okulların açık olacağını söyledi. Meteoroloji, özellikle pazartesi ve salı sabah saatlerinde ulaşımda aksama olabileceği uyarısında bulundu. Kendi ilinizin kararı için valilik duyurularına bakın.",
-      "en": [
-        "A blast of Siberian air has brought heavy snow and strong winds to much of Turkey, prompting several provinces to cancel classes on Monday.",
-        "Schools are closed in Kocaeli, Düzce and Erzurum, while Sakarya has suspended only bused-in education.",
-        "Istanbul's governor said no disruptive snowfall was expected in the city, so schools there will remain open.",
-        "Forecasters nonetheless warned of icy roads and travel delays, particularly during the Monday and Tuesday morning rush hours."
-      ],
-      "vocab": [
-        [
-          "a blast of cold air",
-          "soğuk hava dalgası"
-        ],
-        [
-          "prompt",
-          "…e yol açmak, sevk etmek"
-        ],
-        [
-          "disruptive",
-          "aksatıcı, düzeni bozan"
-        ],
-        [
-          "rush hour",
-          "işe gidiş-dönüş saatleri"
-        ],
-        [
-          "nonetheless",
-          "yine de"
-        ]
-      ],
+      "title": "Kar nedeniyle 10'dan fazla ilde okullar tatil, İstanbul'da eğitim sürüyor",
+      "tr": "Sibirya kaynaklı soğuk hava nedeniyle Kocaeli, Düzce ve Erzurum dahil 10'dan fazla ilde 7 Aralık Pazartesi eğitime bir gün ara verildi. İstanbul Valisi Davut Gül okulların açık olacağını, ilerleyen günlerde hava durumuna göre yeniden değerlendirme yapılabileceğini söyledi. Yollarda buzlanma ve sabah saatlerinde ulaşımda aksama bekleniyor. Kendi ilin için valilik duyurularına bak.",
       "sources": [
         {
-          "name": "Yeni Şafak",
-          "url": "https://www.yenisafak.com/galeri/gundem/7-aralik-okullar-tatil-mi-2026-yarin-hangi-il-ve-ilcelerde-okullar-tatil-edildi-4880350"
+          "name": "BirGün",
+          "url": "https://www.birgun.net/haber/pes-pese-aciklaniyor-10-dan-fazla-ilde-egitime-kar-engeli-750461"
         },
         {
-          "name": "Türkgün",
-          "url": "https://turkgun.com/egitim/istanbulda-yarin-okullar-tatil-mi-7-aralik-2026-valilik-aciklamasi/423631"
-        }
-      ],
-      "speak": [
-        "Heavy snow closed schools in some cities today.",
-        "In Istanbul, schools are still open.",
-        "Roads may be icy in the morning, so be careful.",
-        "It looks like the cold weather will continue this week."
-      ],
-      "videos": [
+          "name": "Cumhuriyet",
+          "url": "https://www.cumhuriyet.com.tr/turkiye/beklenen-kar-yagisi-basladi-kararlar-pes-pese-geldi-bazi-illerde-egitime-ara-verildi-2562546"
+        },
         {
-          "title": "YouTube: bu haftanın İngilizce videoları",
-          "url": "https://www.youtube.com/results?search_query=Turkey+snow+storm&sp=EgIIAw%253D%253D",
-          "source": "YouTube · EN"
+          "name": "Karar",
+          "url": "https://www.karar.com/guncel-haberler/son-dakika-istanbulda-kar-tatili-karari-belli-oldu-vali-davut-gul-2088454"
         }
       ],
       "image": {
@@ -223,61 +100,19 @@
       "importance": 2,
       "mustSee": false,
       "title": "Erdoğan 15 yıl sonra Libya'ya gidiyor: Türkiye-Afrika zirvesi Trablus'ta",
-      "titleEn": "Erdoğan to visit Libya for the first time in fifteen years",
       "tr": "Cumhurbaşkanı Erdoğan 8–9 Aralık'ta Trablus'ta yapılacak 4. Türkiye-Afrika Ortaklık Zirvesi'ne katılacak. Bu, 2011'den beri ilk Libya ziyareti olacak. Türkiye iç savaşta Trablus hükümetini desteklemişti; son aylarda doğudaki Hafter cephesiyle de ilişkileri düzeltti. Hafter 25 Kasım'da Ankara'ya gelmiş, doğu Libya meclisi 2019 deniz yetki alanları anlaşmasını onaylamıştı. Erdoğan'ın iki tarafı bir araya getirip getirmeyeceği belli değil.",
-      "en": [
-        "President Erdoğan is due in Tripoli this week for the fourth Turkey-Africa Partnership Summit, his first trip to Libya since 2011.",
-        "During Libya's civil war, Ankara backed the government in Tripoli, but it has recently mended fences with the rival camp of Khalifa Haftar in the east.",
-        "Haftar visited Ankara in late November, and the eastern parliament has since approved Turkey's 2019 maritime deal with Libya.",
-        "Analysts say Turkey wants a united Libya that recognises the deal, which strengthens Ankara's hand in the eastern Mediterranean."
-      ],
-      "vocab": [
-        [
-          "be due in",
-          "…e gelmesi bekleniyor"
-        ],
-        [
-          "mend fences",
-          "arayı düzeltmek"
-        ],
-        [
-          "rival camp",
-          "rakip cephe"
-        ],
-        [
-          "maritime deal",
-          "deniz yetki alanları anlaşması"
-        ],
-        [
-          "strengthen someone's hand",
-          "elini güçlendirmek"
-        ]
-      ],
       "sources": [
         {
-          "name": "Hürriyet Daily News",
-          "url": "https://www.hurriyetdailynews.com/erdogan-to-pay-historic-libya-visit-to-attend-turkiye-africa-summit-229741"
+          "name": "Reuters (Yahoo)",
+          "url": "https://www.yahoo.com/news/world/articles/erdogan-visit-libya-first-time-075124375.html"
         },
         {
           "name": "Euronews",
-          "url": "https://euronews.com/2026/11/25/haftar-visits-ankara-as-erdogan-prepares-first-libya-trip-in-15-years"
+          "url": "https://www.euronews.com/2026/11/25/haftar-visits-ankara-as-erdogan-prepares-first-libya-trip-in-15-years"
         },
         {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/11/26/haftar-meets-erdogan-can-turkiye-reunify-libya-as-it-courts-rival-sides"
-        }
-      ],
-      "speak": [
-        "President Erdoğan is going to Libya this week.",
-        "It is his first visit there in fifteen years.",
-        "Turkey now has better relations with both sides in Libya.",
-        "The main goal is to protect Turkey's interests at sea."
-      ],
-      "videos": [
-        {
-          "title": "YouTube: bu haftanın İngilizce videoları",
-          "url": "https://www.youtube.com/results?search_query=Erdogan+Libya+visit+Turkey+Africa+summit+Tripoli&sp=EgIIAw%253D%253D",
-          "source": "YouTube · EN"
+          "name": "T24",
+          "url": "https://t24.com.tr/dunya/libya-ordusu-komutani-halife-hafterin-turkiye-ziyareti-neden-onemli,1360984"
         }
       ],
       "image": {
@@ -293,57 +128,19 @@
       "importance": 2,
       "mustSee": false,
       "title": "Son durum: 'Terörsüz Türkiye' İzleme Komisyonu çalışmaya başladı",
-      "titleEn": "Update: Parliament's monitoring commission for the peace process holds first meeting",
-      "tr": "PKK'nın silah bırakma sürecini izlemek için kurulan meclis komisyonu 4 Aralık'ta TBMM Başkanı Numan Kurtulmuş başkanlığında ilk toplantısını yaptı. Komisyon Ağustos'ta kabul edilen yasaya dayanıyor; tavsiye kararı alıp rapor hazırlayabilecek. Kâğıt üzerinde 19 üyeli, ancak İYİ Parti ve Yeni Parti üye vermediği için şimdilik 15 üyeyle çalışıyor. Toplantıda çalışma usulleri konuşuldu. MGK'nın vereceği karar hâlâ bekleniyor.",
-      "en": [
-        "A parliamentary commission set up to oversee the PKK's disarmament held its inaugural meeting on Thursday, chaired by Speaker Numan Kurtulmuş.",
-        "Created under a law passed in August, the body can issue recommendations and draft reports on how the process should move forward.",
-        "Although it was designed to have nineteen members, it is currently working with fifteen, because the İYİ Party and the New Party declined to take part.",
-        "The next major step is still expected to come from the National Security Council, whose decision could pave the way for new legislation."
-      ],
-      "vocab": [
-        [
-          "oversee",
-          "denetlemek, gözetmek"
-        ],
-        [
-          "inaugural meeting",
-          "ilk (açılış) toplantı"
-        ],
-        [
-          "decline to",
-          "…meyi reddetmek"
-        ],
-        [
-          "pave the way for",
-          "…in yolunu açmak"
-        ],
-        [
-          "legislation",
-          "yasal düzenleme"
-        ]
-      ],
+      "tr": "PKK'nın silah bırakma sürecini izlemek için kurulan meclis komisyonu 4 Aralık'ta TBMM Başkanı Numan Kurtulmuş başkanlığında ilk toplantısını yaptı. 19 üyeli komisyona İYİ Parti ve YENİ Parti üye vermediği için toplantı 15 milletvekiliyle yapıldı. Çalışma usulleri oy birliğiyle kabul edildi; kararlar katılanların salt çoğunluğuyla alınacak. Kurtulmuş iki partiye 'makul sürede yanıt' çağrısı yaptı, katılmazlarsa mevcut üyelerle devam edeceklerini söyledi. YENİ Parti 'iktidara meşruiyet kazandırmayacağız' dedi. MGK'nın vereceği karar hâlâ bekleniyor.",
       "sources": [
         {
-          "name": "NTV",
-          "url": "https://www.ntv.com.tr/turkiye/terorsuz-turkiye-izleme-komisyonu-bugun-toplaniyor-1753855"
+          "name": "Medyascope",
+          "url": "https://medyascope.tv/2026/12/04/izleme-komisyonu-ilk-kez-toplandi/"
         },
         {
-          "name": "Kent Gazetesi",
-          "url": "https://www.kentgazetesi.com/terorsuz-turkiye-izleme-komisyonu-19-uyeyle-kuruldu/"
-        }
-      ],
-      "speak": [
-        "A new commission in parliament had its first meeting.",
-        "Its job is to follow the PKK's disarmament.",
-        "Two opposition parties did not join it.",
-        "The next big step depends on the security council."
-      ],
-      "videos": [
+          "name": "BirGün",
+          "url": "https://www.birgun.net/haber/izleme-komisyonu-ilk-kez-toplandi-usul-ve-esaslar-belirlendi-yeni-parti-ve-iyi-partiye-cagri-yapildi-750108"
+        },
         {
-          "title": "YouTube: bu haftanın İngilizce videoları",
-          "url": "https://www.youtube.com/results?search_query=Turkey+PKK+peace+process+commission+parliament&sp=EgIIAw%253D%253D",
-          "source": "YouTube · EN"
+          "name": "Cumhuriyet",
+          "url": "https://www.cumhuriyet.com.tr/turkiye/izleme-komisyonu-ilk-toplantisini-yapti-calisma-usul-ve-esaslari-oy-birligiyle-kabul-edildi-2562047"
         }
       ],
       "image": {
@@ -351,72 +148,6 @@
         "alt": "Grande assemblée nationale de Turquie",
         "credit": "Foto: Clemens Holzmeister (1893-1983) Makril · CC BY-SA 3.0 · Wikimedia Commons",
         "page": "https://commons.wikimedia.org/wiki/File:Building_of_the_Grand_National_Assembly_of_Turkey.jpg"
-      }
-    },
-    {
-      "id": "2026-12-07-tr-hit30",
-      "topic": "Ekonomi · Teknoloji",
-      "importance": 1,
-      "mustSee": false,
-      "title": "2030'a kadar çip, batarya ve yapay zekâya 30 milyar dolarlık teşvik",
-      "titleEn": "Turkey plans over $30 billion in tech incentives by 2030",
-      "tr": "Sanayi ve Teknoloji Bakanlığı, HIT-30 programıyla 2030'a kadar yüksek teknolojiye 30 milyar doları aşan yatırım teşviki vereceğini açıkladı. Hedefte yarı iletken (çip), batarya, yapay zekâ ve endüstriyel robot üretimi var. Bunun yaklaşık 1,6 milyar doları yapay zekâ projelerine ayrıldı. Ayrı bir eylem planı, veri merkezleri için 10 milyar dolarlık çoğu özel yatırım hedefliyor. Eleştirmenler daha önceki strateji hedeflerinin tutturulamadığını hatırlatıyor.",
-      "en": [
-        "Turkey's industry ministry has unveiled a plan to offer more than thirty billion dollars in investment incentives for high-tech manufacturing by 2030.",
-        "Under the HIT-30 programme, the money will target semiconductors, batteries, artificial intelligence and industrial robotics.",
-        "Around 1.6 billion dollars has been earmarked specifically for AI projects, while a separate action plan aims to attract ten billion dollars, mostly from private investors, into data centres.",
-        "Critics point out that several earlier technology strategies fell well short of their targets."
-      ],
-      "vocab": [
-        [
-          "unveil",
-          "açıklamak, tanıtmak"
-        ],
-        [
-          "incentive",
-          "teşvik"
-        ],
-        [
-          "semiconductor",
-          "yarı iletken (çip)"
-        ],
-        [
-          "earmark",
-          "…için ayırmak"
-        ],
-        [
-          "fall short of",
-          "…e ulaşamamak"
-        ]
-      ],
-      "sources": [
-        {
-          "name": "A News",
-          "url": "https://www.anews.com.tr/economy/2026/12/04/turkiye-plans-over-30b-in-incentives-for-chip-battery-and-ai-investments-by-2030"
-        },
-        {
-          "name": "Yeni Şafak",
-          "url": "https://en.yenisafak.com/economy/turkiye-aims-to-lead-ai-age-with-tech-investments-3723029"
-        }
-      ],
-      "speak": [
-        "Turkey wants to invest more in high technology.",
-        "The plan includes chips, batteries and AI.",
-        "Some people think the targets are too ambitious.",
-        "We will see if the plan really works this time."
-      ],
-      "videos": [
-        {
-          "title": "YouTube: bu haftanın İngilizce videoları",
-          "url": "https://www.youtube.com/results?search_query=Turkey+technology+investment+semiconductors+HIT-30&sp=EgIIAw%253D%253D",
-          "source": "YouTube · EN"
-        }
-      ],
-      "image": {
-        "src": "img/2026-12-07-tr-hit30.jpg",
-        "alt": "Screenshot from a Creative Commons-licensed YouTube video showing a worker removing a semiconductor wafer from semiconductor manufacturing e",
-        "credit": "Foto: YouTube — Purdue Engineering · CC BY 4.0 · Wikimedia Commons",
-        "page": "https://commons.wikimedia.org/wiki/File:A_semiconductor_wafer_being_removed_from_processing_equipment.jpg"
       }
     }
   ],
@@ -427,23 +158,20 @@
       "importance": 3,
       "mustSee": true,
       "mustSeeWhy": "Petrol fiyatı, akaryakıt ve enflasyon doğrudan bu krize bağlı",
-      "title": "Son durum: Hürmüz'de yeni tanker iddiası, İran Körfez ülkeleriyle 'diyalog' başlattığını söylüyor",
-      "titleEn": "Update: Iran claims another tanker hit, says talks with Gulf states have begun",
-      "tr": "İran ordusu 6 Aralık'ta bir tankerin daha Hürmüz Boğazı'nda mayına çarpıp yandığını açıkladı; bir haftada iddia edilen sayı altıyı geçti, bağımsız kaynaklar daha az olay doğruluyor. Boğaz ticari gemilere fiilen kapalı; geçişler büyük ölçüde ABD korumasıyla yapılıyor. Öte yandan İran Dışişleri Bakanı Arakçi Doha Forumu'nda Körfez ülkeleriyle 'bir tür diyalog' başladığını söyledi ve Suudi mevkidaşıyla görüştü. Ayrıntı verilmedi; Bahreyn temkinli olumlu yanıt verdi. Brent petrol yine de haftayı yaklaşık 90 dolarla düşüşte kapattı.",
+      "title": "Son durum: Hürmüz'de yeni tanker iddiası, Arakçi Doha'da Suudi mevkidaşıyla görüştü",
+      "titleEn": "Update: Iran claims more tankers hit, as Araghchi meets Saudi counterpart in Doha",
+      "tr": "İran Devrim Muhafızları 5–6 Aralık'ta Hürmüz Boğazı'nda beş tankerin daha yandığını açıkladı; bağımsız kaynaklar iddia edilenden daha az olayı doğruluyor. Boğaz ticari gemilere fiilen kapalı, geçişler büyük ölçüde ABD donanması korumasıyla yapılıyor. Aynı günlerde Husilerin üstlendiği bir saldırıda Riyad'da bir gökdelen vuruldu. İran Dışişleri Bakanı Arakçi Doha Forumu'nda Suudi Dışişleri Bakanı Faysal bin Ferhan ile görüştü ve ABD merkezli bölgesel güvenlik düzeninin çöktüğünü, Körfez ülkelerinin yeni bir güvenlik çerçevesi kurması gerektiğini söyledi. Görüşmeden somut bir sonuç açıklanmadı.",
       "en": [
-        "Iran's military claimed on Sunday that yet another tanker had struck a mine and caught fire in the Strait of Hormuz, bringing its tally for the week to more than six.",
-        "Independent sources have confirmed far fewer incidents, and the waterway remains effectively closed to most commercial shipping outside US naval escorts.",
-        "At the same time, Foreign Minister Abbas Araghchi told the Doha Forum that 'some kind of dialogue' with Gulf states had begun, and he met his Saudi counterpart on the sidelines.",
-        "Bahrain responded with cautious optimism, while Brent crude still ended the week lower, at around ninety dollars a barrel, because of large US stockpiles."
+        "Iran's Revolutionary Guards claimed on Saturday that five more tankers had caught fire in the Strait of Hormuz, although independent sources have confirmed far fewer incidents.",
+        "The waterway remains effectively closed to most commercial shipping, with the bulk of traffic moving only under US naval escort.",
+        "Separately, a skyscraper in the Saudi capital, Riyadh, was hit in an attack claimed by Yemen's Iran-backed Houthis.",
+        "At the Doha Forum, Iranian Foreign Minister Abbas Araghchi met his Saudi counterpart, Prince Faisal bin Farhan, and argued that the US-centred security order in the Gulf had failed.",
+        "He urged regional states to build a new security framework together, but no concrete outcome was announced."
       ],
       "vocab": [
         [
-          "tally",
-          "toplam sayı"
-        ],
-        [
-          "effectively closed",
-          "fiilen kapalı"
+          "the bulk of",
+          "büyük kısmı"
         ],
         [
           "naval escort",
@@ -454,37 +182,37 @@
           "mevkidaş"
         ],
         [
-          "on the sidelines",
-          "(toplantının) kenarında, marjında"
+          "security framework",
+          "güvenlik çerçevesi/düzeni"
         ],
         [
-          "cautious optimism",
-          "temkinli iyimserlik"
+          "concrete outcome",
+          "somut sonuç"
+        ],
+        [
+          "claim (an attack)",
+          "(saldırıyı) üstlenmek"
         ]
       ],
       "sources": [
         {
           "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says"
+          "url": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut"
         },
         {
-          "name": "Anadolu",
-          "url": "https://www.aa.com.tr/en/middle-east/iran-s-araghchi-says-some-form-of-dialogue-has-begun-with-gulf-states/4149000"
+          "name": "AP (PBS)",
+          "url": "https://www.pbs.org/newshour/world/iran-says-war-with-u-s-remains-volatile-as-leaders-at-doha-forum-voice-frustration"
         },
         {
-          "name": "Yeni Şafak",
-          "url": "https://en.yenisafak.com/world/saudi-and-iranian-foreign-ministers-meet-on-doha-forum-sidelines-3726356"
-        },
-        {
-          "name": "FXEmpire",
-          "url": "https://www.fxempire.com/forecasts/article/weekly-oil-forecast-brent-nears-90-as-wti-slides-toward-80-1649911"
+          "name": "Euronews",
+          "url": "https://www.euronews.com/2026/12/05/war-has-made-iran-stronger-foreign-minister-claims-in-defiant-speech-at-doha-forum"
         }
       ],
       "speak": [
-        "Iran says another tanker hit a mine near Hormuz.",
-        "Nobody has confirmed this independently.",
-        "But Iran also says it is talking to its Gulf neighbours.",
-        "That could be the first sign of calmer days."
+        "Iran says more tankers caught fire near Hormuz.",
+        "Nobody has confirmed all of these claims.",
+        "Iran's foreign minister met the Saudi minister in Doha.",
+        "He says the Gulf needs a new security plan."
       ],
       "videos": [
         {
