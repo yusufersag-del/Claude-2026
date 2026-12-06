@@ -201,6 +201,12 @@ export default function DhikrScreen() {
           <View style={[styles.progressFill, { width: `${progress * 100}%` }]} />
         </View>
 
+        <Text style={styles.statsLine}>
+          {t.dhikr.today}: <Text style={styles.statsNum}>{state.today.date === todayStr() ? state.today.count : 0}</Text>
+          {'   ·   '}
+          {t.dhikr.total}: <Text style={styles.statsNum}>{state.allTime}</Text>
+        </Text>
+
         <View style={styles.actions}>
           <Pressable style={styles.actionBtn} onPress={undo} accessibilityLabel={t.dhikr.undo}>
             <Ionicons name="arrow-undo" size={20} color={colors.text} />
@@ -245,17 +251,6 @@ export default function DhikrScreen() {
               onValueChange={(v) => setOption({ haptics: v })}
               trackColor={{ true: colors.gold, false: colors.border }} thumbColor={colors.text}
             />
-          </View>
-        </View>
-
-        <View style={styles.stats}>
-          <View style={styles.stat}>
-            <Text style={styles.statValue}>{state.today.date === todayStr() ? state.today.count : 0}</Text>
-            <Text style={styles.statLabel}>{t.dhikr.today}</Text>
-          </View>
-          <View style={styles.stat}>
-            <Text style={styles.statValue}>{state.allTime}</Text>
-            <Text style={styles.statLabel}>{t.dhikr.total}</Text>
           </View>
         </View>
       </ScrollView>
@@ -406,8 +401,6 @@ const styles = StyleSheet.create({
   step: { color: colors.textMuted, fontSize: 14 },
   stepActive: { color: colors.gold, fontWeight: '700' },
   stepDone: { color: colors.halal },
-  stats: { flexDirection: 'row', gap: space(3) },
-  stat: { flex: 1, backgroundColor: colors.surface, borderRadius: radius.md, padding: space(4), alignItems: 'center' },
-  statValue: { color: colors.text, fontSize: 24, fontWeight: '700' },
-  statLabel: { color: colors.textMuted, fontSize: 13 },
+  statsLine: { color: colors.textMuted, fontSize: 14, textAlign: 'center' },
+  statsNum: { color: colors.text, fontWeight: '700' },
 });

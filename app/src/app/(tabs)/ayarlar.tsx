@@ -1,4 +1,5 @@
-// Ayarlar: dil, bildirimler, konum, hesaplama yöntemi, ikindi, yüksek enlem kuralı.
+// Ayarlar üç grupta: Genel (dil, konum), Namaz vakitleri (yöntem, ikindi, yüksek enlem, bildirimler), Helal kontrolü.
+// Çok seçenekli ayarlar kapanır listedir: sadece seçili olan görünür.
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { ReactNode, useEffect, useState } from 'react';
@@ -37,6 +38,52 @@ function Option({ label, note, selected, onPress }: { label: string; note?: stri
       </View>
       {selected && <Ionicons name="checkmark-circle" size={22} color={colors.gold} />}
     </Pressable>
+  );
+}
+
+type PickItem<K> = { key: K; label: string; note?: string };
+
+/** Kapanır seçim listesi: sadece seçili olan görünür, dokununca diğer seçenekler açılır. */
+function Picker<K extends string>({ items, value, onChange }: { items: PickItem<K>[]; value: K; onChange: (k: K) => void }) {
+  const { t } = useT();
+  const [open, setOpen] = useState(false);
+  const current = items.find((i) => i.key === value) ?? items[0];
+  if (!open) {
+    return (
+      <Pressable style={styles.row} onPress={() => setOpen(true)} accessibilityRole="button">
+        <View style={{ flex: 1 }}>
+          <Text style={[styles.label, { color: colors.gold }]}>{current.label}</Text>
+          {current.note && <Text style={styles.note}>{current.note}</Text>}
+        </View>
+        <Text style={styles.change}>{t.settings.change}</Text>
+        <Ionicons name="chevron-down" size={18} color={colors.textMuted} />
+      </Pressable>
+    );
+  }
+  return (
+    <>
+      {items.map((i) => (
+        <Option
+          key={i.key}
+          label={i.label}
+          note={i.note}
+          selected={i.key === value}
+          onPress={() => {
+            onChange(i.key);
+            setOpen(false);
+          }}
+        />
+      ))}
+    </>
+  );
+}
+
+function Group({ icon, title }: { icon: keyof typeof Ionicons.glyphMap; title: string }) {
+  return (
+    <View style={styles.group}>
+      <Ionicons name={icon} size={20} color={colors.gold} />
+      <Text style={styles.groupTitle}>{title}</Text>
+    </View>
   );
 }
 
@@ -155,75 +202,68 @@ export default function SettingsScreen() {
       <ScrollView contentContainerStyle={styles.container}>
         <Text style={styles.title}>{t.settings.title}</Text>
 
+        <Group icon="globe-outline" title={t.settings.groupGeneral} />
         <Section title={t.settings.language}>
-          {langOptions.map((o) => (
-            <Option key={o.key} label={o.label} selected={settings.lang === o.key} onPress={() => update({ lang: o.key })} />
-          ))}
+          <Picker items={langOptions} value={settings.lang} onChange={(k) => update({ lang: k })} />
         </Section>
-
-        <NotificationSection />
 
         <Section title={t.settings.location}>
-          <Option
-            label={`${placeName(settings.place, lang)}${settings.place.country ? `, ${placeCountry(settings.place, lang)}` : ''}`}
-            note={settings.placeFromGps ? t.settings.fromGps : t.settings.fromList}
-            selected={false}
-            onPress={() => router.push('/konum')}
-          />
+          <Pressable style={styles.row} onPress={() => router.push('/konum')} accessibilityRole="button">
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.label, { color: colors.gold }]}>
+                {`${placeName(settings.place, lang)}${settings.place.country ? `, ${placeCountry(settings.place, lang)}` : ''}`}
+              </Text>
+              <Text style={styles.note}>{settings.placeFromGps ? t.settings.fromGps : t.settings.fromList}</Text>
+            </View>
+            <Text style={styles.change}>{t.settings.change}</Text>
+            <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+          </Pressable>
         </Section>
 
+        <Group icon="time-outline" title={t.settings.groupPrayer} />
         <Section title={t.settings.method}>
-          {METHOD_KEYS.map((key) => (
-            <Option
-              key={key}
-              label={key === suggested ? `${t.methods[key].label} · ${t.settings.suggested}` : t.methods[key].label}
-              note={t.methods[key].note}
-              selected={settings.method === key}
-              onPress={() => update({ method: key, methodChosenByUser: true })}
-            />
-          ))}
-        </Section>
-
-        <Section title={t.settings.alcohol}>
-          <Option
-            label={t.settings.alcoholCouncil}
-            note={t.settings.alcoholCouncilNote}
-            selected={!settings.strictAlcohol}
-            onPress={() => update({ strictAlcohol: false })}
-          />
-          <Option
-            label={t.settings.alcoholStrict}
-            note={t.settings.alcoholStrictNote}
-            selected={settings.strictAlcohol}
-            onPress={() => update({ strictAlcohol: true })}
+          <Picker
+            items={METHOD_KEYS.map((key) => ({
+              key,
+              label: key === suggested ? `${t.methods[key].label} · ${t.settings.suggested}` : t.methods[key].label,
+              note: t.methods[key].note,
+            }))}
+            value={settings.method}
+            onChange={(key) => update({ method: key, methodChosenByUser: true })}
           />
         </Section>
 
         <Section title={t.settings.asr}>
-          <Option
-            label={t.settings.asrStd}
-            note={t.settings.asrStdNote}
-            selected={settings.madhab === 'shafi'}
-            onPress={() => update({ madhab: 'shafi' })}
-          />
-          <Option
-            label={t.settings.asrHanafi}
-            note={t.settings.asrHanafiNote}
-            selected={settings.madhab === 'hanafi'}
-            onPress={() => update({ madhab: 'hanafi' })}
+          <Picker
+            items={[
+              { key: 'shafi' as const, label: t.settings.asrStd, note: t.settings.asrStdNote },
+              { key: 'hanafi' as const, label: t.settings.asrHanafi, note: t.settings.asrHanafiNote },
+            ]}
+            value={settings.madhab}
+            onChange={(k) => update({ madhab: k })}
           />
         </Section>
 
         <Section title={t.settings.highLat}>
-          {HIGH_LAT_KEYS.map((key) => (
-            <Option
-              key={key}
-              label={t.highLat[key].label}
-              note={t.highLat[key].note}
-              selected={settings.highLat === key}
-              onPress={() => update({ highLat: key })}
-            />
-          ))}
+          <Picker
+            items={HIGH_LAT_KEYS.map((key) => ({ key, label: t.highLat[key].label, note: t.highLat[key].note }))}
+            value={settings.highLat}
+            onChange={(k) => update({ highLat: k })}
+          />
+        </Section>
+
+        <NotificationSection />
+
+        <Group icon="shield-checkmark-outline" title={t.settings.groupHalal} />
+        <Section title={t.settings.alcohol}>
+          <Picker
+            items={[
+              { key: 'council' as const, label: t.settings.alcoholCouncil, note: t.settings.alcoholCouncilNote },
+              { key: 'strict' as const, label: t.settings.alcoholStrict, note: t.settings.alcoholStrictNote },
+            ]}
+            value={settings.strictAlcohol ? 'strict' : 'council'}
+            onChange={(k) => update({ strictAlcohol: k === 'strict' })}
+          />
         </Section>
 
         <Text style={styles.footer}>{t.settings.footer}</Text>
@@ -237,6 +277,17 @@ const styles = StyleSheet.create({
   container: { padding: space(5), gap: space(5), maxWidth: 560, width: '100%', alignSelf: 'center' },
   title: { color: colors.text, fontSize: 26, fontWeight: '700' },
   sectionTitle: { color: colors.textMuted, fontSize: 14, fontWeight: '600' },
+  group: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space(2),
+    marginTop: space(3),
+    paddingTop: space(4),
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.border,
+  },
+  groupTitle: { color: colors.text, fontSize: 19, fontWeight: '800' },
+  change: { color: colors.textMuted, fontSize: 13 },
   card: { backgroundColor: colors.surface, borderRadius: radius.md, overflow: 'hidden' },
   row: {
     flexDirection: 'row',

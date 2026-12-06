@@ -2,7 +2,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { SymbolsCard } from '@/components/SymbolsCard';
 import { VERDICT_COLOR, VERDICT_ICON } from '@/components/verdict';
 import { analyze, Analysis, Finding } from '@/lib/halalEngine';
@@ -42,40 +42,49 @@ function IngredientEntry({ askName, canShare, onAnalyze }: EntryProps) {
   const [share, setShare] = useState(true);
   const [reading, setReading] = useState(false);
   const [read, setRead] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const runScan = async (source: 'camera' | 'library') => {
     setReading(true);
     try {
       const found = await scanIngredients(source);
+      setError(null);
       if (found) {
         setText(found);
         setRead(true);
       }
     } catch (e) {
       const key = (typeof e === 'string' ? e : 'failed') as OcrError;
-      Alert.alert(t.halal.ocrButton, t.halal.ocrErrors[key] ?? t.halal.ocrErrors.failed);
+      setError(t.halal.ocrErrors[key] ?? t.halal.ocrErrors.failed);
     } finally {
       setReading(false);
     }
   };
-  const startScan = () =>
-    Alert.alert(t.halal.ocrButton, undefined, [
-      { text: t.dhikr.photoCamera, onPress: () => runScan('camera') },
-      { text: t.dhikr.photoLibrary, onPress: () => runScan('library') },
-      { text: t.dhikr.cancel, style: 'cancel' },
-    ]);
   return (
     <View style={[styles.card, { gap: space(3) }]}>
       <Text style={styles.title}>{t.halal.enterTitle}</Text>
-      <Pressable
-        style={[styles.primaryBtn, styles.photoBtn, reading && { opacity: 0.6 }]}
-        disabled={reading}
-        onPress={startScan}
-        accessibilityRole="button"
-      >
-        {reading ? <ActivityIndicator color={colors.bg} /> : <Ionicons name="camera" size={22} color={colors.bg} />}
-        <Text style={styles.primaryText}>{reading ? t.halal.ocrReading : t.halal.ocrButton}</Text>
-      </Pressable>
+      {reading ? (
+        <View style={[styles.outlineBtn, { opacity: 0.8 }]}>
+          <ActivityIndicator color={colors.gold} />
+          <Text style={styles.outlineBtnText}>{t.halal.ocrReading}</Text>
+        </View>
+      ) : (
+        <View style={{ flexDirection: 'row', gap: space(2) }}>
+          <Pressable style={[styles.outlineBtn, { flex: 1 }]} onPress={() => runScan('camera')} accessibilityRole="button">
+            <Ionicons name="camera-outline" size={20} color={colors.gold} />
+            <Text style={styles.outlineBtnText} numberOfLines={1} adjustsFontSizeToFit>
+              {t.halal.hub.takePhoto}
+            </Text>
+          </Pressable>
+          <Pressable style={[styles.outlineBtn, { flex: 1 }]} onPress={() => runScan('library')} accessibilityRole="button">
+            <Ionicons name="cloud-upload-outline" size={20} color={colors.gold} />
+            <Text style={styles.outlineBtnText} numberOfLines={1} adjustsFontSizeToFit>
+              {t.halal.hub.upload}
+            </Text>
+          </Pressable>
+        </View>
+      )}
+      {error && <Text style={styles.errorText}>{error}</Text>}
       <Text style={styles.muted}>{read ? t.halal.ocrCheck : t.halal.ocrNote}</Text>
       {askName && (
         <TextInput
@@ -182,6 +191,7 @@ export default function ProductScreen() {
   const [typed, setTyped] = useState<string | null>(null);
   const [typedName, setTypedName] = useState('');
   const [shared, setShared] = useState(false);
+  const [showAlcNote, setShowAlcNote] = useState(false);
   const fromOff = state.kind === 'ready' ? state.product : undefined;
   // Ürün hiç bulunamadıysa kullanıcının yazdığı adla gösterilir.
   const baseProduct: Product | undefined =
@@ -245,6 +255,16 @@ export default function ProductScreen() {
     current.kind === 'ready' && current.analysis.verdict === 'helal' && !certifiedOk && !logoOk && current.analysis.clearedBy
       ? current.analysis.clearedBy
       : undefined;
+  // Sonuç kutusunda kısa özet: hangi maddeler yüzünden uygun değil / şüpheli.
+  const summary: ['haram' | 'supheli', string][] =
+    current.kind === 'ready'
+      ? (['haram', 'supheli'] as const)
+          .map((st): ['haram' | 'supheli', string] => {
+            const names = [...new Set(current.analysis.findings.filter((f) => f.status === st).map((f) => f.match))];
+            return [st, names.length > 4 ? `${names.slice(0, 4).join(', ')}…` : names.join(', ')];
+          })
+          .filter(([, list]) => !!list)
+      : [];
   const needsEntry =
     !typedResult && !manual && (state.kind === 'notFound' || (state.kind === 'ready' && state.analysis.verdict === 'unknown'));
 
@@ -345,6 +365,16 @@ export default function ProductScreen() {
                   current.analysis.vegetarian && <Text style={styles.tag}>🌱 {t.halal.vegetarian}</Text>
                 )}
               </View>
+              {summary.length > 0 && (
+                <View style={styles.summary}>
+                  {summary.map(([status, list]) => (
+                    <Text key={status} style={styles.summaryLine}>
+                      <Text style={{ color: VERDICT_COLOR[status], fontWeight: '800' }}>{t.halal.summary[status]}: </Text>
+                      {list}
+                    </Text>
+                  ))}
+                </View>
+              )}
             </View>
 
             {needsEntry && <IngredientEntry askName={!fromOff?.name} canShare={!!code} onAnalyze={onTyped} />}
@@ -360,7 +390,10 @@ export default function ProductScreen() {
                     • {t.halal.alcoholRisk[r.kind](r.match)}
                   </Text>
                 ))}
-                <Text style={styles.alcoholNote}>{t.halal.alcoholRisk.note}</Text>
+                {showAlcNote && <Text style={styles.alcoholNote}>{t.halal.alcoholRisk.note}</Text>}
+                <Pressable onPress={() => setShowAlcNote((v) => !v)} hitSlop={8} accessibilityRole="button">
+                  <Text style={styles.moreLink}>{showAlcNote ? t.halal.lessInfo : t.halal.moreInfo}</Text>
+                </Pressable>
               </View>
             )}
 
@@ -451,7 +484,22 @@ const styles = StyleSheet.create({
   findingRow: { flexDirection: 'row', gap: space(3), alignItems: 'flex-start' },
   findingText: { color: colors.text, fontSize: 15, lineHeight: 21 },
   ingredients: { color: colors.text, fontSize: 14, lineHeight: 21 },
-  photoBtn: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: space(2), alignSelf: 'stretch' },
+  outlineBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: space(2),
+    borderWidth: 1,
+    borderColor: colors.gold,
+    borderRadius: radius.md,
+    paddingVertical: space(2.5),
+    paddingHorizontal: space(2),
+  },
+  outlineBtnText: { color: colors.gold, fontSize: 15, fontWeight: '700', flexShrink: 1 },
+  errorText: { color: colors.haram, fontSize: 13 },
+  summary: { alignSelf: 'stretch', gap: 4, marginTop: space(2), paddingTop: space(3), borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+  summaryLine: { color: colors.text, fontSize: 14, textAlign: 'center' },
+  moreLink: { color: colors.doubtful, fontSize: 13, fontWeight: '700' },
   alcoholBox: { borderWidth: 2, borderColor: colors.doubtful, borderRadius: radius.md, padding: space(4), gap: space(2), backgroundColor: 'rgba(232,182,76,0.10)' },
   alcoholHead: { flexDirection: 'row', alignItems: 'center', gap: space(2) },
   alcoholTitle: { color: colors.doubtful, fontSize: 17, fontWeight: '800', flex: 1 },
