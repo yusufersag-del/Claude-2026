@@ -79,7 +79,10 @@ ITEM = {
 - **Günün ifadeleri (`daily`, kök alanda, `tr`/`world` yanında):**
   - SABAH baskısında 2 YENİ ifade seç. AKŞAM baskısında önceki baskının `daily` alanını aynen kopyala (aynı gün aynı iki ifade).
   - Tekrar etmemek için önce veritabanındaki `cards` koleksiyonunu oku (`phrase` alanları) ve orada olmayan ifadeler seç.
-  - Seviye CLB 6–8. Günlük hayatta, sohbette ve iş yerinde çok kullanılan ifadeler: phrasal verb, deyim, kalıp ya da sık kelime. Türleri karıştır; mümkünse biri o günün haberleriyle bağlantılı olsun.
+  - **Yalnızca günlük hayatta YAYGIN kullanılan ifadeler** (Kanada/Kuzey Amerika'da insanların her gün konuşurken gerçekten söylediği şeyler): arkadaşla sohbet, alışveriş, iş yeri, telefon, randevu, komşu, restoran, yol tarifi, plan yapma, rica/özür/teşekkür. Haber dili, akademik, edebî, eski moda ya da nadir deyimler SEÇME ("raining cats and dogs" gibi klişeler de olmaz).
+  - Ölçüt: Ana dili İngilizce biri bunu bir haftada birkaç kez söyler ya da duyar mı? Evet değilse seçme.
+  - Türler: phrasal verb (figure out, run out of, catch up), kalıp/söyleyiş (No worries., I'm good, thanks., Sounds good.), sık deyim (on the fence, give it a shot), sık kelime. Türleri karıştır. Seviye CLB 6–8; çok temel (hello, thank you) olanları da seçme.
+  - Örnek cümleler gündelik konuşma olsun, haber cümlesi olmasın.
   - Biçim: `"daily": [{"id": "YYYY-MM-DD-kisa-ad", "phrase": "figure out", "type": "Phrasal verb|Deyim|Kalıp|Kelime", "meaning": "Türkçe anlamı", "note": "Kısa Türkçe kullanım notu (ne zaman, kime, resmî mi)", "ex": [["İngilizce örnek cümle", "Türkçe çevirisi"], ["ikinci örnek", "çevirisi"]]}]`.
   - Sayfa bunları kartlara kendisi ekler; veritabanına kart YAZMA.
 - **Kaynak notu:** `sources` her haberde zorunlu (1–3 kaynak, en güvenilir olan önce); sayfa bunu başlığın altında küçük not olarak gösterir.

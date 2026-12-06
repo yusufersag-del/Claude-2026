@@ -8,6 +8,7 @@ Asıl kopya artifact veritabanında (`meta/profil`). Her baskıda Claude okur ve
   - Shadowing (`speak`): CLB 6–7 / B1+, kısa, konuşmada kullanılabilir kalıplar.
 - Haber sayısı katı değil; önemli gün çoksa artır, dolgu koyma.
 - Görsel ve İngilizce video bağlantıları istiyor (dinleme pratiği).
+- Günün ifadeleri: yalnızca günlük hayatta yaygın kullanılan ifadeler (Kanada/Kuzey Amerika gündelik konuşması); haber dili ya da nadir deyim değil. Sesli okuma Kanada İngilizcesi.
 - Amaç: öncelikle dünyayı takip etmek, ikinci planda biraz Türkiye; İngilizce pratiği ek fayda. Dünya ana bölüm, Türkiye kısa.
 
 ## Kaynak ve dil tercihleri (kalıcı)
