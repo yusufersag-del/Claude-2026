@@ -6,12 +6,12 @@ import { colors } from '@/lib/theme';
 
 type Props = { color: string; size?: number; filled?: boolean };
 
-// Tesbih: küçük tanelerden oluşan halka, altta uzun imame ve geniş püskül (gerçek tesbih gibi).
+// Tesbih (kuka tesbih gibi): küçük tanelerden halka, uzun imame, ince ipte iki küçük tane ve damla şeklinde uç.
 const CX = 12;
-const CY = 7.6;
-const RX = 6.6;
-const RY = 6.2;
-const BEAD = 1.05;
+const CY = 6.5;
+const RX = 6.2;
+const RY = 5.6;
+const BEAD = 1;
 const BEADS = Array.from({ length: 17 }, (_, i) => {
   const rad = ((112 + i * 19.75) * Math.PI) / 180;
   return { x: CX + RX * Math.cos(rad), y: CY + RY * Math.sin(rad) };
@@ -23,24 +23,31 @@ export function TasbihIcon({ color, size = 24, filled = false }: Props) {
   const last = BEADS[BEADS.length - 1];
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24">
-      {/* İpin halkadan imameye inen iki ucu */}
-      <Path d={`M${first.x} ${first.y} L12 14.4 L${last.x} ${last.y}`} stroke={color} strokeWidth={0.9} fill="none" />
+      {/* İpin halkadan imameye inen iki ucu ve imameden uca inen ince ip */}
+      <Path d={`M${first.x} ${first.y} L12 12.6 L${last.x} ${last.y}`} stroke={color} strokeWidth={0.9} fill="none" />
+      <Path d="M12 17.4 L12 21.4" stroke={color} strokeWidth={0.8} />
       {BEADS.map((b, i) => (
         <Circle key={i} cx={b.x} cy={b.y} r={BEAD} stroke={color} strokeWidth={0.9} fill={fill} />
       ))}
-      {/* İmame: üstü dar, altı geniş uzun tane */}
+      {/* İmame: üstte geniş, aşağı doğru incelen uzun parça */}
       <Path
-        d="M11.35 14.2 Q12 13.7 12.65 14.2 L13.25 18 Q12 18.6 10.75 18 Z"
+        d="M10.9 12.7 Q12 12.1 13.1 12.7 L12.6 17.4 Q12 17.7 11.4 17.4 Z"
         stroke={color}
         strokeWidth={1}
         strokeLinejoin="round"
         fill={fill}
       />
-      {/* Püskül */}
-      <Path d="M12 18.4 L9.2 23.4 Q12 24.3 14.8 23.4 Z" stroke={color} strokeWidth={1} strokeLinejoin="round" fill={fill} />
-      {!filled && (
-        <Path d="M12 18.6 L11 23.6 M12 18.6 L13 23.6" stroke={color} strokeWidth={0.7} strokeLinecap="round" />
-      )}
+      {/* İpteki iki küçük tane */}
+      <Circle cx={12} cy={18.7} r={0.8} stroke={color} strokeWidth={0.8} fill={fill} />
+      <Circle cx={12} cy={20.4} r={0.8} stroke={color} strokeWidth={0.8} fill={fill} />
+      {/* Damla şeklinde uç */}
+      <Path
+        d="M12 21.3 Q13.5 22.6 12.9 23.5 Q12 24.1 11.1 23.5 Q10.5 22.6 12 21.3 Z"
+        stroke={color}
+        strokeWidth={0.9}
+        strokeLinejoin="round"
+        fill={fill}
+      />
     </Svg>
   );
 }
