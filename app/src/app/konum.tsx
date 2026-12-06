@@ -37,19 +37,19 @@ export default function LocationScreen() {
         setError(t.location.denied);
         return;
       }
-      const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Low });
+      const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
       const { latitude: lat, longitude: lng } = pos.coords;
       let name = t.location.myLocation;
       let country = '';
       try {
         const [addr] = await Location.reverseGeocodeAsync({ latitude: lat, longitude: lng });
         if (addr) {
-          // Kırsal bölgelerde "Division No. 22", "Unorganized" gibi idari adlar gelebilir; bunlar atlanır.
-          const bad = /division no|unorganized|census|county|municipal district|regierungsbezirk/i;
-          const good = [addr.city, addr.district, addr.subregion, addr.region].find((x) => !!x && !bad.test(x));
-          name = good || name;
-          country = addr.country || '';
-        }
+          // En yerel ad seçilir (şehir, ilçe, bölge). Kırsal yerlerde "Division No. 22, Unorganized" gibi
+          // adlar gelebilir; "Unorganized" kısmı atılır, idari bölge adı yine de yakın bir referans olarak kalır.
+          const clean = (x?: string | null) => (x ?? '').replace(/,?\s*unorganized$/i, '').trim();
+          const local = [addr.city, addr.district, addr.subregion].map(clean).find((x) => !!x && !/^unorganized$/i.test(x));
+          name = local || clean(addr.region) || name;
+          country = [local ? addr.region : '', addr.country].filter(Boolean).join(', ');        }
       } catch {
         // Adres bulunamazsa koordinatla devam et.
       }

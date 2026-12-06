@@ -83,6 +83,9 @@ export default function PrayerTimesScreen() {
           </Text>
           <Ionicons name="chevron-down" size={16} color={colors.textMuted} />
         </Pressable>
+        {settings.placeFromGps && (
+          <Text style={styles.gpsNote}>{t.times.gpsNote(`${place.lat.toFixed(3)}°, ${place.lng.toFixed(3)}°`)}</Text>
+        )}
 
         {/* Sıradaki vakit kartı */}
         <View style={styles.hero}>
@@ -147,6 +150,7 @@ export default function PrayerTimesScreen() {
 }
 
 const styles = StyleSheet.create({
+  gpsNote: { color: colors.textMuted, fontSize: 12, textAlign: 'center', marginTop: -space(2) },
   safe: { flex: 1, backgroundColor: colors.bg },
   container: { padding: space(5), gap: space(4), maxWidth: 560, width: '100%', alignSelf: 'center' },
   placeRow: { flexDirection: 'row', alignItems: 'center', gap: space(2), alignSelf: 'center', paddingVertical: space(1) },
