@@ -41,7 +41,9 @@ Veritabanı belgeleri (artifact db):
 - Magazin ve paparazzi haberi yok. Doğrulanmamış iddiaları "iddia" diye yaz.
 
 ## 4. Seç
-- Sayı katı değil: gün ne kadar önemli haber çıkardıysa o kadar (genelde 6–12 arası). Dolgu haber koyma; önemli gün çoksa çekinmeden artır.
+- **Öncelik Dünya.** Amaç önce dünyayı takip etmek, sonra biraz Türkiye. İngilizce öğrenmek ek fayda, asıl amaç değil.
+- Sayı katı değil, dolgu haber koyma. Dünya: genelde 8–12, büyük günde daha fazla. Türkiye: yalnızca gerçekten önemli olanlar, genelde 3–5 (sakin günde 1–2 da olabilir).
+- Dünya haberlerinde Türkçe açıklama (`tr`) konuyu anlamaya yetmeli: ne oldu, arka plan, neden önemli, sırada ne var.
 - Sıralama: önce `mustSee`, sonra takip edilen hikâyelerin gelişmeleri, sonra puanlara göre ilgi çeken konular, sonra genel önem.
 - **Önemli kuralı:** Çok büyük bir gelişme (savaş/barış, büyük felaket, ülkede maaş/faiz/vergi gibi herkesi etkileyen karar, piyasalarda sert hareket, seçim sonucu) okurun ilgilenmediği bir konuda olsa bile göster. `mustSee: true` yap ve `mustSeeWhy` alanına neden önemli olduğunu tek cümleyle yaz.
 - Önceki baskıda verilen bir haberi yeni gelişme yoksa tekrar etme. Gelişme varsa yeni bir id ile, "son durum" olarak ver.

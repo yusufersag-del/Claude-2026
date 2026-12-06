@@ -8,7 +8,7 @@ Asıl kopya artifact veritabanında (`meta/profil`). Her baskıda Claude okur ve
   - Shadowing (`speak`): CLB 6–7 / B1+, kısa, konuşmada kullanılabilir kalıplar.
 - Haber sayısı katı değil; önemli gün çoksa artır, dolgu koyma.
 - Görsel ve İngilizce video bağlantıları istiyor (dinleme pratiği).
-- Amaç: dünyayı ve Türkiye'yi anlamak, İngilizce okuma ve shadowing pratiği.
+- Amaç: öncelikle dünyayı takip etmek, ikinci planda biraz Türkiye; İngilizce pratiği ek fayda. Dünya ana bölüm, Türkiye kısa.
 
 ## İstenmeyenler (kalıcı)
 - Magazin, ünlü hayatları, paparazzi, sansasyonel üçüncü sayfa haberleri.

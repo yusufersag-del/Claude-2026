@@ -96,8 +96,8 @@ details.how li{margin:4px 0}
   <div class="follow" id="follow" hidden></div>
 </div></header>
 <nav class="sec" aria-label="Bölümler"><div class="wrap">
-  <a href="#turkiye" id="navTr">Türkiye <small id="cTr"></small></a>
   <a href="#dunya" id="navW">Dünya <small id="cW"></small></a>
+  <a href="#turkiye" id="navTr">Türkiye <small id="cTr"></small></a>
 </div></nav>
 <main class="wrap">
   <div id="list"><p class="empty">Haberler yükleniyor…</p></div>
@@ -107,6 +107,7 @@ details.how li{margin:4px 0}
       <li>Her gün <b>08:00</b> ve <b>20:00</b>'de yeni baskı hazırlanır.</li>
       <li>Her haberin altındaki düğmelerle puan ver: <b>İlgilenmiyorum</b>, <b>İlginç</b>, <b>Takip et</b>. Sonraki baskılar bu puanlara göre seçilir. Takip ettiğin konuların yeni gelişmeleri öne çıkar, ilgilenmediğin türden haberler azalır.</li>
       <li><b>Önemli</b> etiketli haberler puanlarından bağımsız olarak her zaman gösterilir. Bunlar herkesin bilmesi gereken büyük gelişmelerdir.</li>
+      <li>Ana bölüm <b>Dünya</b>: dünyada en önemli gelişmeler, ne olduğu ve neden önemli olduğu. <b>Türkiye</b> ikinci planda, yalnızca gerçekten önemli birkaç gelişme.</li>
       <li><b>Türkiye</b> haberleri yalnızca Türkçe, bilgilenme amaçlıdır. <b>Dünya</b> haberlerinde İngilizce okuma metni (CLB 8) vardır; başka dillerdeki kaynaklar İngilizceye çevrilir. Cümlelere dokununca sesli okunur.</li>
       <li>Kaynaklar: büyük uluslararası ajans ve yayın kuruluşları ile bağımsız Türk medyası. Türkiye'de hükümete resmi ya da gayriresmi bağlı yayın organları kullanılmaz. Her haberin kaynağı başlığın altında yazar.</li>
       <li><b>Shadowing</b> cümleleri daha kısa ve konuşma seviyene (CLB 6–7) göredir: dinle, hemen ardından aynı ritimle tekrar et. <b>Söyle</b> ile telaffuzunu kontrol et.</li>
@@ -151,7 +152,7 @@ let news=null,ratings={},db=null,tts=null,dict=null,rate=0.85;
 try{ratings=JSON.parse(localStorage.getItem('gz-ratings')||'{}')}catch(e){}
 try{rate=parseFloat(localStorage.getItem('gz-rate'))||0.85}catch(e){}
 
-const sec=()=>location.hash==='#dunya'?'world':'tr';
+const sec=()=>location.hash==='#turkiye'?'tr':'world';
 
 function nextEdition(){
   const h=new Date().getHours();
