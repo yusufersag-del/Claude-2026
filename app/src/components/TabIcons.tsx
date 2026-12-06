@@ -6,27 +6,41 @@ import { colors } from '@/lib/theme';
 
 type Props = { color: string; size?: number; filled?: boolean };
 
+// Tesbih: küçük tanelerden oluşan halka, altta uzun imame ve geniş püskül (gerçek tesbih gibi).
 const CX = 12;
-const CY = 9;
-const R = 6.6;
-const BEAD = 1.55;
-
-// Halkanın alt kısmında imame tanesine yer bırakılır (yaklaşık 60°'lik boşluk).
-const BEADS = Array.from({ length: 11 }, (_, i) => {
-  const rad = ((120 + i * 30) * Math.PI) / 180;
-  return { x: CX + R * Math.cos(rad), y: CY + R * Math.sin(rad) };
+const CY = 7.6;
+const RX = 6.6;
+const RY = 6.2;
+const BEAD = 1.05;
+const BEADS = Array.from({ length: 17 }, (_, i) => {
+  const rad = ((112 + i * 19.75) * Math.PI) / 180;
+  return { x: CX + RX * Math.cos(rad), y: CY + RY * Math.sin(rad) };
 });
 
 export function TasbihIcon({ color, size = 24, filled = false }: Props) {
   const fill = filled ? color : 'none';
+  const first = BEADS[0];
+  const last = BEADS[BEADS.length - 1];
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24">
-      <Path d={`M${BEADS[0].x} ${BEADS[0].y} L12 16.2 L${BEADS[10].x} ${BEADS[10].y}`} stroke={color} strokeWidth={1} fill="none" />
+      {/* İpin halkadan imameye inen iki ucu */}
+      <Path d={`M${first.x} ${first.y} L12 14.4 L${last.x} ${last.y}`} stroke={color} strokeWidth={0.9} fill="none" />
       {BEADS.map((b, i) => (
-        <Circle key={i} cx={b.x} cy={b.y} r={BEAD} stroke={color} strokeWidth={1.2} fill={fill} />
+        <Circle key={i} cx={b.x} cy={b.y} r={BEAD} stroke={color} strokeWidth={0.9} fill={fill} />
       ))}
-      <Path d="M12 15.6 C13.3 15.6 13.3 19.2 12 19.2 C10.7 19.2 10.7 15.6 12 15.6 Z" stroke={color} strokeWidth={1.2} fill={fill} />
-      <Path d="M12 19.2 L10.4 23 M12 19.2 L12 23.4 M12 19.2 L13.6 23" stroke={color} strokeWidth={1.2} strokeLinecap="round" fill="none" />
+      {/* İmame: üstü dar, altı geniş uzun tane */}
+      <Path
+        d="M11.35 14.2 Q12 13.7 12.65 14.2 L13.25 18 Q12 18.6 10.75 18 Z"
+        stroke={color}
+        strokeWidth={1}
+        strokeLinejoin="round"
+        fill={fill}
+      />
+      {/* Püskül */}
+      <Path d="M12 18.4 L9.2 23.4 Q12 24.3 14.8 23.4 Z" stroke={color} strokeWidth={1} strokeLinejoin="round" fill={fill} />
+      {!filled && (
+        <Path d="M12 18.6 L11 23.6 M12 18.6 L13 23.6" stroke={color} strokeWidth={0.7} strokeLinecap="round" />
+      )}
     </Svg>
   );
 }
