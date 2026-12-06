@@ -1,4 +1,4 @@
-// Sekme ikonları: tesbih (zikirmatik), hilalli saat (vakitler), büyüteçte onay (helal sorgu).
+// Sekme ikonları: tesbih (zikirmatik), saatli cami (vakitler), büyüteçte onay (helal sorgu).
 // Seçili sekmede dolu, diğer durumda çizgi olarak çizilir.
 import { View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
@@ -54,14 +54,36 @@ export function TasbihIcon({ color, size = 24, filled = false }: Props) {
   );
 }
 
-/** Namaz vakitleri: saat ve sağ üstte hilal. */
+/** Namaz vakitleri: kubbeli cami ve minare, sağ altta saat. */
 export function PrayerTimeIcon({ color, size = 24, filled = false }: Props) {
-  const hand = filled ? colors.surface : color;
+  const fill = filled ? color : 'none';
+  const cut = colors.surface;
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24">
-      <Circle cx={10} cy={14} r={7.6} stroke={color} strokeWidth={1.7} fill={filled ? color : 'none'} />
-      <Path d="M10 9.8 V14 L12.9 16" stroke={hand} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      <Path d="M19.2 0.6 A4.6 4.6 0 1 0 23.8 8 A3.7 3.7 0 1 1 19.2 0.6 Z" fill={color} />
+      {/* Minare */}
+      <Path d="M1.7 21 V8.2 L2.85 5.2 L4 8.2 V21 Z" stroke={color} strokeWidth={1.2} strokeLinejoin="round" fill={fill} />
+      {/* Gövde ve kubbe */}
+      <Path
+        d="M5.6 21 V12.4 H6.4 A4.8 4.8 0 0 1 16 12.4 H16.6 V21 Z"
+        stroke={color}
+        strokeWidth={1.2}
+        strokeLinejoin="round"
+        fill={fill}
+      />
+      <Path d="M11.2 7.6 V4.6" stroke={color} strokeWidth={1.1} strokeLinecap="round" />
+      <Circle cx={11.2} cy={3.9} r={0.8} fill={color} />
+      {/* Kapı */}
+      <Path d="M9.6 21 V17.6 A1.6 1.6 0 0 1 12.8 17.6 V21" stroke={filled ? cut : color} strokeWidth={1.1} fill="none" />
+      {/* Saat */}
+      <Circle cx={18.2} cy={17.6} r={5} stroke={filled ? cut : color} strokeWidth={filled ? 1.6 : 1.3} fill={filled ? color : cut} />
+      <Path
+        d="M18.2 14.9 V17.6 L20 18.7"
+        stroke={filled ? cut : color}
+        strokeWidth={1.3}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
     </Svg>
   );
 }
