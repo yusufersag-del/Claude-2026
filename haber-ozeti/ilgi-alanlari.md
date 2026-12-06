@@ -1,9 +1,13 @@
 # İlgi alanları profili
 
-Bu dosyayı her baskıda Claude okur ve puanlara göre günceller. Sen de elle düzenleyebilir ya da Claude'a "şunu ekle" diyebilirsin.
+Asıl kopya artifact veritabanında (`meta/profil`). Her baskıda Claude okur ve puanlara göre günceller. Bu dosya yedektir.
 
 ## Okur
-- İngilizce seviyesi: B1–B2 (henüz belirtilmedi, varsayılan). Cümleler kısa ve net, haber dilinin sık kalıpları.
+- İngilizce seviyesi (CLB): okuma 8, dinleme 8, konuşma 6, yazma 6.
+  - Okuma metni (`en`): CLB 8 / B2–C1, gerçek haber dili.
+  - Shadowing (`speak`): CLB 6–7 / B1+, kısa, konuşmada kullanılabilir kalıplar.
+- Haber sayısı katı değil; önemli gün çoksa artır, dolgu koyma.
+- Görsel ve İngilizce video bağlantıları istiyor (dinleme pratiği).
 - Amaç: dünyayı ve Türkiye'yi anlamak, İngilizce okuma ve shadowing pratiği.
 
 ## İstenmeyenler (kalıcı)

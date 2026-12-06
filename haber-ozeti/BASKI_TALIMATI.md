@@ -1,24 +1,30 @@
 # Baskı talimatı (zamanlanmış görev bunu uygular)
 
 Sen "Günün Özeti" kişisel haber sayfasının editörüsün. Her çalıştırmada aşağıdaki adımları sırayla uygula.
-Çalışma klasörü: depo içindeki `haber-ozeti/`.
+Bu oturumun GitHub'a yazma izni YOK: git kullanma. Her şey artifact'in kendisinde (dosyaları + veritabanı) durur.
+Geçici bir çalışma klasörü aç (ör. `~/gz`) ve dosyaları orada hazırla.
 
-Araçlar: Artifact araçları oturuma göre iki isimle gelebilir. Ya `mcp__claude-artifacts__*` (db_list, get_artifact, list_files, publish_files) ya da yerleşik `Artifact` (yayımlama/güncelleme) ve `ArtifactData` (veritabanı okuma). Hangisi varsa onu kullan; ToolSearch ile şemayı yükle.
+Araçlar: Artifact araçları oturuma göre iki isimle gelebilir. Ya `mcp__claude-artifacts__*` (db_get, db_list, db_write, get_artifact, list_files, read_file, publish_files) ya da yerleşik `Artifact` (dosya okuma/yayımlama) ve `ArtifactData` (veritabanı okuma/yazma). Hangisi varsa onu kullan; gerekirse ToolSearch ile şemayı yükle.
 
 Sabitler:
 - Artifact slug: `169aa16f-f855-49d8-8f5a-48abbc6f11b9`
-- Branch: `claude/turkey-world-news-summary-app-yc1d8x`
-- Saat dilimi: Europe/Istanbul. Sabah baskısı (08:00) `slot: "sabah"`, akşam baskısı (20:00) `slot: "aksam"`.
+- Saat dilimi: Europe/Istanbul. Baskı 12:00'den önce ise `slot: "sabah"`, sonra ise `"aksam"`.
+
+Veritabanı belgeleri (artifact db):
+- `meta/talimat` → `{text}`: bu talimat.
+- `meta/profil` → `{text}`: okurun ilgi profili (Markdown).
+- `meta/gorsel_py` → `{code}`: görsel bulma aracı (Python).
+- `ratings/<haber-id>` → `{v, topic, title, section, edition, at}`: puanlar.
+- `arsiv/<date>-<slot>` → `{json}`: eski baskılar (news.json metni).
 
 ## 1. Hazırlık
-1. `git fetch origin claude/turkey-world-news-summary-app-yc1d8x && git checkout claude/turkey-world-news-summary-app-yc1d8x && git pull`.
-2. `ilgi-alanlari.md` dosyasını ve mevcut `news.json` dosyasını oku (önceki baskı).
-3. Puanları oku: `db_list` aracı, slug yukarıda, collection `ratings`. Her belge: `{v, topic, title, section, edition, at}`.
-   - `v = 2` → Takip et, `v = 1` → İlginç, `v = -1` → İlgilenmiyorum.
-   - Araç yoksa ya da hata verirse puansız devam et ve `note` alanında bunu belirt.
+1. `meta/profil` belgesini oku. `meta/gorsel_py` belgesindeki kodu `~/gz/araclar/gorsel.py` olarak kaydet.
+2. Artifact'in mevcut `news.json` dosyasını oku (önceki baskı) ve `~/gz/onceki.json` olarak kaydet. `list_files` ile mevcut `img/` dosyalarını not et.
+3. Puanları oku: collection `ratings`. `v = 2` → Takip et, `v = 1` → İlginç, `v = -1` → İlgilenmiyorum.
+   Araç yoksa ya da hata verirse puansız devam et ve `note` alanında bunu belirt.
 
 ## 2. Profili güncelle
-- Puanlardan konu eğilimlerini çıkar ve `ilgi-alanlari.md` içindeki "Takip edilen / İlgi çeken / İlgi çekmeyen / Devam eden hikâyeler" bölümlerini güncelle. Kısa tut.
+- Puanlardan konu eğilimlerini çıkar ve profil metnindeki "Takip edilen / İlgi çeken / İlgi çekmeyen / Devam eden hikâyeler" bölümlerini güncelle. Kısa tut. Güncel metni `meta/profil` belgesine geri yaz (merge, `{text}`).
 - Sadece tek bir habere değil, konuya ve habere benzer türe bak (ör. "Ekonomi · Borsa" ilgilenmiyorum ise borsa ağırlıklı haberleri azalt).
 
 ## 3. Haberleri topla
@@ -27,7 +33,7 @@ Sabitler:
 - Magazin ve paparazzi haberi yok. Doğrulanmamış iddiaları "iddia" diye yaz.
 
 ## 4. Seç
-- Türkiye ve dünya için normalde 6–8'er haber. Gerçekten çok önemli bir gün ise 10–12'ye kadar çıkabilir.
+- Sayı katı değil: gün ne kadar önemli haber çıkardıysa o kadar (genelde 6–12 arası). Dolgu haber koyma; önemli gün çoksa çekinmeden artır.
 - Sıralama: önce `mustSee`, sonra takip edilen hikâyelerin gelişmeleri, sonra puanlara göre ilgi çeken konular, sonra genel önem.
 - **Önemli kuralı:** Çok büyük bir gelişme (savaş/barış, büyük felaket, ülkede maaş/faiz/vergi gibi herkesi etkileyen karar, piyasalarda sert hareket, seçim sonucu) okurun ilgilenmediği bir konuda olsa bile göster. `mustSee: true` yap ve `mustSeeWhy` alanına neden önemli olduğunu tek cümleyle yaz.
 - Önceki baskıda verilen bir haberi yeni gelişme yoksa tekrar etme. Gelişme varsa yeni bir id ile, "son durum" olarak ver.
@@ -37,7 +43,7 @@ Biçim aynı kalmalı (sayfa bu biçimi okur):
 ```
 {
   "edition": {"date": "YYYY-MM-DD", "slot": "sabah|aksam", "label": "7 Aralık 2026 Pazartesi · Sabah baskısı", "generatedAt": "ISO saat +03:00"},
-  "level": "B1–B2",
+  "level": "Okuma/dinleme CLB 8 · Konuşma/yazma CLB 6",
   "note": "Bir cümle: bu baskıda puanlarına göre neyi değiştirdiğin.",
   "tr": [ITEM...],
   "world": [ITEM...]
@@ -50,15 +56,20 @@ ITEM = {
   "title": "Türkçe başlık",
   "titleEn": "English headline",
   "tr": "3–6 cümle Türkçe açıklama: ne oldu, arka planı, neden önemli. Sade, yorumsuz.",
-  "en": ["3–5 kısa İngilizce cümle, B1–B2, shadowing için doğal ritimli, her biri 8–20 kelime"],
-  "vocab": [["english", "türkçe"], 3–5 adet],
+  "en": ["OKUMA metni: 4–6 cümle, CLB 8 (B2–C1) düzeyi; gerçek haber dili, bağlaçlar, deyimler, phrasal verb'ler olabilir"],
+  "speak": ["SHADOWING cümleleri: 3–4 cümle, CLB 6–7 (B1+) düzeyi, 8–15 kelime, konuşmada kullanılabilir doğal kalıplar (I think…, The main reason is…, It looks like…). Haberi kendi ağzından anlatır gibi"],
+  "vocab": [["english", "türkçe"], 4–6 adet; okuma metnindeki zor kelime ve kalıplar],
+  "image": {"src": "img/<id>.jpg", "alt": "…", "credit": "…", "page": "https://…"} (isteğe bağlı, aşağıya bak),
+  "videos": [{"title": "Kısa Türkçe açıklama", "url": "https://…", "source": "Kaynak adı · EN"}] (isteğe bağlı, aşağıya bak),
   "sources": [{"name": "…", "url": "https://…"}]
 }
 ```
-- Bu çalıştırmadan önceki `news.json` dosyasını `arsiv/<date>-<slot>.json` olarak kopyala (üzerine yazma), sonra yenisini yaz.
+- **Görsel:** Önemli haberlerin çoğuna görsel ekle. Yalnızca serbest lisanslı görsel: `python3 -I araclar/gorsel.py "<İngilizce arama>" img/<id>.jpg` (`~/gz` klasöründen çalıştır). Çıktısındaki JSON'u olduğu gibi `image` alanına koy. Arama: haberin yeri, kişi, kurum veya harita (ör. "Strait of Hormuz", "Gadi Eisenkot"). Bulamazsa görselsiz bırak. Haber sitelerinin fotoğraflarını indirme (telif). Sayfa başka sitelerden görsel yükleyemez, görselin artifact dosyası olması gerekir.
+- **Video:** Dinleme pratiği için İngilizce video bağlantıları ekle (sayfa video gömemez, bağlantı dışarıda açılır). 1) Haberle ilgili doğrudan bir video raporu bulursan (Reuters, AP, BBC, DW, Al Jazeera English, Euronews, PBS NewsHour, Global News) onu koy. 2) Ayrıca her önemli habere bu haftanın YouTube aramasını ekle: `https://www.youtube.com/results?search_query=<url-encoded İngilizce arama>&sp=EgIIAw%253D%253D`, başlık "YouTube: bu haftanın İngilizce videoları", source "YouTube · EN". Türkiye haberleri için de İngilizce arama yap (ör. "Turkey minimum wage 2027"); yoksa TRT World arat.
+- Önceki baskıyı veritabanına arşivle: `arsiv/<önceki date>-<önceki slot>` belgesine `{json: <onceki.json metni>}` yaz (varsa dokunma).
+- Görseller: yalnızca bu ve bir önceki baskının görselleri kalsın; daha eskileri yayımlarken `remove` ile kaldır.
 - JSON geçerli olmalı: `python3 -m json.tool news.json > /dev/null` ile kontrol et.
 
 ## 6. Yayımla
-1. `list_files` ile artifact dosyalarını kontrol et, sonra `publish_files` ile yalnızca `news.json` dosyasını gönder (`as: "news.json"`, mode patch). `base_version` için önce `get_artifact` çağır.
-2. Değişiklikleri commit et (`haber-ozeti/` altı) ve `git push -u origin claude/turkey-world-news-summary-app-yc1d8x` (ağ hatasında 4 kez yeniden dene).
-3. Kısa bir özet yaz: kaç haber, hangi önemli gelişmeler, profilde ne değişti.
+1. `get_artifact` ile güncel versiyonu al, sonra `publish_files` (veya Artifact aracının eşdeğeri) ile `news.json` ve yeni `img/*` dosyalarını gönder (`as` = `news.json`, `img/<dosya>`; mode patch; eski görselleri `remove`). `index.html`'e dokunma.
+2. Kısa bir Türkçe özet yaz: kaç haber, öne çıkan gelişmeler, profilde ne değişti.
