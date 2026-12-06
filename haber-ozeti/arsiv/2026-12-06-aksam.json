@@ -1,0 +1,290 @@
+{
+  "edition": {
+    "date": "2026-12-06",
+    "slot": "aksam",
+    "label": "6 Aralık 2026 Pazar · Akşam baskısı",
+    "generatedAt": "2026-12-06T21:30:00+03:00"
+  },
+  "level": "B1–B2",
+  "note": "İlk baskı: puanların henüz yok, seçimi genel önem sırasına göre yaptım.",
+  "tr": [
+    {
+      "id": "2026-12-06-tr-asgari-ucret",
+      "topic": "Ekonomi · Maaşlar",
+      "importance": 3,
+      "mustSee": true,
+      "mustSeeWhy": "Milyonlarca kişinin 2027 gelirini belirleyecek",
+      "title": "2027 asgari ücret pazarlığı 9 Aralık'ta başlıyor",
+      "titleEn": "Talks on the 2027 minimum wage start on December 9",
+      "tr": "Asgari Ücret Tespit Komisyonu ilk toplantısını 9 Aralık Çarşamba günü yapacak. Şu an net asgari ücret 28.075 TL. Yıllık enflasyon kadar artış yapılırsa yaklaşık 36.500 TL'ye çıkıyor. Kulislerde 35.000–37.700 TL arası senaryolar konuşuluyor. İlk toplantıda rakam beklenmiyor, karar genelde ay sonuna doğru çıkıyor. Yeni ücret 1 Ocak 2027'de başlıyor.",
+      "en": [
+        "Turkey's minimum wage commission will hold its first meeting on December 9.",
+        "Workers, employers and the government sit at the same table to agree on a new wage for 2027.",
+        "The current net minimum wage is about 28,000 lira a month.",
+        "Most experts expect an increase of around thirty percent, in line with inflation.",
+        "The final number is usually announced near the end of December."
+      ],
+      "vocab": [["minimum wage", "asgari ücret"], ["commission", "komisyon, kurul"], ["employer", "işveren"], ["in line with", "ile uyumlu, paralel"], ["announce", "duyurmak, açıklamak"]],
+      "sources": [{"name": "ABC Gazetesi", "url": "https://abcgazetesi.com.tr/ekonomi/asgari-ucret-gorusmeleri-9-aralikta-basliyor-komisyon-toplanacak-879213"}, {"name": "Haber Global", "url": "https://haberglobal.com/gundem/2027-asgari-ucret-icin-ilk-rakam-ortaya-cikti-gozler-9-aralikta-556315"}]
+    },
+    {
+      "id": "2026-12-06-tr-enflasyon",
+      "topic": "Ekonomi · Enflasyon",
+      "importance": 3,
+      "mustSee": true,
+      "mustSeeWhy": "Fiyatlar, faiz ve maaş zamlarının hepsini etkiliyor",
+      "title": "Enflasyon Kasım'da yeniden %30'un üzerine çıktı",
+      "titleEn": "Inflation climbs back above 30 percent in November",
+      "tr": "TÜİK'e göre fiyatlar Kasım'da aylık %1,11 arttı. Yıllık enflasyon Ekim'de %29,77 iken yeniden %30'un üzerine çıktı. Yani düşüş durdu, hafifçe geri döndü. Bu rakam asgari ücret ve emekli zamlarında temel alınacak. Merkez Bankası'nın faiz indirimlerini yavaşlatıp yavaşlatmayacağı da buna bağlı.",
+      "en": [
+        "Prices in Turkey rose by about one percent in November.",
+        "Annual inflation went back above thirty percent after falling for several months.",
+        "This matters because wage and pension increases are based on these numbers.",
+        "It may also make the central bank more careful about cutting interest rates."
+      ],
+      "vocab": [["annual inflation", "yıllık enflasyon"], ["pension", "emekli maaşı"], ["interest rate", "faiz oranı"], ["cut rates", "faiz indirmek"]],
+      "sources": [{"name": "Turkish Minute", "url": "https://www.turkishminute.com/"}, {"name": "Yeni Alanya", "url": "https://www.yenialanya.com/emekli-ve-dar-gelirli-perisan-oldu"}]
+    },
+    {
+      "id": "2026-12-06-tr-buyume",
+      "topic": "Ekonomi · Büyüme",
+      "importance": 2,
+      "mustSee": false,
+      "title": "Ekonomi 3. çeyrekte beklentiden hızlı büyüdü: %3",
+      "titleEn": "Turkey's economy grew faster than expected: 3 percent",
+      "tr": "Türkiye ekonomisi Temmuz–Eylül döneminde geçen yılın aynı dönemine göre %3 büyüdü. Analistler %2,5 bekliyordu. Ancak sıkı para politikası (yüksek faiz, kredi kısıtları) iç talebi yavaşlatıyor, bu yüzden önümüzdeki aylar için beklenti temkinli.",
+      "en": [
+        "Turkey's economy grew by three percent in the third quarter.",
+        "That was better than the two and a half percent that analysts expected.",
+        "However, high interest rates are slowing down spending at home.",
+        "So the outlook for next year is still uncertain."
+      ],
+      "vocab": [["quarter", "çeyrek (3 aylık dönem)"], ["analyst", "analist"], ["spending", "harcama"], ["outlook", "görünüm, beklenti"], ["uncertain", "belirsiz"]],
+      "sources": [{"name": "Bloomberg", "url": "https://bloomberg.com/news/articles/2026-12-01/turkey-economy-grows-3-with-tight-policy-clouding-outlook"}]
+    },
+    {
+      "id": "2026-12-06-tr-fon-skandali",
+      "topic": "Ekonomi · Borsa",
+      "importance": 2,
+      "mustSee": false,
+      "title": "Yatırım fonu skandalı ve MSCI uyarısı: borsa sınıf düşebilir mi?",
+      "titleEn": "Turkey's investment fund scandal and the MSCI warning",
+      "tr": "Bazı yatırım fonları paralarını az işlem gören küçük hisselere yatırıp fiyatları şişirdi. Fonlar çekilen parayı ödeyemeyince 131 fon tasfiye edildi, yaklaşık 456 bin yatırımcı etkilendi. Tera'nın yönetim kurulu başkanı tutuklandı. Küresel endeks şirketi MSCI, Haziran 2027'ye kadar yeterli düzelme olmazsa Türkiye'yi 'gelişmekte olan piyasa' sınıfından düşürebileceğini söyledi. Bu, yabancı yatırımcı parasının çıkması demek. Hükümet borsa reformlarıyla bunu önlemeye çalışıyor.",
+      "en": [
+        "Some Turkish investment funds put their money into small, rarely traded stocks.",
+        "When investors asked for their money back, the funds could not pay.",
+        "Regulators closed one hundred thirty-one funds, affecting about four hundred fifty thousand people.",
+        "Now the index company MSCI is warning that it could downgrade Turkey's stock market.",
+        "The government is preparing reforms to avoid that."
+      ],
+      "vocab": [["regulator", "düzenleyici kurum (SPK gibi)"], ["rarely traded", "nadiren işlem gören"], ["downgrade", "notunu/sınıfını düşürmek"], ["avoid", "önlemek, kaçınmak"]],
+      "sources": [{"name": "Euronews", "url": "https://www.euronews.com/2026/09/23/turkey-arrests-tera-chairman-as-ponzi-like-fund-probe-affects-450000-investors"}, {"name": "Turkish Minute", "url": "https://www.turkishminute.com/2026/10/16/msci-freezes-turkish-stock-index-changes-warns-of-possible-market-downgrade/"}]
+    },
+    {
+      "id": "2026-12-06-tr-soyer",
+      "topic": "Siyaset · Yargı",
+      "importance": 2,
+      "mustSee": false,
+      "title": "Tunç Soyer 17 ay sonra tahliye edildi",
+      "titleEn": "Former İzmir mayor Tunç Soyer released after 17 months",
+      "tr": "Eski İzmir Büyükşehir Belediye Başkanı Tunç Soyer, Gaziemir kooperatif davasında 4 Aralık akşamı tahliye edildi. Temmuz 2025'ten beri tutukluydu. Savcı tutukluluğun devamını istedi ama mahkeme oy birliğiyle tutuksuz yargılanmasına karar verdi. Dava sürüyor, yani beraat değil. Soyer çıkışta muhalefete birlik çağrısı yaptı. CHP'li belediyelere yönelik soruşturmalar dizisinin bir parçası olduğu için önemli.",
+      "en": [
+        "Tunç Soyer, the former mayor of İzmir, has been released from prison.",
+        "He had been held for about seventeen months during a trial about a housing cooperative.",
+        "The court decided he can stay free while the trial continues.",
+        "After his release, he called on the opposition to stay united."
+      ],
+      "vocab": [["release", "serbest bırakmak, tahliye"], ["trial", "dava, yargılama"], ["housing cooperative", "konut kooperatifi"], ["united", "birlik içinde"]],
+      "sources": [{"name": "Diken", "url": "https://www.diken.com.tr/tunc-soyer-tahliye-edildi/"}, {"name": "BirGün", "url": "https://www.birgun.net/haber/tahliye-edilen-tunc-soyer-den-aciklama-hayata-yeniden-basliyor-gibi-hissediyorum-750242"}]
+    },
+    {
+      "id": "2026-12-06-tr-f35",
+      "topic": "Dış politika · Savunma",
+      "importance": 2,
+      "mustSee": false,
+      "title": "F-35 kapısı aralanıyor mu? Trump olumlu, Yunanistan karşı",
+      "titleEn": "Could Turkey get F-35s? Trump is positive, Greece objects",
+      "tr": "Trump, Türkiye'nin Rus S-400 sistemlerinden vazgeçmeyi kabul ettiğini, bunun F-35 satışının önünü açacağını söyledi. ABD Savunma Bakanı Hegseth önce S-400'lerin gerçekten taşındığının doğrulanması gerektiğini belirtti. Yunanistan Savunma Bakanı Dendias satışa karşı olduklarını tekrarladı. ABD Kongresi'ndeki bazı üyeler de karşı çıkıyor. Satış henüz kesin değil.",
+      "en": [
+        "President Trump says Turkey has agreed to give up its Russian S-400 missile system.",
+        "That could open the door for Turkey to buy American F-35 fighter jets.",
+        "But US officials say they first need to check that the systems were really removed.",
+        "Greece strongly opposes the sale, and so do some members of Congress."
+      ],
+      "vocab": [["give up", "vazgeçmek"], ["open the door", "önünü açmak"], ["fighter jet", "savaş uçağı"], ["oppose", "karşı çıkmak"]],
+      "sources": [{"name": "Turkish Minute", "url": "https://www.turkishminute.com/2026/12/03/greece-opposes-f-35-sale-to-turkey-as-trump-signals-support/"}, {"name": "Greek Reporter", "url": "https://greekreporter.com/2026/12/03/f-35-sale-turkey-bilirakis/"}]
+    },
+    {
+      "id": "2026-12-06-tr-baris-sureci",
+      "topic": "Siyaset · Çözüm süreci",
+      "importance": 2,
+      "mustSee": false,
+      "title": "'Terörsüz Türkiye' süreci MGK kararını bekliyor",
+      "titleEn": "Turkey's peace process with the PKK waits for a key decision",
+      "tr": "PKK'nın silah bırakmasıyla ilgili süreç yavaş da olsa ilerliyor. Sıradaki adım için Milli Güvenlik Kurulu'nun (MGK) vereceği karar bekleniyor; yasal düzenlemelerin yolu buna bağlı. Tarih netleşmedi. Gelişme oldukça takip etmeye değer, çünkü iç siyaseti ve bölgesel politikayı birlikte etkiliyor.",
+      "en": [
+        "Turkey's peace process with the PKK is moving forward, but slowly.",
+        "The next step depends on a decision by the National Security Council.",
+        "That decision could lead to new laws for members who lay down their weapons."
+      ],
+      "vocab": [["peace process", "barış/çözüm süreci"], ["depend on", "bağlı olmak"], ["lay down weapons", "silah bırakmak"]],
+      "sources": [{"name": "Turkey in Depth", "url": "https://turkeyindepth.substack.com/p/turkey-in-depth-dec-4-2026-trapped"}]
+    },
+    {
+      "id": "2026-12-06-tr-gunluk",
+      "topic": "Günlük hayat",
+      "importance": 1,
+      "mustSee": false,
+      "title": "Hafta başı: kar ve sağanak, motorinde indirim beklentisi",
+      "titleEn": "Start of the week: snow and rain, cheaper diesel expected",
+      "tr": "İstanbul başta olmak üzere Marmara'nın doğusu, Karadeniz ve İç Anadolu'nun bir kısmında kuvvetli yağış ve kar bekleniyor; İstanbul'da karla karışık yağmur görüldü. Akaryakıtta bugün değişiklik yok, motorine 8 Aralık'tan itibaren indirim bekleniyor.",
+      "en": [
+        "Heavy rain and snow are expected in Istanbul and the north of Turkey.",
+        "Fuel prices did not change today, but diesel is expected to get cheaper from Tuesday."
+      ],
+      "vocab": [["heavy rain", "sağanak, kuvvetli yağış"], ["fuel prices", "akaryakıt fiyatları"], ["diesel", "motorin"]],
+      "sources": [{"name": "CNN Türk", "url": "https://www.cnnturk.com/turkiye/6-aralik-2026-hava-durumu-hava-nasil-olacak-istanbul-ankara-ve-yurt-genelinde-hava-durumu-nasil-kar-yagisi-ve-soguk-hava-etkisini-3502335"}, {"name": "Hürriyet", "url": "https://www.hurriyet.com.tr/son-dakika-haberleri/"}]
+    }
+  ],
+  "world": [
+    {
+      "id": "2026-12-06-w-hurmuz",
+      "topic": "Orta Doğu · Enerji",
+      "importance": 3,
+      "mustSee": true,
+      "mustSeeWhy": "Petrol fiyatları üzerinden Türkiye'yi de doğrudan etkiliyor",
+      "title": "Hürmüz Boğazı: İran 5 tankerin vurulduğunu iddia ediyor",
+      "titleEn": "Strait of Hormuz: Iran claims five tankers were hit",
+      "tr": "Arka plan: ABD ve İsrail 28 Şubat'ta İran'a hava savaşı başlattı. O günden beri İran, dünya petrolünün önemli bir kısmının geçtiği Hürmüz Boğazı'nı büyük ölçüde kapalı tutuyor. Gemiler ABD donanmasının korumasıyla geçiyor. İran Devrim Muhafızları, 5 Aralık'ta 'izinsiz rotayı kullanan' 5 tankerin patlayıp yandığını açıkladı. 2 Aralık'tan beri iddia edilen sayı 8. Bu iddialar bağımsız olarak doğrulanmadı ve bir ABD yetkilisi önceki iddiayı yalanladı. Ayrıca bir ABD F-16'sı boğaz üzerinde düştü, pilot kurtarıldı.",
+      "en": [
+        "The Strait of Hormuz is a narrow sea route where a large share of the world's oil passes.",
+        "Since February, Iran has blocked most traffic there, after the United States and Israel attacked it.",
+        "Now Iran's Revolutionary Guards say five oil tankers exploded while using an unauthorized route.",
+        "These claims have not been independently confirmed.",
+        "Any escalation here can quickly push up oil prices around the world."
+      ],
+      "vocab": [["strait", "boğaz"], ["claim", "iddia etmek"], ["unauthorized", "izinsiz"], ["independently confirmed", "bağımsız olarak doğrulanmış"], ["escalation", "tırmanma"]],
+      "sources": [{"name": "Intellinews", "url": "https://www.intellinews.com/irans-guards-say-five-tankers-hit-mines-in-strait-of-hormuz/"}, {"name": "Washington Times", "url": "https://www.washingtontimes.com/news/2026/dec/1/iran-says-mines-hit-3-oil-tankers-strait-hormuz/"}, {"name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis"}]
+    },
+    {
+      "id": "2026-12-06-w-ukrayna",
+      "topic": "Avrupa · Ukrayna savaşı",
+      "importance": 3,
+      "mustSee": true,
+      "mustSeeWhy": "Savaşın bitişine dair en somut diplomatik hareket",
+      "title": "Ukrayna'da barış masası: Avrupa hazır, Rusya tarih vermiyor",
+      "titleEn": "Ukraine peace talks: Europe is ready, Russia gives no date",
+      "tr": "4 Aralık'ta Ukrayna, AB, NATO ve beş Avrupa ülkesi ortak bildiri yayımladı: Ukrayna, Rusya, ABD ve Avrupa'nın elçi düzeyinde masaya oturmasını istediler. Avrupalı güvenlik danışmanları, savaş anlaşmayla biterse Rusya'ya yaptırımların kademeli gevşetilmesine yol açacak bir çerçevede uzlaştı. Kremlin ise Avrupa'nın masada olmasının 'tamamen anlamsız' olabileceğini söyledi. ABD'nin arabulucuları Witkoff ve Kushner 'ilerleme' diyor ama Kongre'de eleştiriliyorlar. İngiliz istihbarat şefine göre Rusya'nın savaştaki asker kaybı 600 bini aştı.",
+      "en": [
+        "Ukraine, the European Union and NATO have called for new peace talks with Russia.",
+        "European officials also agreed on a plan that could ease sanctions on Russia if the war ends.",
+        "However, the Kremlin says talks that include Europe may be pointless.",
+        "So far, Russia has not agreed to a date.",
+        "Meanwhile, the fighting and the air strikes continue."
+      ],
+      "vocab": [["call for", "çağrıda bulunmak"], ["ease sanctions", "yaptırımları gevşetmek"], ["pointless", "anlamsız, boşuna"], ["so far", "şu ana kadar"], ["meanwhile", "bu arada"]],
+      "sources": [{"name": "h.ua", "url": "https://en.h.ua/2026/12/05/ukraine-eu-nato-call-for-multilateral-russia-talks"}, {"name": "Washington Post", "url": "https://www.washingtonpost.com/world/2026/12/06/witkoff-kushner-tout-progress-ukraine-critics-say-theyre-out-their-depth/"}]
+    },
+    {
+      "id": "2026-12-06-w-gazze",
+      "topic": "Orta Doğu · Gazze",
+      "importance": 3,
+      "mustSee": false,
+      "title": "İsrail, ateşkese rağmen Hamas'ın askeri kanat liderini öldürdü",
+      "titleEn": "Israel kills Hamas military chief despite the ceasefire",
+      "tr": "6 Aralık sabahı Gazze'ye düzenlenen İsrail hava saldırısında Hamas'ın askeri kanadı Kassam Tugayları'nın lideri Nafez Sabih (isim kaynaklara göre Subaih/Sobaih yazılıyor) öldü. Saldırıda üç komutan ve iki çocuk da hayatını kaybetti; Hamas ölümü doğruladı. İsrail, Hamas'ın silahsızlanmayı engelleyip yeniden silahlandığını söylüyor. Kâğıt üzerinde ateşkes sürüyor ve yaklaşık bir ay sonra uluslararası istikrar gücünün Gazze'ye girmesi bekleniyor. Bu saldırı o planı zora sokabilir.",
+      "en": [
+        "An Israeli air strike in Gaza has killed the head of Hamas's military wing.",
+        "Three other commanders and two children were also killed.",
+        "Israel says Hamas was rebuilding its weapons instead of disarming.",
+        "The attack happened during a ceasefire, about a month before international peacekeepers are due to arrive."
+      ],
+      "vocab": [["air strike", "hava saldırısı"], ["military wing", "askeri kanat"], ["disarm", "silahsızlanmak"], ["peacekeepers", "barış gücü askerleri"], ["be due to", "…mesi bekleniyor/planlanıyor"]],
+      "sources": [{"name": "WUSF / NPR", "url": "https://www.wusf.org/2026-12-06/israeli-strike-kills-hamas-military-chief-in-gaza"}, {"name": "Times of Israel", "url": "https://www.timesofisrael.com/israel-says-it-killed-latest-chief-of-hamas-military-wing-in-gaza-city-strike/"}]
+    },
+    {
+      "id": "2026-12-06-w-israil-hukumet",
+      "topic": "Orta Doğu · İsrail siyaseti",
+      "importance": 2,
+      "mustSee": false,
+      "title": "İsrail'de Netanyahu dönemi bitiyor mu? Eisenkot hükümete çok yakın",
+      "titleEn": "Is the Netanyahu era ending? Eisenkot is close to a government",
+      "tr": "Seçim sonrası Cumhurbaşkanı Herzog, hükümeti kurma görevini Netanyahu'ya değil eski genelkurmay başkanı Gadi Eisenkot'a verdi (67 milletvekili Eisenkot'u, 46'sı Netanyahu'yu destekledi). 28 günlük süre bugünlerde doluyor; ortak partiler hükümet ilkelerinde anlaştı. Meclis güvenoyu henüz olmadı. Eisenkot Netanyahu'yu da koalisyona almaya açık olduğunu söylemişti.",
+      "en": [
+        "After the election, Israel's president asked Gadi Eisenkot, not Benjamin Netanyahu, to form the next government.",
+        "Eisenkot is a former army chief, and he now has the support of sixty-seven lawmakers.",
+        "His partners have agreed on the basic principles of a new government.",
+        "If parliament approves it, it would end Netanyahu's long time in power."
+      ],
+      "vocab": [["form a government", "hükümet kurmak"], ["lawmaker", "milletvekili"], ["principle", "ilke"], ["approve", "onaylamak"]],
+      "sources": [{"name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/11/7/israels-president-picks-eisenkot-over-netanyahu-to-form-next-government"}, {"name": "Israel Hayom", "url": "https://www.israelhayom.com/2026/11/08/eisenkot-tasked-with-forming-government-calls-for-unity/"}]
+    },
+    {
+      "id": "2026-12-06-w-yz-sifreleme",
+      "topic": "Teknoloji · Yapay zekâ",
+      "importance": 2,
+      "mustSee": false,
+      "title": "Yapay zekâ modelleri internet şifrelemesinde açık buldu",
+      "titleEn": "AI models found weaknesses in internet encryption",
+      "tr": "Haberlere göre OpenAI ve Anthropic araştırmacıları, henüz yayımlanmamış modelleri test ederken internet trafiğini koruyan bazı şifreleme yöntemlerinde zayıflıklar buldu ve bunu 5 Aralık'ta ortak açıklamayla duyurdu. Ayrıntılar kötüye kullanılmasın diye paylaşılmıyor; ABD hükümeti de uyarı yayımladı. Aynı gün FBI, saldırganların Ekim'den beri yapay zekâ ajanlarıyla kamu kurumlarına saldırdığını açıkladı. Yapay zekânın siber güvenlikte hem kalkan hem silah olduğu tartışması hızlanıyor.",
+      "en": [
+        "Researchers at OpenAI and Anthropic say their newest AI models found weaknesses in some internet encryption.",
+        "Encryption is the technology that keeps things like passwords and bank data safe online.",
+        "The companies are not publishing the details, so that criminals cannot use them.",
+        "The news shows that AI can be both a tool for security and a new risk."
+      ],
+      "vocab": [["encryption", "şifreleme"], ["weakness", "zayıflık, açık"], ["publish", "yayımlamak"], ["risk", "risk, tehlike"]],
+      "sources": [{"name": "Mind & Machine Weekly", "url": "https://mindandmachineweekly.substack.com/p/mind-and-machine-weekly-6-december"}, {"name": "How Machines Think", "url": "https://howmachinesthink.substack.com/p/ai-update-december-week-1"}]
+    },
+    {
+      "id": "2026-12-06-w-yz-borsa",
+      "topic": "Teknoloji · Piyasalar",
+      "importance": 2,
+      "mustSee": false,
+      "title": "Yapay zekâ hisselerinde sert düşüş: Nvidia %8 geriledi",
+      "titleEn": "AI stocks fall sharply: Nvidia drops 8 percent",
+      "tr": "Wall Street Journal, OpenAI'ın yıllıklandırılmış gelirinin yaklaşık 50 milyar dolar olduğunu, iç hedefin %20 kadar altında kaldığını yazdı. Haberin ardından Cuma günü Nvidia yaklaşık %8, CoreWeave %12, Cerebras %18 düştü. Nvidia ayrıca yönetim kurulunun CEO Jensen Huang'la ilgili incelemesi nedeniyle çeyrek raporunu geç vereceğini açıkladı (9 Aralık'a kadar). 'Yapay zekâ balonu' tartışması yeniden alevlendi.",
+      "en": [
+        "Shares of big AI companies fell sharply on Friday.",
+        "A newspaper reported that OpenAI is earning less money than it had planned.",
+        "Investors are worried that the huge spending on AI may not pay off soon.",
+        "Some people are asking again whether there is an AI bubble."
+      ],
+      "vocab": [["shares", "hisseler"], ["sharply", "sert şekilde"], ["pay off", "karşılığını vermek"], ["bubble", "balon (aşırı şişmiş piyasa)"]],
+      "sources": [{"name": "Best Productivity Resources", "url": "https://bestproductivityresources.com/articles/ai-and-tech-news-6-december-2026"}]
+    },
+    {
+      "id": "2026-12-06-w-pakistan",
+      "topic": "Asya · Güvenlik",
+      "importance": 2,
+      "mustSee": false,
+      "title": "Pakistan'da maden sahasına baskın: yaklaşık 30 rehine",
+      "titleEn": "Militants attack a mine in Pakistan and take about 30 hostages",
+      "tr": "Belucistan'daki dev bakır-altın projesi Reko Diq'e ayrılıkçı militanlar saldırdı; yetkililere göre 8 kişi öldü, aralarında iki Avustralyalının da olduğu yaklaşık 30 kişi rehin alındı. Proje Kanadalı Barrick şirketine ait. Pakistan saldırının arkasında Hindistan istihbaratı olduğunu iddia ediyor, bu da iki ülke arasındaki gerilimi artırabilir.",
+      "en": [
+        "Separatist fighters attacked a large copper and gold mine in western Pakistan.",
+        "Officials say eight people were killed and about thirty were taken hostage.",
+        "Pakistan blames India's intelligence service for the attack.",
+        "This could raise tensions between the two nuclear-armed neighbours."
+      ],
+      "vocab": [["separatist", "ayrılıkçı"], ["hostage", "rehine"], ["blame", "suçlamak"], ["tension", "gerilim"]],
+      "sources": [{"name": "Yahoo News (Reuters bülteni)", "url": "https://www.yahoo.com/news/world/articles/latest-news-bulletin-december-5th-110015777.html"}, {"name": "CBC", "url": "https://www.cbc.ca/news/world"}]
+    },
+    {
+      "id": "2026-12-06-w-nijerya",
+      "topic": "Afrika · Güvenlik",
+      "importance": 1,
+      "mustSee": false,
+      "title": "Nijerya'da eş zamanlı baskınlar: en az 72 ölü",
+      "titleEn": "Coordinated raids in Nigeria kill at least 72 people",
+      "tr": "Nijerya'nın kuzey-orta bölgesinde silahlı gruplar birden fazla köye aynı anda saldırdı, en az 72 kişi öldü. Bu bölgede çiftçi ve çoban toplulukları arasındaki toprak çatışmaları ile silahlı çeteler uzun süredir ciddi bir güvenlik sorunu.",
+      "en": [
+        "Gunmen attacked several villages at the same time in north-central Nigeria.",
+        "At least seventy-two people were killed.",
+        "Violence over land and armed gangs have troubled this region for years."
+      ],
+      "vocab": [["gunmen", "silahlı saldırganlar"], ["at the same time", "aynı anda"], ["violence", "şiddet"]],
+      "sources": [{"name": "NBC News", "url": "https://www.nbcnews.com/world"}]
+    }
+  ]
+}
