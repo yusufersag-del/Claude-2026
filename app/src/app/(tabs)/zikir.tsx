@@ -6,13 +6,18 @@ import { Alert, Image, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, T
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { deleteDhikrPhoto, photoUri, pickDhikrPhoto } from '@/lib/dhikrPhoto';
 import { Dhikr, TESBIHAT, todayStr, useDhikr } from '@/lib/dhikr';
+import { DICTS } from '@/lib/strings';
 import { useT } from '@/lib/i18n';
 import { colors, radius, space } from '@/lib/theme';
+
+const PHOTO_DEFAULTS = new Set(Object.values(DICTS).map((d) => d.dhikr.photoDefault));
 
 export default function DhikrScreen() {
   const { state, all, active, count, increment, undo, reset, select, addCustom, removeCustom, setOption } = useDhikr();
   const { t, lang } = useT();
-  const read = (d: Dhikr) => (lang !== 'tr' && d.readingDe) || d.reading;
+  // Fotoğraflı zikirlerin varsayılan adı eklendiği dilde kaydedilir; şimdiki dilde gösterilir.
+  const read = (d: Dhikr) =>
+    d.custom && PHOTO_DEFAULTS.has(d.reading) ? t.dhikr.photoDefault : (lang !== 'tr' && d.readingDe) || d.reading;
   const meaning = (d: Dhikr) => (d.custom ? t.dhikr.customMeaning : (lang === 'de' && d.meaningDe) || (lang === 'en' && d.meaningEn) || d.meaning);
   const [adding, setAdding] = useState(false);
   const [newName, setNewName] = useState('');
@@ -109,11 +114,15 @@ export default function DhikrScreen() {
             accessibilityRole="button"
           >
             <Ionicons name={adding ? 'close' : 'add-circle-outline'} size={20} color={colors.gold} />
-            <Text style={styles.quickText}>{t.dhikr.newDhikr}</Text>
+            <Text style={styles.quickText} numberOfLines={1} adjustsFontSizeToFit>
+              {t.dhikr.newDhikr}
+            </Text>
           </Pressable>
           <Pressable style={styles.quickBtn} onPress={startPhotoDhikr} accessibilityRole="button">
             <Ionicons name="camera-outline" size={20} color={colors.gold} />
-            <Text style={styles.quickText}>{t.dhikr.photoDhikr}</Text>
+            <Text style={styles.quickText} numberOfLines={1} adjustsFontSizeToFit>
+              {t.dhikr.quickPhoto}
+            </Text>
           </Pressable>
         </View>
 
@@ -217,16 +226,11 @@ export default function DhikrScreen() {
             <Ionicons name="refresh" size={20} color={colors.text} />
             <Text style={styles.actionText}>{t.dhikr.reset}</Text>
           </Pressable>
+          <Pressable style={styles.actionBtn} onPress={() => setFocus(true)} accessibilityLabel={t.dhikr.focusShort}>
+            <Ionicons name="expand" size={20} color={colors.text} />
+          </Pressable>
         </View>
 
-        {/* Tek el modu: tüm ekran sayaç olur, başparmakla her yere basılabilir */}
-        <Pressable style={styles.focusBtn} onPress={() => setFocus(true)} accessibilityRole="button">
-          <Ionicons name="hand-left-outline" size={22} color={colors.bg} />
-          <View style={{ flexShrink: 1 }}>
-            <Text style={styles.focusBtnText}>{t.dhikr.focus}</Text>
-            <Text style={styles.focusBtnNote}>{t.dhikr.focusNote}</Text>
-          </View>
-        </Pressable>
 
         {/* Seçenekler */}
         <View style={styles.optionCard}>
@@ -379,7 +383,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   quickBtnActive: { backgroundColor: colors.goldSoft },
-  quickText: { color: colors.text, fontSize: 15, fontWeight: '600' },
+  quickText: { color: colors.text, fontSize: 15, fontWeight: '600', flexShrink: 1 },
   photoRow: { flexDirection: 'row', gap: space(2), alignItems: 'center', flexWrap: 'wrap' },
   photoBtn: {
     flexDirection: 'row',
@@ -430,17 +434,17 @@ const styles = StyleSheet.create({
   rounds: { color: colors.gold, fontSize: 13, marginTop: space(1) },
   progressTrack: { height: 6, backgroundColor: colors.surface, borderRadius: 3, overflow: 'hidden', marginHorizontal: space(8) },
   progressFill: { height: 6, backgroundColor: colors.gold },
-  actions: { flexDirection: 'row', justifyContent: 'center', gap: space(4) },
+  actions: { flexDirection: 'row', justifyContent: 'center', gap: space(2) },
   actionBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space(2),
+    gap: space(1.5),
     paddingVertical: space(3),
-    paddingHorizontal: space(5),
+    paddingHorizontal: space(4),
     backgroundColor: colors.surface,
     borderRadius: radius.full,
   },
-  actionText: { color: colors.text, fontSize: 15 },
+  actionText: { color: colors.text, fontSize: 15, flexShrink: 1 },
   optionCard: { backgroundColor: colors.surface, borderRadius: radius.md, padding: space(4), gap: space(3) },
   optionRow: { flexDirection: 'row', alignItems: 'center', gap: space(3) },
   optionTitle: { color: colors.text, fontSize: 16 },
@@ -449,18 +453,6 @@ const styles = StyleSheet.create({
   step: { color: colors.textMuted, fontSize: 14 },
   stepActive: { color: colors.gold, fontWeight: '700' },
   stepDone: { color: colors.halal },
-  focusBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: space(3),
-    backgroundColor: colors.gold,
-    borderRadius: radius.lg,
-    paddingVertical: space(3),
-    paddingHorizontal: space(4),
-  },
-  focusBtnText: { color: colors.bg, fontSize: 16, fontWeight: '800' },
-  focusBtnNote: { color: colors.bg, fontSize: 12, opacity: 0.85 },
   focusScreen: { flex: 1, backgroundColor: colors.bg },
   focusInner: { flex: 1, justifyContent: 'space-between', padding: space(6) },
   focusCount: { color: colors.text, fontSize: 120, fontWeight: '800', lineHeight: 130 },
