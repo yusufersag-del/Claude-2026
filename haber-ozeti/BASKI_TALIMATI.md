@@ -38,13 +38,13 @@ Veritabanı belgeleri (artifact db):
 - **Türkiye için:** Reuters, AFP, Bloomberg, BBC Türkçe, DW Türkçe, Euronews Türkçe, VOA Türkçe, Independent Türkçe ve bağımsız yerli medya (T24, Medyascope, Diken, BirGün, Cumhuriyet, Sözcü, Karar, Oksijen, bianet, Halk TV). Kıbrıs için Kıbrıs Postası, Yenidüzen, Havadis, Kıbrıs Objektif, Cyprus Mail.
 - İkinci el, küçük ya da tanınmayan sitelerden kaçın; aynı olguyu mümkünse iki bağımsız kaynakla doğrula.
 - Takip edilen hikâyelerde yeni gelişme var mı ayrıca ara.
-- **Dil kuralı:** Türkiye haberleri yalnızca Türkçe yazılır, bilgilenme amaçlıdır (İngilizce alanları YOK). Dünya haberleri İngilizce öğrenme içeriği taşır; kaynak İngilizce dışında bir dildeyse (Almanca, Fransızca, Arapça vb.) İngilizceye çevir. Dünya haberlerinde kısa Türkçe açıklama (`tr`) da bulunur.
+- **Dil kuralı:** Türkiye haberleri yalnızca Türkçe yazılır, bilgilenme amaçlıdır (İngilizce alanları YOK). Dünya haberleri İngilizce öğrenme içeriği taşır; kaynak İngilizce dışında bir dildeyse (Almanca, Fransızca, Arapça vb.) İngilizceye çevir. Dünya haberlerinde Türkçe açıklama (`tr`) YOK.
 - Magazin ve paparazzi haberi yok. Doğrulanmamış iddiaları "iddia" diye yaz.
 
 ## 4. Seç
 - **Öncelik Dünya.** Amaç önce dünyayı takip etmek, sonra biraz Türkiye. İngilizce öğrenmek ek fayda, asıl amaç değil.
 - Sayı katı değil, dolgu haber koyma. Dünya: genelde 8–12, büyük günde daha fazla. Türkiye: yalnızca gerçekten önemli olanlar, genelde 3–5 (sakin günde 1–2 da olabilir).
-- Dünya haberlerinde Türkçe açıklama (`tr`) konuyu anlamaya yetmeli: ne oldu, arka plan, neden önemli, sırada ne var.
+- Dünya haberlerinde İngilizce okuma metni (`en`, 5–7 cümle) konuyu tek başına anlatmalı: ne oldu, arka plan, neden önemli, sırada ne var.
 - Sıralama: önce `mustSee`, sonra takip edilen hikâyelerin gelişmeleri, sonra puanlara göre ilgi çeken konular, sonra genel önem.
 - **Önemli kuralı:** Çok büyük bir gelişme (savaş/barış, büyük felaket, ülkede maaş/faiz/vergi gibi herkesi etkileyen karar, piyasalarda sert hareket, seçim sonucu) okurun ilgilenmediği bir konuda olsa bile göster. `mustSee: true` yap ve `mustSeeWhy` alanına neden önemli olduğunu tek cümleyle yaz.
 - Önceki baskıda verilen bir haberi yeni gelişme yoksa tekrar etme. Gelişme varsa yeni bir id ile, "son durum" olarak ver.
@@ -66,9 +66,9 @@ ITEM = {
   "mustSee": true|false, "mustSeeWhy": "…" (yalnızca mustSee ise),
   "title": "Türkçe başlık",
   "titleEn": "English headline" (yalnızca dünya),
-  "tr": "3–6 cümle Türkçe açıklama: ne oldu, arka planı, neden önemli. Sade, yorumsuz.",
+  "tr": "YALNIZCA Türkiye haberlerinde: 3–6 cümle Türkçe açıklama (ne oldu, arka planı, neden önemli). Sade, yorumsuz. Dünya haberlerinde bu alanı koyma.",
   (Aşağıdaki en/speak/vocab/videos alanları YALNIZCA dünya haberlerinde; Türkiye haberlerinde bu alanları koyma.)
-  "en": ["OKUMA metni: 4–6 cümle, CLB 8 (B2–C1) düzeyi; gerçek haber dili, bağlaçlar, deyimler, phrasal verb'ler olabilir"],
+  "en": ["OKUMA metni: 5–7 cümle, konuyu tek başına anlatır, CLB 8 (B2–C1) düzeyi; gerçek haber dili, bağlaçlar, deyimler, phrasal verb'ler olabilir"],
   "speak": ["SHADOWING cümleleri: 3–4 cümle, CLB 6–7 (B1+) düzeyi, 8–15 kelime, konuşmada kullanılabilir doğal kalıplar (I think…, The main reason is…, It looks like…). Haberi kendi ağzından anlatır gibi"],
   "vocab": [["english", "türkçe"], 4–6 adet; okuma metnindeki zor kelime ve kalıplar],
   "image": {"src": "img/<id>.jpg", "alt": "…", "credit": "…", "page": "https://…"} (isteğe bağlı, aşağıya bak),

@@ -140,7 +140,7 @@ details.how li{margin:4px 0}
       <li>Her haberin altındaki düğmelerle puan ver: <b>İlgilenmiyorum</b>, <b>İlginç</b>, <b>Takip et</b>. Sonraki baskılar bu puanlara göre seçilir. Takip ettiğin konuların yeni gelişmeleri öne çıkar, ilgilenmediğin türden haberler azalır.</li>
       <li><b>Önemli</b> etiketli haberler puanlarından bağımsız olarak her zaman gösterilir. Bunlar herkesin bilmesi gereken büyük gelişmelerdir.</li>
       <li>Ana bölüm <b>Dünya</b>: dünyada en önemli gelişmeler, ne olduğu ve neden önemli olduğu. <b>Türkiye</b> ikinci planda, yalnızca gerçekten önemli birkaç gelişme.</li>
-      <li><b>Türkiye</b> haberleri yalnızca Türkçe, bilgilenme amaçlıdır. <b>Dünya</b> haberlerinde İngilizce okuma metni (CLB 8) vardır; başka dillerdeki kaynaklar İngilizceye çevrilir. Cümlelere dokununca sesli okunur.</li>
+      <li><b>Türkiye</b> haberleri yalnızca Türkçe, bilgilenme amaçlıdır. <b>Dünya</b> haberleri İngilizcedir (CLB 8 okuma metni, Türkçe açıklama yok); başka dillerdeki kaynaklar İngilizceye çevrilir. Cümlelere dokununca sesli okunur.</li>
       <li>Kaynaklar: büyük uluslararası ajans ve yayın kuruluşları ile bağımsız Türk medyası. Türkiye'de hükümete resmi ya da gayriresmi bağlı yayın organları kullanılmaz. Her haberin kaynağı başlığın altında yazar.</li>
       <li><b>Shadowing</b> cümleleri daha kısa ve konuşma seviyene (CLB 6–7) göredir: dinle, hemen ardından aynı ritimle tekrar et. <b>Söyle</b> ile telaffuzunu kontrol et.</li>
       <li><b>Kelimeler</b> sekmesinde her gün günlük hayatta çok kullanılan 2 yeni ifade gelir ve kartlarına eklenir. Haberlerdeki kelime kutusundan <b>+</b> ile kendin de kart ekleyebilirsin. Tekrar aralıklıdır: bildiğin kart daha seyrek (1, 3, 7, 14, 30, 60 gün), bilmediğin hemen tekrar gelir.</li>
@@ -209,7 +209,7 @@ function card(it){
     <h2>${esc(it.title)}</h2>
     ${it.titleEn?`<p class="en-t">${esc(it.titleEn)}</p>`:''}
     ${src?`<p class="src">Kaynak: ${src}</p>`:''}
-    <p class="tr">${esc(it.tr)}</p>
+    ${it.tr?`<p class="tr">${esc(it.tr)}</p>`:''}
     ${sents?`<div class="panel">
       <div class="ph"><b>English · oku, dokun, dinle</b>
         <span style="display:flex;gap:6px"><button class="btn sm" data-all="${esc(it.id)}">${ICON.play}Tümünü dinle</button>

@@ -6,7 +6,7 @@
     "generatedAt": "2026-12-07T00:03:32+03:00"
   },
   "level": "İngilizce (Dünya): okuma/dinleme CLB 8 · konuşma CLB 6",
-  "note": "Hükümete bağlı kaynaklar çıkarıldı, haberler bağımsız kaynaklarla yeniden doğrulandı. Türkiye haberleri yalnızca Türkçe; İngilizce pratik Dünya bölümünde.",
+  "note": "Hükümete bağlı kaynaklar çıkarıldı. Türkiye haberleri yalnızca Türkçe; Dünya haberleri yalnızca İngilizce.",
   "tr": [
     {
       "id": "2026-12-07-tr-kktc-secim",
@@ -160,7 +160,6 @@
       "mustSeeWhy": "Petrol fiyatı, akaryakıt ve enflasyon doğrudan bu krize bağlı",
       "title": "Son durum: Hürmüz'de yeni tanker iddiası, Arakçi Doha'da Suudi mevkidaşıyla görüştü",
       "titleEn": "Update: Iran claims more tankers hit, as Araghchi meets Saudi counterpart in Doha",
-      "tr": "İran Devrim Muhafızları 5–6 Aralık'ta Hürmüz Boğazı'nda beş tankerin daha yandığını açıkladı; bağımsız kaynaklar iddia edilenden daha az olayı doğruluyor. Boğaz ticari gemilere fiilen kapalı, geçişler büyük ölçüde ABD donanması korumasıyla yapılıyor. Aynı günlerde Husilerin üstlendiği bir saldırıda Riyad'da bir gökdelen vuruldu. İran Dışişleri Bakanı Arakçi Doha Forumu'nda Suudi Dışişleri Bakanı Faysal bin Ferhan ile görüştü ve ABD merkezli bölgesel güvenlik düzeninin çöktüğünü, Körfez ülkelerinin yeni bir güvenlik çerçevesi kurması gerektiğini söyledi. Görüşmeden somut bir sonuç açıklanmadı.",
       "en": [
         "Iran's Revolutionary Guards claimed on Saturday that five more tankers had caught fire in the Strait of Hormuz, although independent sources have confirmed far fewer incidents.",
         "The waterway remains effectively closed to most commercial shipping, with the bulk of traffic moving only under US naval escort.",
@@ -235,7 +234,6 @@
       "mustSee": false,
       "title": "Son durum: Zelenski Londra'da, hava savunması ve 'önemli kararlar' gündemde",
       "titleEn": "Update: Zelensky in London for talks on air defence",
-      "tr": "Ukrayna Devlet Başkanı Zelenski 6 Aralık'ta habersiz biçimde İngiltere'ye geldi; bugün Başbakan Andy Burnham ile görüşecek ve Kırım Platformu'nun Londra'daki zirvesine katılacak. Zelenski, Rus balistik füzelerine karşı hava savunmasını konuştuklarını ve 'çok önemli ortak kararlar' hazırladıklarını söyledi; ayrıntı yok. Barış görüşmeleri için hâlâ tarih belirlenmedi, Rusya Avrupa'nın masada olmasına karşı çıkıyor.",
       "en": [
         "Ukraine's President Volodymyr Zelensky arrived in Britain on Sunday on an unannounced visit and is due to meet Prime Minister Andy Burnham in London.",
         "He is also expected to attend a Crimea Platform summit, where Western partners discuss Russia's occupation of the peninsula.",
@@ -301,7 +299,6 @@
       "mustSee": false,
       "title": "Çin'de otoyol tünelinde yangın: 26 ölü",
       "titleEn": "Tunnel fire in China kills 26 people",
-      "tr": "Çin'in Fujian eyaletinde bir otoyol tünelinde 4 Aralık gecesi bir kamyon alev aldı. Devlet televizyonuna göre en az 26 kişi öldü; ölenlerin çoğu kamyonun arkasındaki yaklaşık 40 yolculu otobüsteydi. İlk incelemeye göre önce kamyonun lastikleri tutuştu, ateş plastik yüke sıçradı. Sürücüler dahil beş kişi gözaltına alındı. Bu, dünyada son yılların en ölümcül tünel yangını; soruşturmayı doğrudan Devlet Konseyi yürütecek.",
       "en": [
         "At least twenty-six people were killed when a lorry caught fire inside a motorway tunnel in China's eastern Fujian province.",
         "State television said most of the victims were travelling on a bus carrying about forty passengers that was stuck behind the burning truck.",
@@ -367,7 +364,6 @@
       "mustSee": false,
       "title": "Son durum: Pakistan'da maden baskını bitti, 9 ölü",
       "titleEn": "Update: Pakistan mine siege ends with nine dead",
-      "tr": "Belucistan'daki Reko Diq bakır-altın madenine yapılan saldırı, güvenlik güçlerinin operasyonuyla 5 Aralık gecesi sona erdi. Hükümete göre biri Avustralyalı, ikisi Güney Afrikalı üç yabancı, beş Pakistanlı ve bir asker öldü; yedi saldırganın hepsi öldürüldü. Binden fazla çalışan tahliye edildi. Saldırıyı ayrılıkçı Belucistan Kurtuluş Cephesi üstlendi. Pakistan Hindistan'ı suçladı, Hindistan reddetti. Kanadalı Barrick şirketi madendeki tüm çalışmaları durdurdu.",
       "en": [
         "The siege at the Reko Diq copper and gold mine in Pakistan's Balochistan province ended overnight after a security operation, officials said.",
         "Nine people were killed, among them three foreign workers, five Pakistanis and one soldier, while all seven attackers were shot dead.",
@@ -433,7 +429,6 @@
       "mustSee": false,
       "title": "Golan sınırında çatışma: İsrail tampon bölgeye yaklaşan silahlılara ateş açtı",
       "titleEn": "Israel fires on gunmen near buffer zone in southern Syria",
-      "tr": "İsrail ordusu, güney Suriye'de kontrol ettiği güvenlik bölgesine yaklaşan altı silahlıya helikopter ve tanklarla ateş açtı. İsrail grubun Golan'a büyük bir saldırı hazırlığında olduğunu söylüyor; İsrail kanalı 12 altı kişinin öldüğünü bildirdi, ordu bu sayıyı doğrulamadı. Savunma Bakanı Katz 'güvenlik bölgelerinden çekilmeyeceğiz' dedi. Suriye resmi ajansı SANA silahlı bir grubun bölgeye 'sızmaya çalıştığını' yazdı. Olay, İsrail ile yeni Suriye yönetimi arasındaki gerginliği artırıyor.",
       "en": [
         "Israeli forces opened fire with helicopters and tanks on a group of six armed men approaching the security zone Israel controls in southern Syria.",
         "The army said the group had been preparing a major attack on the Golan Heights, and Israel's Channel 12 reported that all six were killed, though the military has not confirmed the toll.",
@@ -499,7 +494,6 @@
       "mustSee": false,
       "title": "Trump'ın eski danışmanı Bolton'a 6 ay hapis",
       "titleEn": "Former US security adviser Bolton gets six months in prison",
-      "tr": "Trump'ın eski Ulusal Güvenlik Danışmanı John Bolton, gizli belgeleri usulsüz saklamaktan 6 ay hapis cezası aldı. Bolton Haziran'da suçu kabul etmişti; savcılık 5 yıl istemişti. Hakim, yaşı ve kamu hizmetini dikkate alarak daha hafif ceza verdiğini ama denetimli serbestliğin yetersiz olacağını söyledi. Bolton, Trump'ın sert eleştirmenlerinden biri olduğu için dava siyasi açıdan da tartışılıyor.",
       "en": [
         "John Bolton, who served as Donald Trump's national security adviser, has been sentenced to six months in prison for mishandling classified documents.",
         "Bolton pleaded guilty in June, and prosecutors had sought a five-year term.",

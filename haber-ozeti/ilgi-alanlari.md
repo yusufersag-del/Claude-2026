@@ -10,6 +10,11 @@ Asıl kopya artifact veritabanında (`meta/profil`). Her baskıda Claude okur ve
 - Görsel ve İngilizce video bağlantıları istiyor (dinleme pratiği).
 - Amaç: öncelikle dünyayı takip etmek, ikinci planda biraz Türkiye; İngilizce pratiği ek fayda. Dünya ana bölüm, Türkiye kısa.
 
+## Kaynak ve dil tercihleri (kalıcı)
+- Türkiye'de hükümete resmi ya da gayriresmi bağlı yayın organları ASLA kullanılmaz.
+- En önemli uluslararası kanallar ve bağımsız medya öncelikli; kaynak her haberde küçük not olarak gösterilir.
+- Türkiye haberleri yalnızca Türkçe (bilgilenme). Dünya haberleri yalnızca İngilizce, Türkçe açıklama YOK; başka dillerdeki kaynaklar İngilizceye çevrilir.
+
 ## İstenmeyenler (kalıcı)
 - Magazin, ünlü hayatları, paparazzi, sansasyonel üçüncü sayfa haberleri.
 - Önemi olmayan yerel kaza ve asayiş haberleri.
