@@ -6,7 +6,7 @@ export type Lang = 'tr' | 'de' | 'en';
 
 const tr = {
   locale: 'tr-TR',
-  tabs: { times: 'Vakitler', dhikr: 'Zikirmatik', halal: 'Helal', settings: 'Ayarlar' },
+  tabs: { times: 'Vakitler', dhikr: 'Zikirmatik', halal: 'Helal Sorgu', settings: 'Ayarlar' },
   prayers: {
     fajr: 'İmsak',
     sunrise: 'Güneş',
@@ -347,7 +347,7 @@ export type Dict = typeof tr;
 
 const de: Dict = {
   locale: 'de-DE',
-  tabs: { times: 'Gebetszeiten', dhikr: 'Dhikr', halal: 'Halal', settings: 'Einstellungen' },
+  tabs: { times: 'Gebetszeiten', dhikr: 'Dhikr', halal: 'Halal-Check', settings: 'Einstellungen' },
   prayers: {
     fajr: 'Fadschr',
     sunrise: 'Sonnenaufgang',
@@ -686,7 +686,7 @@ const de: Dict = {
 
 const en: Dict = {
   locale: 'en-US',
-  tabs: { times: 'Prayer times', dhikr: 'Dhikr', halal: 'Halal', settings: 'Settings' },
+  tabs: { times: 'Prayer times', dhikr: 'Dhikr', halal: 'Halal Check', settings: 'Settings' },
   prayers: {
     fajr: 'Fajr',
     sunrise: 'Sunrise',
