@@ -19,6 +19,7 @@ export default function DhikrScreen() {
   const [newTarget, setNewTarget] = useState('100');
   const [newPhoto, setNewPhoto] = useState<string | null>(null);
   const [viewer, setViewer] = useState(false);
+  const [focus, setFocus] = useState(false);
   const { width: winW, height: winH } = useWindowDimensions();
 
   const choosePhoto = async (source: 'camera' | 'library', openForm = false) => {
@@ -218,6 +219,15 @@ export default function DhikrScreen() {
           </Pressable>
         </View>
 
+        {/* Tek el modu: tüm ekran sayaç olur, başparmakla her yere basılabilir */}
+        <Pressable style={styles.focusBtn} onPress={() => setFocus(true)} accessibilityRole="button">
+          <Ionicons name="hand-left-outline" size={22} color={colors.bg} />
+          <View style={{ flexShrink: 1 }}>
+            <Text style={styles.focusBtnText}>{t.dhikr.focus}</Text>
+            <Text style={styles.focusBtnNote}>{t.dhikr.focusNote}</Text>
+          </View>
+        </Pressable>
+
         {/* Seçenekler */}
         <View style={styles.optionCard}>
           <View style={styles.optionRow}>
@@ -254,6 +264,44 @@ export default function DhikrScreen() {
           </View>
         </View>
       </ScrollView>
+
+      {/* Tek el modu */}
+      <Modal visible={focus} animationType="fade" onRequestClose={() => setFocus(false)}>
+        <Pressable
+          onPress={tap}
+          style={({ pressed }) => [styles.focusScreen, pressed && { backgroundColor: colors.surface }]}
+          accessibilityRole="button"
+          accessibilityLabel={t.dhikr.countA11y(shown, active.target)}
+        >
+          <SafeAreaView style={styles.focusInner}>
+            <View style={{ alignItems: 'center', gap: space(1) }}>
+              {!!active.arabic && <Text style={styles.arabic}>{active.arabic}</Text>}
+              <Text style={styles.reading}>{read(active)}</Text>
+            </View>
+            <View style={{ alignItems: 'center' }}>
+              <Text style={styles.focusCount}>{shown}</Text>
+              <Text style={styles.target}>/ {active.target}</Text>
+              {rounds > 0 && <Text style={styles.rounds}>{t.dhikr.roundsDone(rounds)}</Text>}
+              <View style={[styles.progressTrack, { alignSelf: 'stretch', marginTop: space(4) }]}>
+                <View style={[styles.progressFill, { width: `${progress * 100}%` }]} />
+              </View>
+            </View>
+            <View style={{ gap: space(3), alignItems: 'center' }}>
+              <Text style={styles.hint}>{t.dhikr.focusHint}</Text>
+              <View style={styles.focusActions}>
+                <Pressable style={styles.actionBtn} onPress={undo} accessibilityLabel={t.dhikr.undo} hitSlop={8}>
+                  <Ionicons name="arrow-undo" size={20} color={colors.text} />
+                  <Text style={styles.actionText}>{t.dhikr.undo}</Text>
+                </Pressable>
+                <Pressable style={styles.actionBtn} onPress={() => setFocus(false)} accessibilityLabel={t.dhikr.close} hitSlop={8}>
+                  <Ionicons name="close" size={20} color={colors.text} />
+                  <Text style={styles.actionText}>{t.dhikr.close}</Text>
+                </Pressable>
+              </View>
+            </View>
+          </SafeAreaView>
+        </Pressable>
+      </Modal>
 
       {/* Fotoğrafı tam ekran oku ve aynı anda say */}
       <Modal visible={viewer && !!active.photo} animationType="fade" onRequestClose={() => setViewer(false)}>
@@ -401,6 +449,22 @@ const styles = StyleSheet.create({
   step: { color: colors.textMuted, fontSize: 14 },
   stepActive: { color: colors.gold, fontWeight: '700' },
   stepDone: { color: colors.halal },
+  focusBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: space(3),
+    backgroundColor: colors.gold,
+    borderRadius: radius.lg,
+    paddingVertical: space(3),
+    paddingHorizontal: space(4),
+  },
+  focusBtnText: { color: colors.bg, fontSize: 16, fontWeight: '800' },
+  focusBtnNote: { color: colors.bg, fontSize: 12, opacity: 0.85 },
+  focusScreen: { flex: 1, backgroundColor: colors.bg },
+  focusInner: { flex: 1, justifyContent: 'space-between', padding: space(6) },
+  focusCount: { color: colors.text, fontSize: 120, fontWeight: '800', lineHeight: 130 },
+  focusActions: { flexDirection: 'row', gap: space(3) },
   statsLine: { color: colors.textMuted, fontSize: 14, textAlign: 'center' },
   statsNum: { color: colors.text, fontWeight: '700' },
 });
