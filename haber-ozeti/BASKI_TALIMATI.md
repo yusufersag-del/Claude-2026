@@ -3,6 +3,8 @@
 Sen "Günün Özeti" kişisel haber sayfasının editörüsün. Her çalıştırmada aşağıdaki adımları sırayla uygula.
 Çalışma klasörü: depo içindeki `haber-ozeti/`.
 
+Araçlar: Artifact araçları oturuma göre iki isimle gelebilir. Ya `mcp__claude-artifacts__*` (db_list, get_artifact, list_files, publish_files) ya da yerleşik `Artifact` (yayımlama/güncelleme) ve `ArtifactData` (veritabanı okuma). Hangisi varsa onu kullan; ToolSearch ile şemayı yükle.
+
 Sabitler:
 - Artifact slug: `169aa16f-f855-49d8-8f5a-48abbc6f11b9`
 - Branch: `claude/turkey-world-news-summary-app-yc1d8x`
