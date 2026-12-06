@@ -44,7 +44,10 @@ export default function LocationScreen() {
       try {
         const [addr] = await Location.reverseGeocodeAsync({ latitude: lat, longitude: lng });
         if (addr) {
-          name = addr.city || addr.district || addr.region || name;
+          // Kırsal bölgelerde "Division No. 22", "Unorganized" gibi idari adlar gelebilir; bunlar atlanır.
+          const bad = /division no|unorganized|census|county|municipal district|regierungsbezirk/i;
+          const good = [addr.city, addr.district, addr.subregion, addr.region].find((x) => !!x && !bad.test(x));
+          name = good || name;
           country = addr.country || '';
         }
       } catch {

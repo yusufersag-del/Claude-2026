@@ -1,13 +1,14 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { Tabs } from 'expo-router';
 import { useT } from '@/lib/i18n';
 import { colors } from '@/lib/theme';
 
-type IconName = keyof typeof Ionicons.glyphMap;
+type IconName = keyof typeof MaterialCommunityIcons.glyphMap;
 
-function icon(name: IconName) {
-  function TabIcon({ color, size }: { color: unknown; size: number }) {
-    return <Ionicons name={name} color={color as string} size={size} />;
+// Seçili sekmede dolu, diğerlerinde çizgi ikon.
+function icon(outline: IconName, filled: IconName = outline) {
+  function TabIcon({ color, size, focused }: { color: unknown; size: number; focused: boolean }) {
+    return <MaterialCommunityIcons name={focused ? filled : outline} color={color as string} size={size + 2} />;
   }
   return TabIcon;
 }
@@ -24,10 +25,10 @@ export default function TabLayout() {
         sceneStyle: { backgroundColor: colors.bg },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: t.tabs.times, tabBarIcon: icon('time-outline') }} />
-      <Tabs.Screen name="zikir" options={{ title: t.tabs.dhikr, tabBarIcon: icon('ellipse-outline') }} />
-      <Tabs.Screen name="helal" options={{ title: t.tabs.halal, tabBarIcon: icon('scan-outline') }} />
-      <Tabs.Screen name="ayarlar" options={{ title: t.tabs.settings, tabBarIcon: icon('settings-outline') }} />
+      <Tabs.Screen name="index" options={{ title: t.tabs.times, tabBarIcon: icon('mosque-outline', 'mosque') }} />
+      <Tabs.Screen name="zikir" options={{ title: t.tabs.dhikr, tabBarIcon: icon('hands-pray') }} />
+      <Tabs.Screen name="helal" options={{ title: t.tabs.halal, tabBarIcon: icon('food-halal') }} />
+      <Tabs.Screen name="ayarlar" options={{ title: t.tabs.settings, tabBarIcon: icon('cog-outline', 'cog') }} />
     </Tabs>
   );
 }
