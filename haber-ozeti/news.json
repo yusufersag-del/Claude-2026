@@ -1,592 +1,531 @@
 {
-  "edition": {
-    "date": "2026-12-07",
-    "slot": "sabah",
-    "label": "7 Aralık 2026 Pazartesi · Sabah baskısı",
-    "generatedAt": "2026-12-07T00:03:32+03:00"
+ "edition": {
+  "date": "2026-12-07",
+  "slot": "sabah",
+  "label": "7 Aralık 2026 Pazartesi · Sabah baskısı",
+  "generatedAt": "2026-12-07T07:50:57+03:00"
+ },
+ "level": "Okuma/dinleme CLB 8 · Konuşma/yazma CLB 6",
+ "note": "Hürmüz haberine 'Takip et' verdiğin için Orta Doğu/enerji gelişmeleri üst sırada; gece baskısından sonra yeni gelişme olmayan haberler tekrarlanmadı, Nvidia kaynaklı sert piyasa düşüşü 'Önemli' olarak eklendi.",
+ "daily": [
+  {
+   "id": "2026-12-07-running-late",
+   "phrase": "I'm running late",
+   "type": "Kalıp",
+   "meaning": "Geç kalıyorum / biraz gecikeceğim",
+   "note": "Randevuya, işe ya da buluşmaya geç kalacağını haber verirken kullanılır; mesajda çok yaygın. Samimi ve iş ortamında rahatça söylenir.",
+   "ex": [
+    [
+     "Sorry, I'm running about ten minutes late.",
+     "Kusura bakma, on dakika kadar gecikeceğim."
+    ],
+    [
+     "Go ahead and order, I'm running late.",
+     "Siz sipariş verin, ben geç kalıyorum."
+    ]
+   ]
   },
-  "level": "İngilizce (Dünya): okuma/dinleme CLB 8 · konuşma CLB 6",
-  "note": "Hükümete bağlı kaynaklar çıkarıldı. Türkiye haberleri yalnızca Türkçe; Dünya haberleri yalnızca İngilizce.",
-  "tr": [
+  {
+   "id": "2026-12-07-heads-up",
+   "phrase": "give (someone) a heads-up",
+   "type": "Deyim",
+   "meaning": "(birine) önceden haber vermek, uyarmak",
+   "note": "Bir şey olmadan önce kısa bir bilgi/uyarı vermek. İş yerinde ve arkadaşlar arasında çok sık; 'Just a heads-up…' diye cümleye de başlanır.",
+   "ex": [
+    [
+     "Can you give me a heads-up before you come over?",
+     "Gelmeden önce bana haber verir misin?"
+    ],
+    [
+     "Just a heads-up, the meeting moved to 3.",
+     "Bilgin olsun, toplantı saat 3'e alındı."
+    ]
+   ]
+  }
+ ],
+ "tr": [
+  {
+   "id": "2026-12-07-tr-kktc-son",
+   "topic": "Kıbrıs · Seçim",
+   "importance": 2,
+   "mustSee": false,
+   "title": "Son durum: KKTC'de sandıkların tamamı açıldı, CTP 25 sandalyede kaldı",
+   "tr": "Kuzey Kıbrıs'ta 6 Aralık seçiminde sandıkların tamamı açıldı. Resmi olmayan sonuçlara göre CTP %40,18 oy ve 25 milletvekiliyle birinci parti oldu; tek başına hükümet için gereken 26 sandalyenin bir gerisinde kaldı. UBP %31,58 ile 18, TDP ve YDP 3'er, DP 1 sandalye aldı. Halkın Partisi %5,05 ile barajı aşsa da sandalye kazanamadı; katılım %71 civarında. CTP lideri Sıla Usar İncirli hükümeti CTP'nin kuracağını söyledi; CTP ile TDP'nin birlikte 28 sandalyeye ulaşması en çok konuşulan seçenek. Başbakan Ünal Üstel sonucu kabul edip CTP'yi kutladı. Kesin sonuçları YSK açıklayacak.",
+   "image": {
+    "src": "img/2026-12-07-tr-kktc-son.jpg",
+    "alt": "Lefkoşa'da Selimiye Camii yakınında bir kafe",
+    "credit": "Foto: Michal Klajban · CC BY-SA 4.0 · Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_by_Selimiye_Mosque,_North_Nicosia,_Cyprus.jpg"
+   },
+   "sources": [
     {
-      "id": "2026-12-07-tr-kktc-secim",
-      "topic": "Kıbrıs · Seçim",
-      "importance": 3,
-      "mustSee": true,
-      "mustSeeWhy": "Seçim sonucu: KKTC'de hükümet değişiyor, Kıbrıs politikası ve Türkiye ilişkileri etkilenir",
-      "title": "KKTC'de erken seçim: CTP birinci, çoğunluğa bir sandalye uzak",
-      "tr": "Kuzey Kıbrıs'ta 6 Aralık'ta ilk kez genel ve yerel seçimler aynı gün yapıldı. Sandıkların %90'ı açıldığında (resmi olmayan sonuç) muhalefetteki Cumhuriyetçi Türk Partisi (CTP) %40,2 ile birinci, Başbakan Ünal Üstel'in Ulusal Birlik Partisi (UBP) %31,6 ile ikinci, TDP %7,9 ile üçüncü. Sandalye tahmini: CTP 25, UBP 18, TDP 3, YDP 3, DP 1. Yani CTP 50 sandalyelik mecliste tek başına çoğunluğa bir sandalye uzak; CTP-TDP koalisyonu olası görülüyor. Halkın Partisi %4,98 ile barajın hemen altında kaldı. Katılım %62,3. Kesin sonucu YSK açıklayacak.",
-      "sources": [
-        {
-          "name": "Kıbrıs Objektif",
-          "url": "https://www.kibrisobjektif.com/sandiklarin-yuzde-90i-acildibirinci-ctp-ikinci-ubp-ucuncu-siradaki-parti-ise-tdp/"
-        },
-        {
-          "name": "Havadis",
-          "url": "https://www.havadiskibris.com/sandiklarin-yuzde-70i-acildiresmi-olmayan-sonuclara-gore-ctp-oylarin-yuzde-40-21ini-aldi/"
-        },
-        {
-          "name": "Cumhuriyet",
-          "url": "https://www.cumhuriyet.com.tr/siyaset/kktc-de-ilk-sonuclar-ctp-yi-gosteriyor-407-milletvekili-adayi-yaristi-2562548"
-        },
-        {
-          "name": "Bold Medya",
-          "url": "https://boldmedya.com/2026/12/06/kktcde-secim-muhalefetteki-ctp-yuzde-4022-oyla-ilk-sirada/"
-        }
-      ],
-      "image": {
-        "src": "img/2026-12-07-tr-kktc-secim.jpg",
-        "alt": "Haydarpasha Mosque, Nicosia, Cyprus",
-        "credit": "Foto: Michal Klajban · CC BY-SA 4.0 · Wikimedia Commons",
-        "page": "https://commons.wikimedia.org/wiki/File:Haydarpasha_Mosque,_Nicosia,_Cyprus_07.jpg"
-      }
+     "name": "Kıbrıs Objektif",
+     "url": "https://www.kibrisobjektif.com/sandiklarin-tamami-acildiresmi-olmayan-sonuclara-gore-secimin-galibi-ctp/"
     },
     {
-      "id": "2026-12-07-tr-faiz-haftasi",
-      "topic": "Ekonomi · Faiz",
-      "importance": 3,
-      "mustSee": true,
-      "mustSeeWhy": "Kredi, mevduat ve kur için haftanın en önemli kararı; herkesi etkiler",
-      "title": "Yılın son faiz kararı perşembe: piyasa %36'da sabit kalmasını bekliyor",
-      "tr": "Merkez Bankası yılın son faiz kararını 10 Aralık Perşembe açıklayacak. Politika faizi şu an %36; Ekim'de %37'den indirilmişti. O dönemde Aralık'ta bir 100 baz puanlık indirim daha bekleniyordu. Bloomberg'in aktardığına göre döviz rezervlerinin sert düşmesi ve Kasım'da enflasyonun yeniden %30'un üzerine çıkmasıyla piyasalar indirim beklentisini neredeyse tamamen geri çekti; ağırlıklı beklenti faizin sabit kalması. Aynı hafta ABD Merkez Bankası (Fed) da faiz kararını verecek.",
-      "sources": [
-        {
-          "name": "Bloomberg",
-          "url": "https://www.bloomberg.com/news/articles/2026-11-26/turkey-s-traders-see-slower-rate-cut-pace-as-reserves-shrink"
-        },
-        {
-          "name": "Investing.com",
-          "url": "https://www.investing.com/news/economy-news/turkeys-central-bank-cuts-key-rate-to-36-from-37-93CH-4967221"
-        }
-      ],
-      "image": {
-        "src": "img/2026-12-07-tr-faiz-haftasi.jpg",
-        "alt": "This photograph is a colourised version of another file uploaded to Commons. Because the process was completed by using artificial intellige",
-        "credit": "Foto: Gargarapalvin · CC BY 4.0 · Wikimedia Commons",
-        "page": "https://commons.wikimedia.org/wiki/File:Atat%C3%BCrk_Boulevard,_the_Central_Bank_of_the_Republic_of_Turkey,_1940s_(16664874708)_(Colourised).jpg"
-      }
-    },
-    {
-      "id": "2026-12-07-tr-kar-tatili",
-      "topic": "Günlük hayat · Hava",
-      "importance": 2,
-      "mustSee": false,
-      "title": "Kar nedeniyle 10'dan fazla ilde okullar tatil, İstanbul'da eğitim sürüyor",
-      "tr": "Sibirya kaynaklı soğuk hava nedeniyle Kocaeli, Düzce ve Erzurum dahil 10'dan fazla ilde 7 Aralık Pazartesi eğitime bir gün ara verildi. İstanbul Valisi Davut Gül okulların açık olacağını, ilerleyen günlerde hava durumuna göre yeniden değerlendirme yapılabileceğini söyledi. Yollarda buzlanma ve sabah saatlerinde ulaşımda aksama bekleniyor. Kendi ilin için valilik duyurularına bak.",
-      "sources": [
-        {
-          "name": "BirGün",
-          "url": "https://www.birgun.net/haber/pes-pese-aciklaniyor-10-dan-fazla-ilde-egitime-kar-engeli-750461"
-        },
-        {
-          "name": "Cumhuriyet",
-          "url": "https://www.cumhuriyet.com.tr/turkiye/beklenen-kar-yagisi-basladi-kararlar-pes-pese-geldi-bazi-illerde-egitime-ara-verildi-2562546"
-        },
-        {
-          "name": "Karar",
-          "url": "https://www.karar.com/guncel-haberler/son-dakika-istanbulda-kar-tatili-karari-belli-oldu-vali-davut-gul-2088454"
-        }
-      ],
-      "image": {
-        "src": "img/2026-12-07-tr-kar-tatili.jpg",
-        "alt": "Snow on a street in Beyoğlu, Istanbul",
-        "credit": "Foto: Jwslubbock · CC BY-SA 4.0 · Wikimedia Commons",
-        "page": "https://commons.wikimedia.org/wiki/File:Istanbul_photos_by_J.Lubbock_2015_475.jpg"
-      }
-    },
-    {
-      "id": "2026-12-07-tr-libya-zirve",
-      "topic": "Dış politika · Libya",
-      "importance": 2,
-      "mustSee": false,
-      "title": "Erdoğan 15 yıl sonra Libya'ya gidiyor: Türkiye-Afrika zirvesi Trablus'ta",
-      "tr": "Cumhurbaşkanı Erdoğan 8–9 Aralık'ta Trablus'ta yapılacak 4. Türkiye-Afrika Ortaklık Zirvesi'ne katılacak. Bu, 2011'den beri ilk Libya ziyareti olacak. Türkiye iç savaşta Trablus hükümetini desteklemişti; son aylarda doğudaki Hafter cephesiyle de ilişkileri düzeltti. Hafter 25 Kasım'da Ankara'ya gelmiş, doğu Libya meclisi 2019 deniz yetki alanları anlaşmasını onaylamıştı. Erdoğan'ın iki tarafı bir araya getirip getirmeyeceği belli değil.",
-      "sources": [
-        {
-          "name": "Reuters (Yahoo)",
-          "url": "https://www.yahoo.com/news/world/articles/erdogan-visit-libya-first-time-075124375.html"
-        },
-        {
-          "name": "Euronews",
-          "url": "https://www.euronews.com/2026/11/25/haftar-visits-ankara-as-erdogan-prepares-first-libya-trip-in-15-years"
-        },
-        {
-          "name": "T24",
-          "url": "https://t24.com.tr/dunya/libya-ordusu-komutani-halife-hafterin-turkiye-ziyareti-neden-onemli,1360984"
-        }
-      ],
-      "image": {
-        "src": "img/2026-12-07-tr-libya-zirve.jpg",
-        "alt": "Marcus Aurelius Arch in Tripoli, Libya, built in 163 CE.",
-        "credit": "Foto: Daniel and Kate Pett · CC BY 2.0 · Wikimedia Commons",
-        "page": "https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_Arch_Tripoli_Libya.jpg"
-      }
-    },
-    {
-      "id": "2026-12-07-tr-izleme-komisyonu",
-      "topic": "Siyaset · Çözüm süreci",
-      "importance": 2,
-      "mustSee": false,
-      "title": "Son durum: 'Terörsüz Türkiye' İzleme Komisyonu çalışmaya başladı",
-      "tr": "PKK'nın silah bırakma sürecini izlemek için kurulan meclis komisyonu 4 Aralık'ta TBMM Başkanı Numan Kurtulmuş başkanlığında ilk toplantısını yaptı. 19 üyeli komisyona İYİ Parti ve YENİ Parti üye vermediği için toplantı 15 milletvekiliyle yapıldı. Çalışma usulleri oy birliğiyle kabul edildi; kararlar katılanların salt çoğunluğuyla alınacak. Kurtulmuş iki partiye 'makul sürede yanıt' çağrısı yaptı, katılmazlarsa mevcut üyelerle devam edeceklerini söyledi. YENİ Parti 'iktidara meşruiyet kazandırmayacağız' dedi. MGK'nın vereceği karar hâlâ bekleniyor.",
-      "sources": [
-        {
-          "name": "Medyascope",
-          "url": "https://medyascope.tv/2026/12/04/izleme-komisyonu-ilk-kez-toplandi/"
-        },
-        {
-          "name": "BirGün",
-          "url": "https://www.birgun.net/haber/izleme-komisyonu-ilk-kez-toplandi-usul-ve-esaslar-belirlendi-yeni-parti-ve-iyi-partiye-cagri-yapildi-750108"
-        },
-        {
-          "name": "Cumhuriyet",
-          "url": "https://www.cumhuriyet.com.tr/turkiye/izleme-komisyonu-ilk-toplantisini-yapti-calisma-usul-ve-esaslari-oy-birligiyle-kabul-edildi-2562047"
-        }
-      ],
-      "image": {
-        "src": "img/2026-12-07-tr-izleme-komisyonu.jpg",
-        "alt": "Grande assemblée nationale de Turquie",
-        "credit": "Foto: Clemens Holzmeister (1893-1983) Makril · CC BY-SA 3.0 · Wikimedia Commons",
-        "page": "https://commons.wikimedia.org/wiki/File:Building_of_the_Grand_National_Assembly_of_Turkey.jpg"
-      }
+     "name": "BirGün",
+     "url": "https://www.birgun.net/haber/kuzey-kibris-ta-secim-gunu-ilk-sonuclara-gore-ana-muhalefet-ctp-onde-750383"
     }
-  ],
-  "world": [
+   ]
+  },
+  {
+   "id": "2026-12-07-tr-asgari-ucret",
+   "topic": "Ekonomi · Asgari ücret",
+   "importance": 2,
+   "mustSee": false,
+   "title": "2027 asgari ücret görüşmeleri çarşamba başlıyor, gözler Türk-İş'te",
+   "tr": "Asgari Ücret Tespit Komisyonu 2027 için ilk toplantısını 9 Aralık Çarşamba saat 11.00'de yapacak. Komisyon işçi, işveren ve hükümetten 5'er olmak üzere 15 üyeden oluşuyor ve kararlar oy çokluğuyla alınıyor. Aralıkta dört toplantı yapılması, yeni ücretin en geç 31 Aralık'a kadar açıklanıp 1 Ocak 2027'de yürürlüğe girmesi planlanıyor. Geçen yıl görüşmelere katılmayan Türk-İş, katılıp katılmayacağına aynı gün toplanacak Başkanlar Kurulu'nda karar verecek. Kasım'da yeniden %30'un üzerine çıkan enflasyon, zam oranı tartışmasının merkezinde.",
+   "image": {
+    "src": "img/2026-12-07-tr-asgari-ucret.jpg",
+    "alt": "50 Türk lirası banknotun arka yüzü",
+    "credit": "Foto: Türkiye Cumhuriyet Merkez Bankası · Public domain · Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:50_T%C3%BCrk_Liras%C4%B1_reverse.jpg"
+   },
+   "sources": [
     {
-      "id": "2026-12-07-w-hurmuz-diyalog",
-      "topic": "Orta Doğu · Enerji",
-      "importance": 3,
-      "mustSee": true,
-      "mustSeeWhy": "Petrol fiyatı, akaryakıt ve enflasyon doğrudan bu krize bağlı",
-      "title": "Son durum: Hürmüz'de yeni tanker iddiası, Arakçi Doha'da Suudi mevkidaşıyla görüştü",
-      "titleEn": "Update: Iran claims more tankers hit, as Araghchi meets Saudi counterpart in Doha",
-      "en": [
-        "Iran's Revolutionary Guards claimed on Saturday that five more tankers had caught fire in the Strait of Hormuz, although independent sources have confirmed far fewer incidents.",
-        "The waterway remains effectively closed to most commercial shipping, with the bulk of traffic moving only under US naval escort.",
-        "Separately, a skyscraper in the Saudi capital, Riyadh, was hit in an attack claimed by Yemen's Iran-backed Houthis.",
-        "At the Doha Forum, Iranian Foreign Minister Abbas Araghchi met his Saudi counterpart, Prince Faisal bin Farhan, and argued that the US-centred security order in the Gulf had failed.",
-        "He urged regional states to build a new security framework together, but no concrete outcome was announced."
-      ],
-      "vocab": [
-        [
-          "the bulk of",
-          "büyük kısmı"
-        ],
-        [
-          "naval escort",
-          "donanma refakati"
-        ],
-        [
-          "counterpart",
-          "mevkidaş"
-        ],
-        [
-          "security framework",
-          "güvenlik çerçevesi/düzeni"
-        ],
-        [
-          "concrete outcome",
-          "somut sonuç"
-        ],
-        [
-          "claim (an attack)",
-          "(saldırıyı) üstlenmek"
-        ]
-      ],
-      "sources": [
-        {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut"
-        },
-        {
-          "name": "AP (PBS)",
-          "url": "https://www.pbs.org/newshour/world/iran-says-war-with-u-s-remains-volatile-as-leaders-at-doha-forum-voice-frustration"
-        },
-        {
-          "name": "Euronews",
-          "url": "https://www.euronews.com/2026/12/05/war-has-made-iran-stronger-foreign-minister-claims-in-defiant-speech-at-doha-forum"
-        }
-      ],
-      "speak": [
-        "Iran says more tankers caught fire near Hormuz.",
-        "Nobody has confirmed all of these claims.",
-        "Iran's foreign minister met the Saudi minister in Doha.",
-        "He says the Gulf needs a new security plan."
-      ],
-      "videos": [
-        {
-          "title": "YouTube: bu haftanın İngilizce videoları",
-          "url": "https://www.youtube.com/results?search_query=Strait+of+Hormuz+Iran+tanker&sp=EgIIAw%253D%253D",
-          "source": "YouTube · EN"
-        }
-      ],
-      "image": {
-        "src": "img/2026-12-07-w-hurmuz-diyalog.webp",
-        "alt": "Strait of Hormuz topographic map",
-        "credit": "Foto: OpenStreetMap · CC BY 4.0 · Wikimedia Commons",
-        "page": "https://commons.wikimedia.org/wiki/File:Strait_of_Hormuz_OSM.webp"
-      }
+     "name": "Diken",
+     "url": "https://www.diken.com.tr/asgari-ucret-icin-ilk-toplanti-9-aralikta/"
     },
     {
-      "id": "2026-12-07-w-zelenski-londra",
-      "topic": "Avrupa · Ukrayna savaşı",
-      "importance": 2,
-      "mustSee": false,
-      "title": "Son durum: Zelenski Londra'da, hava savunması ve 'önemli kararlar' gündemde",
-      "titleEn": "Update: Zelensky in London for talks on air defence",
-      "en": [
-        "Ukraine's President Volodymyr Zelensky arrived in Britain on Sunday on an unannounced visit and is due to meet Prime Minister Andy Burnham in London.",
-        "He is also expected to attend a Crimea Platform summit, where Western partners discuss Russia's occupation of the peninsula.",
-        "Zelensky said the two sides were working on air defence against Russian ballistic missiles and preparing 'very important joint decisions', without giving details.",
-        "Meanwhile, no date has been set for wider peace talks, as Moscow continues to object to Europe having a seat at the table."
-      ],
-      "vocab": [
-        [
-          "unannounced visit",
-          "habersiz ziyaret"
-        ],
-        [
-          "peninsula",
-          "yarımada"
-        ],
-        [
-          "air defence",
-          "hava savunması"
-        ],
-        [
-          "object to",
-          "…e itiraz etmek"
-        ],
-        [
-          "a seat at the table",
-          "masada yer"
-        ]
-      ],
-      "sources": [
-        {
-          "name": "RTÉ",
-          "url": "https://www.rte.ie/news/world/2026/1206/1601876-zelensky-uk-support/"
-        },
-        {
-          "name": "ITV News",
-          "url": "https://www.itv.com/news/2026-12-06/zelenskyy-lands-in-uk-to-make-very-important-joint-decisions-with-britain"
-        }
-      ],
-      "speak": [
-        "President Zelensky made a surprise visit to London.",
-        "He wants more help against Russian missiles.",
-        "There is still no date for peace talks.",
-        "Russia doesn't want Europe at the table."
-      ],
-      "videos": [
-        {
-          "title": "YouTube: bu haftanın İngilizce videoları",
-          "url": "https://www.youtube.com/results?search_query=Zelensky+London+visit+air+defence&sp=EgIIAw%253D%253D",
-          "source": "YouTube · EN"
-        }
-      ],
-      "image": {
-        "src": "img/2026-12-07-w-zelenski-londra.jpg",
-        "alt": "Volodymyr Zelensky with Gitanas Nausėda",
-        "credit": "Foto: https://www.president.gov.ua/ · CC BY 4.0 · Wikimedia Commons",
-        "page": "https://commons.wikimedia.org/wiki/File:Volodymyr_Zelensky_with_Gitanas_Naus%C4%97da_-_2019.jpg"
-      }
-    },
-    {
-      "id": "2026-12-07-w-cin-tunel",
-      "topic": "Asya · Felaket",
-      "importance": 2,
-      "mustSee": false,
-      "title": "Çin'de otoyol tünelinde yangın: 26 ölü",
-      "titleEn": "Tunnel fire in China kills 26 people",
-      "en": [
-        "At least twenty-six people were killed when a lorry caught fire inside a motorway tunnel in China's eastern Fujian province.",
-        "State television said most of the victims were travelling on a bus carrying about forty passengers that was stuck behind the burning truck.",
-        "Initial findings suggest the lorry's tyres ignited first and the flames then spread to its cargo of plastic goods.",
-        "Five people, including the drivers, have been detained, and the State Council will lead the investigation into what is being described as the world's deadliest tunnel fire in years."
-      ],
-      "vocab": [
-        [
-          "lorry",
-          "kamyon (İngiliz İngilizcesi)"
-        ],
-        [
-          "ignite",
-          "tutuşmak"
-        ],
-        [
-          "cargo",
-          "yük"
-        ],
-        [
-          "detain",
-          "gözaltına almak"
-        ],
-        [
-          "initial findings",
-          "ilk bulgular"
-        ]
-      ],
-      "sources": [
-        {
-          "name": "Bangkok Post",
-          "url": "https://www.bangkokpost.com/world/3367071/china-tunnel-fire-kills-26-worlds-deadliest-in-years"
-        },
-        {
-          "name": "Business Recorder",
-          "url": "https://www.brecorder.com/news/40452262/china-tunnel-fire-kills-26-worlds-deadliest-in-years"
-        }
-      ],
-      "speak": [
-        "A truck caught fire inside a tunnel in China.",
-        "Twenty-six people died, most of them on a bus.",
-        "The fire probably started in the truck's tyres.",
-        "The government has started an investigation."
-      ],
-      "videos": [
-        {
-          "title": "YouTube: bu haftanın İngilizce videoları",
-          "url": "https://www.youtube.com/results?search_query=China+Fujian+tunnel+fire&sp=EgIIAw%253D%253D",
-          "source": "YouTube · EN"
-        }
-      ],
-      "image": {
-        "src": "img/2026-12-07-w-cin-tunel.jpg",
-        "alt": "​商洛市柞水县秦岭终南山公路隧道南口",
-        "credit": "Foto: Liuxingy · CC BY-SA 4.0 · Wikimedia Commons",
-        "page": "https://commons.wikimedia.org/wiki/File:%E6%9F%9E%E6%B0%B4_%E7%A7%A6%E5%B2%AD%E7%BB%88%E5%8D%97%E5%B1%B1%E5%85%AC%E8%B7%AF%E9%9A%A7%E9%81%93%E5%8D%97%E5%8F%A3.jpg"
-      }
-    },
-    {
-      "id": "2026-12-07-w-pakistan-maden",
-      "topic": "Asya · Güvenlik",
-      "importance": 2,
-      "mustSee": false,
-      "title": "Son durum: Pakistan'da maden baskını bitti, 9 ölü",
-      "titleEn": "Update: Pakistan mine siege ends with nine dead",
-      "en": [
-        "The siege at the Reko Diq copper and gold mine in Pakistan's Balochistan province ended overnight after a security operation, officials said.",
-        "Nine people were killed, among them three foreign workers, five Pakistanis and one soldier, while all seven attackers were shot dead.",
-        "More than a thousand employees were evacuated, and the separatist Balochistan Liberation Front has claimed responsibility.",
-        "Islamabad has blamed India for backing the militants, a charge New Delhi rejects, and the mine's Canadian operator, Barrick, has suspended all work at the site."
-      ],
-      "vocab": [
-        [
-          "siege",
-          "kuşatma"
-        ],
-        [
-          "evacuate",
-          "tahliye etmek"
-        ],
-        [
-          "claim responsibility",
-          "üstlenmek"
-        ],
-        [
-          "charge",
-          "suçlama"
-        ],
-        [
-          "suspend",
-          "askıya almak, durdurmak"
-        ]
-      ],
-      "sources": [
-        {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/5/armed-fighters-take-foreign-hostages-at-pakistans-barrick-copper-gold-mine"
-        },
-        {
-          "name": "The Tribune",
-          "url": "https://www.tribuneindia.com/news/pakistan/9-killed-over-1000-rescued-after-terrorist-attack-on-pakistans-reko-diq-mine/"
-        }
-      ],
-      "speak": [
-        "The attack on the mine in Pakistan is over.",
-        "Nine people were killed, including three foreigners.",
-        "Pakistan blames India, but India says no.",
-        "The mining company has stopped all work."
-      ],
-      "videos": [
-        {
-          "title": "YouTube: bu haftanın İngilizce videoları",
-          "url": "https://www.youtube.com/results?search_query=Reko+Diq+mine+attack+Pakistan&sp=EgIIAw%253D%253D",
-          "source": "YouTube · EN"
-        }
-      ],
-      "image": {
-        "src": "img/2026-12-07-w-pakistan-maden.jpg",
-        "alt": "This picture was taken by me while travelling",
-        "credit": "Foto: Ghazanfar Ali Riaz · CC BY-SA 4.0 · Wikimedia Commons",
-        "page": "https://commons.wikimedia.org/wiki/File:Mountains_of_Balochistan_(Pakistan).jpg"
-      }
-    },
-    {
-      "id": "2026-12-07-w-golan",
-      "topic": "Orta Doğu · Suriye",
-      "importance": 2,
-      "mustSee": false,
-      "title": "Golan sınırında çatışma: İsrail tampon bölgeye yaklaşan silahlılara ateş açtı",
-      "titleEn": "Israel fires on gunmen near buffer zone in southern Syria",
-      "en": [
-        "Israeli forces opened fire with helicopters and tanks on a group of six armed men approaching the security zone Israel controls in southern Syria.",
-        "The army said the group had been preparing a major attack on the Golan Heights, and Israel's Channel 12 reported that all six were killed, though the military has not confirmed the toll.",
-        "Defence Minister Israel Katz said Israel would not withdraw from its security zones, while Syria's state news agency said an armed group had tried to infiltrate the area.",
-        "The incident adds to friction between Israel and Syria's new leadership."
-      ],
-      "vocab": [
-        [
-          "security zone",
-          "güvenlik bölgesi"
-        ],
-        [
-          "toll",
-          "kayıp sayısı"
-        ],
-        [
-          "withdraw",
-          "çekilmek"
-        ],
-        [
-          "infiltrate",
-          "sızmak"
-        ],
-        [
-          "friction",
-          "sürtüşme, gerginlik"
-        ]
-      ],
-      "sources": [
-        {
-          "name": "L'Orient Today",
-          "url": "https://today.lorientlejour.com/article/1556688/israel-strikes-syrian-golan-israeli-broadcaster-reports-6-killed.html"
-        },
-        {
-          "name": "Ynet",
-          "url": "https://www.ynetnews.com/article/s1x4axxxqg"
-        }
-      ],
-      "speak": [
-        "Israel fired at armed men near the Syrian border.",
-        "Israel says they were planning a big attack.",
-        "Israel says it will not leave the area.",
-        "This makes the tension with Syria worse."
-      ],
-      "videos": [
-        {
-          "title": "YouTube: bu haftanın İngilizce videoları",
-          "url": "https://www.youtube.com/results?search_query=Israel+Syria+Golan+buffer+zone&sp=EgIIAw%253D%253D",
-          "source": "YouTube · EN"
-        }
-      ],
-      "image": {
-        "src": "img/2026-12-07-w-golan.jpg",
-        "alt": "The view of the Galilee Panhandle from Naftali Mountains to the Hula Valley, the Golan Heights and the Hermon Range",
-        "credit": "Foto: בר · CC BY-SA 3.0 · Wikimedia Commons",
-        "page": "https://commons.wikimedia.org/wiki/File:The_view_of_the_Galilee_Panhandle_from_Naftali_Mountains_to_the_Hula_Valley,_the_Golan_Heights_and_the_Hermon_Range.jpg"
-      }
-    },
-    {
-      "id": "2026-12-07-w-bolton",
-      "topic": "ABD · Yargı",
-      "importance": 1,
-      "mustSee": false,
-      "title": "Trump'ın eski danışmanı Bolton'a 6 ay hapis",
-      "titleEn": "Former US security adviser Bolton gets six months in prison",
-      "en": [
-        "John Bolton, who served as Donald Trump's national security adviser, has been sentenced to six months in prison for mishandling classified documents.",
-        "Bolton pleaded guilty in June, and prosecutors had sought a five-year term.",
-        "The judge took his age and decades of public service into account, but ruled that probation alone would not be enough.",
-        "Because Bolton later became one of Trump's fiercest critics, the case has also drawn political scrutiny."
-      ],
-      "vocab": [
-        [
-          "mishandle",
-          "usulsüz/yanlış şekilde ele almak"
-        ],
-        [
-          "classified",
-          "gizli (resmî)"
-        ],
-        [
-          "plead guilty",
-          "suçu kabul etmek"
-        ],
-        [
-          "probation",
-          "denetimli serbestlik"
-        ],
-        [
-          "scrutiny",
-          "yakın inceleme, mercek"
-        ]
-      ],
-      "sources": [
-        {
-          "name": "CTV News",
-          "url": "https://www.ctvnews.ca/world/article/ex-trump-national-security-adviser-bolton-gets-6-months-in-prison-for-mishandling-classified-info/"
-        },
-        {
-          "name": "Cyprus Mail",
-          "url": "https://cyprus-mail.com/2026/12/04/trump-adviser-turned-critic-john-bolton-gets-six-months-in-prison"
-        }
-      ],
-      "speak": [
-        "John Bolton will go to prison for six months.",
-        "He kept secret documents in the wrong way.",
-        "He used to work for Trump, but later criticised him.",
-        "So some people see the case as political."
-      ],
-      "videos": [
-        {
-          "title": "YouTube: bu haftanın İngilizce videoları",
-          "url": "https://www.youtube.com/results?search_query=John+Bolton+sentenced&sp=EgIIAw%253D%253D",
-          "source": "YouTube · EN"
-        }
-      ],
-      "image": {
-        "src": "img/2026-12-07-w-bolton.jpg",
-        "alt": "Met with @WFPChief Governor David Beasley today, who updated me on World Food Program’s efforts to respond to hunger and food insecurity aro",
-        "credit": "Foto: Office of U.S. National Security Advisor · Public domain · Wikimedia Commons",
-        "page": "https://commons.wikimedia.org/wiki/File:John_Bolton_and_WFP_Chief_Beasley.jpg"
-      }
+     "name": "Sözcü",
+     "url": "https://www.sozcu.com.tr/asgari-ucrette-ilk-toplanti-sona-erdi-p270554"
     }
-  ],
-  "daily": [
+   ]
+  }
+ ],
+ "world": [
+  {
+   "id": "2026-12-07-w-nvidia-tayvan",
+   "topic": "Ekonomi · Teknoloji ve piyasalar",
+   "importance": 3,
+   "mustSee": true,
+   "mustSeeWhy": "Dünyanın en değerli çip şirketindeki ihracat denetimi ve muhasebe incelemesi Asya borsalarını sert düşürdü; yapay zekâ hisselerinin hepsini etkileyebilir.",
+   "title": "Nvidia'da ihracat ve denetim incelemesi: Tayvan borsası %5'e kadar düştü",
+   "titleEn": "Taiwan stocks tumble as Nvidia reviews chip shipments and delays filing",
+   "en": [
+    "Taiwan's benchmark stock index fell as much as 5% on Monday after Nvidia disclosed that it is reviewing certain shipments of controlled products in Taiwan for compliance with US export rules.",
+    "In a filing late last week, the chipmaker said it could not submit its quarterly report on time, and that some earlier sign-offs on its internal controls, including its auditor's opinion, should no longer be relied upon.",
+    "A board investigation that began in early November also covers chief executive Jensen Huang and a former senior executive, although Nvidia says it has found no misstatement of its financial results so far.",
+    "Nvidia's own shares slid more than 11%, and Taiwan Semiconductor Manufacturing Co., which makes most of its chips, shed over 4% in Taipei.",
+    "Analysts say the episode turns a single company's problem into a wider supply-chain risk, forcing investors to price in political and regulatory danger on top of existing worries about sky-high AI valuations.",
+    "The company has not given a new date for its report, and markets will be watching for any sign that US regulators are stepping in."
+   ],
+   "speak": [
+    "Nvidia is checking whether some chips broke US export rules.",
+    "Because of that, it couldn't file its quarterly report on time.",
+    "Taiwan's market dropped sharply, because so many chipmakers are based there.",
+    "I think investors are worried this could hit the whole AI sector."
+   ],
+   "vocab": [
+    [
+     "controlled products",
+     "ihracatı denetime tabi ürünler"
+    ],
+    [
+     "sign-off",
+     "onay, resmî kabul"
+    ],
+    [
+     "should no longer be relied upon",
+     "artık güvenilmemeli"
+    ],
+    [
+     "shed (shares shed 4%)",
+     "(değer) kaybetmek"
+    ],
+    [
+     "price in",
+     "(riski) fiyatlara yansıtmak"
+    ],
+    [
+     "sky-high valuations",
+     "uçuk değerlemeler"
+    ]
+   ],
+   "image": {
+    "src": "img/2026-12-07-w-nvidia-tayvan.jpg",
+    "alt": "Nvidia headquarters in Santa Clara, California",
+    "credit": "Foto: Coolcaesar · CC BY-SA 4.0 · Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_Headquarters.jpg"
+   },
+   "videos": [
     {
-      "id": "2026-12-07-figure-out",
-      "phrase": "figure out",
-      "type": "Phrasal verb",
-      "meaning": "(bir şeyi) çözmek, anlamak, bulmak",
-      "note": "Günlük konuşmada 'understand' ya da 'solve' yerine çok sık kullanılır. Nesne ortaya da gelebilir: figure it out.",
-      "ex": [
-        [
-          "I can't figure out how this app works.",
-          "Bu uygulamanın nasıl çalıştığını çözemiyorum."
-        ],
-        [
-          "Don't worry, we'll figure it out together.",
-          "Merak etme, birlikte hallederiz."
-        ]
-      ]
+     "title": "YouTube: bu haftanın İngilizce videoları",
+     "url": "https://www.youtube.com/results?search_query=Nvidia+Taiwan+shipments+review+stocks&sp=EgIIAw%253D%253D",
+     "source": "YouTube · EN"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Bloomberg (Yahoo Finance)",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/taiwan-stocks-tumble-5-nvidia-013108846.html"
     },
     {
-      "id": "2026-12-07-on-the-fence",
-      "phrase": "be on the fence (about something)",
-      "type": "Deyim",
-      "meaning": "(bir konuda) kararsız olmak",
-      "note": "İki seçenek arasında henüz karar verememek. Arkadaş sohbetinde çok sık: \"I'm on the fence.\" = \"Kararsızım.\"",
-      "ex": [
-        [
-          "I'm still on the fence about buying a new phone.",
-          "Yeni telefon alıp almamak konusunda hâlâ kararsızım."
-        ],
-        [
-          "We're on the fence about going to the party tonight.",
-          "Bu akşam partiye gidip gitmeme konusunda kararsızız."
-        ]
-      ]
+     "name": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-delays-10-q-says-122219396.html"
+    },
+    {
+     "name": "Seeking Alpha",
+     "url": "https://seekingalpha.com/news/4679755-nvidia-delays-10-q-as-it-reevaluates-shipments-of-controlled-products"
     }
-  ]
+   ]
+  },
+  {
+   "id": "2026-12-07-w-hurmuz-son",
+   "topic": "Orta Doğu · Enerji",
+   "importance": 3,
+   "mustSee": false,
+   "title": "Son durum: BAE açığında demirli tankere füze, ABD abluka ihlalcisi tankeri durdurdu",
+   "titleEn": "Tanker hit off UAE coast as US disables blockade runner; Brent climbs",
+   "en": [
+    "A tanker anchored about 13 nautical miles off Khor Fakkan in the United Arab Emirates was struck by an unidentified projectile on Sunday, according to the British maritime agency UKMTO.",
+    "All crew members were reported safe, and no one has claimed responsibility for the attack.",
+    "Separately, US forces disabled an Iran-linked tanker in the Gulf of Oman after its crew repeatedly ignored warnings to turn back from the American naval blockade of Iranian ports.",
+    "The Strait of Hormuz remains effectively closed to most commercial shipping, with only a handful of transits a day compared with about 85 before the crisis.",
+    "Iran says the waterway will stay shut until Washington accepts its conditions, while CIA Director John Ratcliffe has predicted that Iran's oil exports will dry up by the end of the year.",
+    "Brent crude rose more than 1% to around $93 a barrel in Asian trading on Monday as traders weighed the latest incidents."
+   ],
+   "speak": [
+    "Another tanker was hit near the UAE, but the crew is safe.",
+    "Nobody has said who was behind the attack.",
+    "The strait is still basically closed to normal shipping.",
+    "That's the main reason oil prices keep going up."
+   ],
+   "vocab": [
+    [
+     "at anchor",
+     "demirli, demir atmış halde"
+    ],
+    [
+     "unidentified projectile",
+     "kimliği belirsiz mermi/füze"
+    ],
+    [
+     "claim responsibility",
+     "üstlenmek"
+    ],
+    [
+     "blockade runner",
+     "abluka delen gemi"
+    ],
+    [
+     "dry up",
+     "kurumak, tükenmek"
+    ],
+    [
+     "weigh",
+     "tartmak, değerlendirmek"
+    ]
+   ],
+   "image": {
+    "src": "img/2026-12-07-w-hurmuz-son.jpg",
+    "alt": "A US Navy frigate passes a tanker after transiting the Strait of Hormuz (archive photo)",
+    "credit": "Foto: Department of Defense. American Forces Information Service. · Public domain · Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:A_port_view_of_the_guided_missile_frigate_USS_TAYLOR_(FFG-50)_as_it_passes_a_tanker_after_going_through_the_Strait_of_Hormuz_during_Operation_Desert_Shield_-_DPLA_-_1fb70620034c5304df096b4526972ace.jpeg"
+   },
+   "videos": [
+    {
+     "title": "YouTube: bu haftanın İngilizce videoları",
+     "url": "https://www.youtube.com/results?search_query=Strait+of+Hormuz+tanker+attack+news&sp=EgIIAw%253D%253D",
+     "source": "YouTube · EN"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Reuters (MarketScreener)",
+     "url": "https://www.marketscreener.com/news/tanker-struck-by-unknown-projectile-off-uae-s-khor-fakkan-ukmto-says-ce7851d2d180f220"
+    },
+    {
+     "name": "Arab News",
+     "url": "https://www.arabnews.com/middle-east/unknown-projectile-strikes-tanker-off-khor-fakkan-uae-3015451"
+    },
+    {
+     "name": "AP (PBS)",
+     "url": "https://www.pbs.org/newshour/world/cia-chief-says-russia-wont-end-ukraine-war-this-winter-touts-trumps-strategic-patience-on-iran"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07-w-hamas-komutan",
+   "topic": "Orta Doğu · Gazze",
+   "importance": 3,
+   "mustSee": false,
+   "title": "İsrail, Hamas'ın askeri kanadının liderini Gazze'de öldürdü",
+   "titleEn": "Israel kills head of Hamas's armed wing in Gaza City strike",
+   "en": [
+    "Israel says it has killed Nafez Sabih, the commander of Hamas's armed wing, the Qassam Brigades, in an overnight air strike on Gaza City, and Hamas confirmed his death hours later.",
+    "Prime Minister Benjamin Netanyahu and Defence Minister Israel Katz said they had ordered the strike, accusing Sabih of rebuilding Hamas's military capabilities and obstructing its disarmament.",
+    "Gaza's Health Ministry said six Palestinians, including two children, were killed and twelve others wounded.",
+    "Sabih had taken over the armed wing only in May, after his predecessor was also killed by Israel.",
+    "The strike is the highest-profile killing since the ceasefire took hold, and it comes as the US-led Board of Peace is trying to push forward a plan under which Hamas disarms and Israeli troops pull back.",
+    "Hamas has previously warned that such killings threaten the truce, so the key question now is whether it retaliates or keeps to the deal."
+   ],
+   "speak": [
+    "Israel says it killed the top commander of Hamas's armed wing.",
+    "Six people died in the strike, including two children.",
+    "It happened during a ceasefire, so it's a big deal.",
+    "It looks like the peace plan is getting harder to move forward."
+   ],
+   "vocab": [
+    [
+     "armed wing",
+     "silahlı kanat"
+    ],
+    [
+     "obstruct",
+     "engellemek"
+    ],
+    [
+     "predecessor",
+     "selef, önceki görevli"
+    ],
+    [
+     "take hold",
+     "yerleşmek, yürürlüğe girmek"
+    ],
+    [
+     "pull back",
+     "geri çekilmek"
+    ],
+    [
+     "retaliate",
+     "misilleme yapmak"
+    ]
+   ],
+   "image": {
+    "src": "img/2026-12-07-w-hamas-komutan.jpg",
+    "alt": "Damaged residential buildings in Gaza City's Rimal neighbourhood (archive photo, 2023)",
+    "credit": "Foto: WAFA (APAimages) · CC BY-SA 3.0 · Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Damage_in_Gaza_Strip_during_the_October_2023_-_29.jpg"
+   },
+   "videos": [
+    {
+     "title": "YouTube: bu haftanın İngilizce videoları",
+     "url": "https://www.youtube.com/results?search_query=Israel+strike+Hamas+military+chief+Gaza+City&sp=EgIIAw%253D%253D",
+     "source": "YouTube · EN"
+    }
+   ],
+   "sources": [
+    {
+     "name": "NPR",
+     "url": "https://www.npr.org/2026/12/06/nx-s1-6067055/israeli-strike-kills-hamas-military-chief-in-gaza"
+    },
+    {
+     "name": "Times of Israel",
+     "url": "https://www.timesofisrael.com/israel-says-it-killed-latest-chief-of-hamas-military-wing-in-gaza-city-strike/"
+    },
+    {
+     "name": "Arab News",
+     "url": "https://www.arabnews.com/middle-east/israeli-strike-kills-hamas-military-chief-in-gaza-3015464"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07-w-eisenkot-hukumet",
+   "topic": "Orta Doğu · İsrail siyaseti",
+   "importance": 3,
+   "mustSee": false,
+   "title": "Son durum: Eisenkot hükümeti kurduğunu açıkladı, güven oylaması bu hafta",
+   "titleEn": "Eisenkot says he has formed a government, setting up vote to unseat Netanyahu",
+   "en": [
+    "Israeli opposition leader Gadi Eisenkot told President Isaac Herzog on Sunday that he has formed a new government, about three hours before his mandate was due to expire.",
+    "Rather than ask for the two-week extension he was entitled to, Eisenkot said he would first set up an emergency minority government and then keep negotiating to broaden its support.",
+    "The Knesset must now hold a confidence vote within seven days, and the government needs only a simple majority of those voting to be approved.",
+    "That means it could squeeze through if Arab parties back it or abstain, which would end Benjamin Netanyahu's long hold on power.",
+    "Netanyahu's Likud party has warned lawmakers against supporting the new cabinet, while Herzog congratulated Eisenkot and urged him to widen the coalition to avoid yet another election."
+   ],
+   "speak": [
+    "Eisenkot says he has put together a new government.",
+    "Parliament will vote on it sometime this week.",
+    "If it passes, Netanyahu will be out of office.",
+    "But the coalition is pretty fragile, so anything could happen."
+   ],
+   "vocab": [
+    [
+     "mandate",
+     "(hükümet kurma) görevi, yetki"
+    ],
+    [
+     "be entitled to",
+     "hakkı olmak"
+    ],
+    [
+     "confidence vote",
+     "güven oylaması"
+    ],
+    [
+     "squeeze through",
+     "kıl payı geçmek"
+    ],
+    [
+     "abstain",
+     "çekimser kalmak"
+    ],
+    [
+     "broaden support",
+     "desteği genişletmek"
+    ]
+   ],
+   "image": {
+    "src": "img/2026-12-07-w-eisenkot-hukumet.jpg",
+    "alt": "Gadi Eisenkot (right) at a 2022 event",
+    "credit": "Foto: CyTaka company employee · CC BY-SA 4.0 · Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Doron_Amir_and_Gadi_Eisenkot_at_the_Cyber_Negev_competition_2022-04-05.jpg"
+   },
+   "videos": [
+    {
+     "title": "YouTube: bu haftanın İngilizce videoları",
+     "url": "https://www.youtube.com/results?search_query=Eisenkot+new+government+Knesset+vote+Netanyahu&sp=EgIIAw%253D%253D",
+     "source": "YouTube · EN"
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Week",
+     "url": "https://www.theweek.in/news/middle-east/2026/12/07/gadi-eisenkot-forms-new-israeli-government-to-oust-netanyahu.html"
+    },
+    {
+     "name": "IBTimes UK",
+     "url": "https://www.ibtimes.co.uk/eisenkot-forms-government-israel-knesset-vote-1837016"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/5/december-6-deadline-looms-for-israels-government-where-do-things-stand"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07-w-fed-faiz",
+   "topic": "Ekonomi · Faiz",
+   "importance": 2,
+   "mustSee": false,
+   "title": "ABD Merkez Bankası (Fed) çarşamba faiz artırmaya hazırlanıyor",
+   "titleEn": "Fed set to raise rates again this week despite weak jobs report",
+   "en": [
+    "The US Federal Reserve holds its final policy meeting of the year on Tuesday and Wednesday, and markets see another quarter-point rate hike as all but certain.",
+    "Futures pricing points to roughly a 90-to-96% chance of a 25-basis-point increase, which would lift the benchmark range to 4.00%-4.25%.",
+    "The Fed resumed hiking in September for the first time in three years, as inflation proved stickier than expected.",
+    "Even a surprise drop of 6,000 jobs in November has not changed traders' expectations.",
+    "Investors will focus on the Fed's new projections for 2027 and on Chair Kevin Warsh's press conference for clues about whether more hikes are coming early next year.",
+    "Higher US rates tend to strengthen the dollar and raise borrowing costs around the world, including in emerging markets."
+   ],
+   "speak": [
+    "The Fed is expected to raise interest rates on Wednesday.",
+    "Most traders think it's almost a sure thing.",
+    "The bigger question is what happens next year.",
+    "Higher rates usually mean loans and mortgages get more expensive."
+   ],
+   "vocab": [
+    [
+     "all but certain",
+     "neredeyse kesin"
+    ],
+    [
+     "basis point",
+     "baz puan (yüzde 0,01)"
+    ],
+    [
+     "sticky inflation",
+     "inatçı enflasyon"
+    ],
+    [
+     "clues",
+     "ipuçları"
+    ],
+    [
+     "borrowing costs",
+     "borçlanma maliyetleri"
+    ]
+   ],
+   "image": {
+    "src": "img/2026-12-07-w-fed-faiz.jpg",
+    "alt": "The Marriner S. Eccles Federal Reserve Board Building in Washington",
+    "credit": "Foto: AgnosticPreachersKid · CC BY-SA 3.0 · Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Marriner_S._Eccles_Federal_Reserve_Board_Building.jpg"
+   },
+   "videos": [
+    {
+     "title": "YouTube: bu haftanın İngilizce videoları",
+     "url": "https://www.youtube.com/results?search_query=Federal+Reserve+December+rate+decision+preview&sp=EgIIAw%253D%253D",
+     "source": "YouTube · EN"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/economy/policy/articles/fed-meets-dec-8-9-203815957.html"
+    },
+    {
+     "name": "TradingKey",
+     "url": "https://www.tradingkey.com/analysis/commodities/metal/262335505-us-december-fomc-preview-weak-payrolls-fed-hike-expectations-gold-tradingkey"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07-w-gambiya-secim",
+   "topic": "Afrika · Seçim",
+   "importance": 1,
+   "mustSee": false,
+   "title": "Gambiya'da Barrow üçüncü kez cumhurbaşkanı seçildi",
+   "titleEn": "Gambia's Barrow wins third term as rival concedes",
+   "en": [
+    "Gambia's President Adama Barrow has won a third term after the electoral commission declared him the winner of Saturday's presidential election.",
+    "Barrow took about 39% of the vote, ahead of veteran opposition leader Ousainou Darboe with roughly 35%, a margin of around 37,500 votes.",
+    "Darboe conceded within hours, which observers see as a welcome sign in a region where disputed elections have often led to unrest.",
+    "Barrow, a former security guard, first came to power in 2016 when he unexpectedly defeated the long-time ruler Yahya Jammeh.",
+    "He had once pledged to introduce a two-term limit, but the constitution still has none, and critics say his decision to run again undermines that promise."
+   ],
+   "speak": [
+    "Gambia's president just won a third term.",
+    "His main rival accepted the result pretty quickly.",
+    "That's good news for stability in the region.",
+    "Some people say he broke his promise about term limits."
+   ],
+   "vocab": [
+    [
+     "concede",
+     "yenilgiyi kabul etmek"
+    ],
+    [
+     "margin",
+     "fark"
+    ],
+    [
+     "veteran",
+     "kıdemli, deneyimli"
+    ],
+    [
+     "unrest",
+     "huzursuzluk, karışıklık"
+    ],
+    [
+     "undermine",
+     "zayıflatmak, baltalamak"
+    ]
+   ],
+   "image": {
+    "src": "img/2026-12-07-w-gambiya-secim.jpg",
+    "alt": "Adama Barrow at his 2017 inauguration in Banjul",
+    "credit": "Foto: Chrisroberts-192 · CC BY-SA 4.0 · Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:52nd_Independence_Anniversary_Celebrations_and_Inauguration_of_His_Excellency_Mr._Adama_Barrow_President_of_the_Republic_of_The_Gambia_Saturday_18th_February_2017.jpg"
+   },
+   "videos": [
+    {
+     "title": "YouTube: bu haftanın İngilizce videoları",
+     "url": "https://www.youtube.com/results?search_query=Gambia+election+Barrow+third+term&sp=EgIIAw%253D%253D",
+     "source": "YouTube · EN"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/6/the-gambias-incumbent-barrow-re-elected-for-third-presidential-term"
+    },
+    {
+     "name": "Reuters (The Star)",
+     "url": "https://www.thestar.com.my/news/world/2026/12/01/gambia039s-barrow-security-guard-turned-president-seeks-third-term"
+    }
+   ]
+  }
+ ]
 }

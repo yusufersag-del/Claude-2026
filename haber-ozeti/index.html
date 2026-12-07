@@ -45,6 +45,23 @@ h2{font:600 clamp(22px,4.6vw,27px)/1.18 "Source Serif 4",Georgia,serif;margin:8p
 .ph b{font-size:13px;color:var(--slate)}
 .sent{display:block;width:100%;text-align:start;background:none;border:0;color:inherit;font:16px/1.5 "Source Serif 4",Georgia,serif;padding:6px 4px;border-radius:4px;cursor:pointer}
 .sent:hover,.sent.on{background:light-dark(#d2e1e8,#20343f)}
+p.sent{margin:0;cursor:default;display:flex;gap:6px;align-items:flex-start}p.sent:hover{background:none}p.sent.on{background:light-dark(#d2e1e8,#20343f)}
+.sp{flex:none;border:0;background:none;color:var(--slate);width:30px;height:30px;margin-top:-2px;border-radius:50%;cursor:pointer;display:inline-grid;place-items:center}
+.sp:hover{background:light-dark(#d2e1e8,#20343f)}.sp svg{width:15px;height:15px}
+.w{cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}
+.w:hover{text-decoration:underline;text-decoration-color:var(--slate);text-underline-offset:3px}
+.w.sel{background:light-dark(#fde3a7,#5a4614);color:inherit}
+.w:focus-visible{outline:2px solid var(--slate);outline-offset:1px}
+.sheet.dsheet{z-index:30;border-top-color:var(--slate);max-height:75vh}
+.d-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.d-w{font:600 clamp(26px,7vw,32px)/1.15 "Source Serif 4",Georgia,serif;margin:0}
+.d-pos{color:var(--mute);font-size:14px;margin:2px 0 0}
+.d-def{font:400 18px/1.45 "Source Serif 4",Georgia,serif;margin:12px 0 6px}
+.d-ctx{background:var(--panel);border-radius:4px;padding:10px 12px;margin:8px 0;font-size:15px}
+.d-ctx b{display:block;font-size:12px;color:var(--slate);margin-bottom:2px}
+.d-ex{margin:8px 0;padding-inline-start:18px;font:400 16px/1.45 "Source Serif 4",Georgia,serif}
+.d-syn{font-size:14px;color:var(--mute)}
+.d-msg{color:var(--mute);margin:14px 0}
 .voc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px;margin:10px 0 0;padding:10px 4px 0;border-top:1px solid light-dark(#c9d8df,#2a3d48);font-size:14px}
 .voc dt{font-weight:600}.voc dd{margin:0;color:var(--mute)}
 .src{font-size:12.5px;color:var(--mute);margin:2px 0 10px}.src a{color:var(--mute);text-decoration-color:var(--rule)}
@@ -140,7 +157,7 @@ details.how li{margin:4px 0}
       <li>Her haberin altındaki düğmelerle puan ver: <b>İlgilenmiyorum</b>, <b>İlginç</b>, <b>Takip et</b>. Sonraki baskılar bu puanlara göre seçilir. Takip ettiğin konuların yeni gelişmeleri öne çıkar, ilgilenmediğin türden haberler azalır.</li>
       <li><b>Önemli</b> etiketli haberler puanlarından bağımsız olarak her zaman gösterilir. Bunlar herkesin bilmesi gereken büyük gelişmelerdir.</li>
       <li>Ana bölüm <b>Dünya</b>: dünyada en önemli gelişmeler, ne olduğu ve neden önemli olduğu. <b>Türkiye</b> ikinci planda, yalnızca gerçekten önemli birkaç gelişme.</li>
-      <li><b>Türkiye</b> haberleri yalnızca Türkçe, bilgilenme amaçlıdır. <b>Dünya</b> haberleri İngilizcedir (CLB 8 okuma metni, Türkçe açıklama yok); başka dillerdeki kaynaklar İngilizceye çevrilir. Cümlelere dokununca sesli okunur.</li>
+      <li><b>Türkiye</b> haberleri yalnızca Türkçe, bilgilenme amaçlıdır. <b>Dünya</b> haberleri İngilizcedir (CLB 8 okuma metni, Türkçe açıklama yok); başka dillerdeki kaynaklar İngilizceye çevrilir. Bir kelimeye dokununca İngilizce–İngilizce sözlük açılır (o cümledeki anlamıyla); cümlenin başındaki ▶ ile cümle sesli okunur. Sözlükten de karta ekleyebilirsin.</li>
       <li>Kaynaklar: büyük uluslararası ajans ve yayın kuruluşları ile bağımsız Türk medyası. Türkiye'de hükümete resmi ya da gayriresmi bağlı yayın organları kullanılmaz. Her haberin kaynağı başlığın altında yazar.</li>
       <li><b>Shadowing</b> cümleleri daha kısa ve konuşma seviyene (CLB 6–7) göredir: dinle, hemen ardından aynı ritimle tekrar et. <b>Söyle</b> ile telaffuzunu kontrol et.</li>
       <li>Sesli okuma Kanada İngilizcesi (en-CA) ile yapılır; cihaz desteklemiyorsa genel İngilizceye geçer.</li>
@@ -173,10 +190,20 @@ details.how li{margin:4px 0}
   </div>
 </section>
 
+<section class="sheet dsheet" id="dsheet" aria-label="Sözlük" aria-hidden="true">
+  <div class="wrap">
+    <div class="d-top"><div><p class="d-w" id="dWord"></p><p class="d-pos" id="dPos"></p></div>
+      <span style="display:flex;gap:6px"><button class="btn sm" id="dSay" aria-label="Kelimeyi dinle">Dinle</button><button class="btn sm" id="dClose">Kapat</button></span></div>
+    <div id="dBody"></div>
+    <div class="row2"><button class="btn sm pri" id="dAdd" hidden>+ Kartlara ekle</button><a class="btn sm" id="dLink" target="_blank" rel="noopener" style="text-decoration:none">Cambridge Dictionary</a></div>
+  </div>
+</section>
+
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const words=t=>String(t??'').split(/([A-Za-z][A-Za-z'’-]*[A-Za-z]|[A-Za-z])/).map((x,i)=>i%2?`<span class="w" role="button" tabindex="0">${esc(x)}</span>`:esc(x)).join('');
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?u:'';
 const ICON={play:'<svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
   wave:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>'};
@@ -196,7 +223,7 @@ function nextEdition(){
 function card(it){
   const r=ratings[it.id]?.v||0;
   const imp=[1,2,3].map(n=>`<i class="${n<=it.importance?'on':''}"></i>`).join('');
-  const sents=(it.en||[]).map((s,i)=>`<button class="sent" data-id="${esc(it.id)}" data-i="${i}">${esc(s)}</button>`).join('');
+  const sents=(it.en||[]).map((s,i)=>`<p class="sent" data-id="${esc(it.id)}" data-i="${i}"><button class="sp" aria-label="Cümleyi dinle">${ICON.play}</button><span class="st">${words(s)}</span></p>`).join('');
   const voc=(it.vocab||[]).map(([e,t],i)=>{const has=!!cards[cardId(e)];return `<dt>${esc(e)} <button class="addc" data-addcard="${esc(it.id)}" data-vi="${i}" ${has?'disabled aria-label="Kartlarda"':'aria-label="Kartlara ekle"'}>${has?'✓':'+'}</button></dt><dd>${esc(t)}</dd>`}).join('');
   const src=(it.sources||[]).map(s=>safeUrl(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)).join(' · ');
   const im=it.image&&/^img\/[\w.-]+$/.test(it.image.src||'')?it.image:null;
@@ -208,11 +235,11 @@ function card(it){
     ${it.mustSee?`<span class="must">Önemli: ${esc(it.mustSeeWhy||'her durumda gösterilir')}</span>`:''}
     ${fig}
     <h2>${esc(it.title)}</h2>
-    ${it.titleEn?`<p class="en-t">${esc(it.titleEn)}</p>`:''}
+    ${it.titleEn?`<p class="en-t">${words(it.titleEn)}</p>`:''}
     ${src?`<p class="src">Kaynak: ${src}</p>`:''}
     ${it.tr?`<p class="tr">${esc(it.tr)}</p>`:''}
     ${sents?`<div class="panel">
-      <div class="ph"><b>English · oku, dokun, dinle</b>
+      <div class="ph"><b>English · kelimeye dokun: anlamı · ▶ dinle</b>
         <span style="display:flex;gap:6px"><button class="btn sm" data-all="${esc(it.id)}">${ICON.play}Tümünü dinle</button>
         <button class="btn sm pri" data-shadow="${esc(it.id)}">${ICON.wave}Shadowing</button></span></div>
       ${sents}
@@ -275,14 +302,14 @@ function speak(text){
 }
 async function speakSentence(btn){
   document.querySelectorAll('.sent.on').forEach(b=>b.classList.remove('on'));
-  btn.classList.add('on');await speak(btn.textContent);btn.classList.remove('on');
+  btn.classList.add('on');await speak((btn.querySelector('.st')||btn).textContent);btn.classList.remove('on');
 }
 
 /* ---------- shadowing ---------- */
 const sh={it:null,i:0,auto:false,token:0};
 function shShow(){
   const s=sh.lines;$('#shTitle').textContent=`${sh.i+1} / ${s.length} · ${sh.it.titleEn}`;
-  $('#shText').textContent=s[sh.i];$('#shBar').style.width=((sh.i+1)/s.length*100)+'%';
+  $('#shText').innerHTML=words(s[sh.i]);$('#shBar').style.width=((sh.i+1)/s.length*100)+'%';
   $('#shSaid').textContent='';
 }
 function openShadow(id){
@@ -383,10 +410,69 @@ async function addFromVocab(itemId,vi){
   updateDueBadge();render();
 }
 
+/* ---------- dictionary (English–English, asks Claude) ---------- */
+let sampleFn=null,sampleTried=false,dCur=null,dCtl=null,dictCache={};
+try{dictCache=JSON.parse(localStorage.getItem('gz-dict')||'{}')}catch(e){}
+function saveDict(){try{const k=Object.keys(dictCache);if(k.length>400)k.slice(0,k.length-400).forEach(x=>delete dictCache[x]);localStorage.setItem('gz-dict',JSON.stringify(dictCache))}catch(e){}}
+async function getSample(){if(!sampleTried&&window.claude&&claude.use){sampleTried=true;try{sampleFn=await claude.use('sample')}catch(e){sampleFn=null}}return sampleFn}
+const sv=(v,n=300)=>typeof v==='string'?v.slice(0,n):'';
+function dMsg(t){$('#dBody').innerHTML='';const p=document.createElement('p');p.className='d-msg';p.textContent=t;$('#dBody').append(p)}
+function dRender(d,sentence){
+  dCur={...d,sentence};
+  $('#dWord').textContent=d.headword;$('#dPos').textContent=[d.pos,d.ipa].filter(Boolean).join(' · ');
+  const b=$('#dBody');b.innerHTML='';
+  const add=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;b.append(e);return e};
+  if(d.definition)add('p','d-def',d.definition);
+  if(d.inContext){const c=add('div','d-ctx','');const h=document.createElement('b');h.textContent='In this sentence';c.append(h,document.createTextNode(d.inContext))}
+  if(d.examples.length){const ul=document.createElement('ul');ul.className='d-ex';d.examples.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.append(li)});b.append(ul)}
+  if(d.synonyms.length)add('p','d-syn','Similar: '+d.synonyms.join(', '));
+  const has=!!cards[cardId(d.headword)];$('#dAdd').hidden=false;$('#dAdd').disabled=has;$('#dAdd').textContent=has?'✓ Kartlarda':'+ Kartlara ekle';
+}
+async function openDict(el){
+  document.querySelectorAll('.w.sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
+  const word=el.textContent.replace(/[’']s$/,'');
+  const box=el.closest('.st,.en-t,.sh-s,.sent');const sentence=(box?box.textContent:word).trim().slice(0,600);
+  $('#dWord').textContent=word;$('#dPos').textContent='';$('#dAdd').hidden=true;dCur=null;
+  $('#dLink').href='https://dictionary.cambridge.org/dictionary/english/'+encodeURIComponent(word.toLowerCase());
+  $('#dsheet').classList.add('open');$('#dsheet').setAttribute('aria-hidden','false');
+  const key=word.toLowerCase()+'|'+sentence;
+  if(dictCache[key]){dRender(dictCache[key],sentence);return}
+  dMsg('Bakılıyor…');
+  const sample=await getSample();
+  if(!sample){dMsg('Sözlük burada açılamıyor. Cambridge Dictionary bağlantısını kullanabilirsin.');return}
+  if(dCtl)dCtl.abort();const ctl=dCtl=new AbortController();
+  const prompt=`You are an English–English learner's dictionary for an adult learner (Canadian Language Benchmark 7–8). The learner tapped the word "${word}" in this sentence:\n"${sentence}"\n\nGive the meaning for the sense used in this sentence. If the word is part of a phrasal verb, idiom or fixed expression in this sentence, use the whole expression as the headword. If it is a proper noun, briefly explain who or what it is. Use simple, clear English only (no Turkish). Use the North American (Canadian) pronunciation for IPA.\nReply with only this JSON:\n{"headword":"base form or expression","pos":"noun / verb / phrasal verb / idiom / adjective / ...","ipa":"/.../","definition":"one clear definition, max 25 words","inContext":"what it means in this exact sentence, max 25 words","examples":["two short everyday example sentences"],"synonyms":["up to 3 common synonyms"]}`;
+  try{
+    const r=await sample.json(prompt,{modelTier:'quick',signal:ctl.signal,cache:{gcTime:86400000}});
+    if(ctl!==dCtl)return;
+    const d={headword:sv(r&&r.headword,80)||word,pos:sv(r&&r.pos,40),ipa:sv(r&&r.ipa,60),definition:sv(r&&r.definition),inContext:sv(r&&r.inContext),
+      examples:(Array.isArray(r&&r.examples)?r.examples:[]).map(x=>sv(x,200)).filter(Boolean).slice(0,3),
+      synonyms:(Array.isArray(r&&r.synonyms)?r.synonyms:[]).map(x=>sv(x,40)).filter(Boolean).slice(0,4)};
+    if(!d.definition){dMsg('Anlam bulunamadı. Cambridge Dictionary bağlantısını dene.');return}
+    dictCache[key]=d;saveDict();dRender(d,sentence);
+  }catch(e){
+    if(ctl!==dCtl||e.code==='cancelled')return;
+    const m={not_granted:'Sözlük için Claude\'a izin verilmedi. Cambridge Dictionary bağlantısını kullanabilirsin.',
+      sampling_disabled:'Sözlük bu hesapta kullanılamıyor. Cambridge Dictionary bağlantısını kullanabilirsin.',
+      rate_limited:'Çok sık bakıldı; biraz sonra tekrar dene.',session_expired:'Oturum süresi doldu; claude.ai\'ye yeniden giriş yap.'};
+    dMsg(m[e.code]||'Şu an bakılamadı. Kelimeye tekrar dokunarak dene.');
+  }
+}
+function closeDict(){if(dCtl)dCtl.abort();dCtl=null;$('#dsheet').classList.remove('open');$('#dsheet').setAttribute('aria-hidden','true');
+  document.querySelectorAll('.w.sel').forEach(x=>x.classList.remove('sel'))}
+$('#dClose').onclick=closeDict;
+$('#dSay').onclick=()=>speak(dCur?dCur.headword:$('#dWord').textContent);
+$('#dAdd').onclick=async()=>{if(!dCur)return;const id=cardId(dCur.headword);if(cards[id])return;
+  const ex=[[dCur.sentence,''],...dCur.examples.map(x=>[x,''])].slice(0,3);
+  await putCard(id,{phrase:dCur.headword,type:'Sözlük',meaning:dCur.definition,note:dCur.inContext,ex,origin:'sozluk',added:today(),box:0,due:today()});
+  $('#dAdd').disabled=true;$('#dAdd').textContent='✓ Kartlarda';updateDueBadge()};
+
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
+  const w=e.target.closest('.w');if(w){openDict(w);return}
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.rate)setRating(t.dataset.id,+t.dataset.rate);
+  else if(t.classList.contains('sp'))speakSentence(t.closest('.sent'));
   else if(t.classList.contains('sent'))speakSentence(t);
   else if(t.dataset.all){const it=findItem(t.dataset.all);if(it)speak(it.en.join(' '))}
   else if(t.dataset.shadow)openShadow(t.dataset.shadow);
@@ -405,7 +491,10 @@ $('#shPrev').onclick=()=>{if(sh.i>0){sh.i--;shShow();if(!sh.auto)speak(sh.lines[
 $('#shNext').onclick=()=>{if(sh.i<sh.lines.length-1){sh.i++;shShow();if(!sh.auto)speak(sh.lines[sh.i])}};
 $('#shAuto').onclick=()=>{sh.auto=!sh.auto;$('#shAuto').setAttribute('aria-pressed',String(sh.auto));if(sh.auto)runAuto();else{sh.token++;stopSpeech()}};
 $('#shMic').onclick=micClick;
-document.addEventListener('keydown',e=>{if(!$('#sheet').classList.contains('open'))return;
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('w')){e.preventDefault();openDict(e.target);return}
+  if(e.key==='Escape'&&$('#dsheet').classList.contains('open')){closeDict();return}
+  if(!$('#sheet').classList.contains('open'))return;
   if(e.key==='Escape')closeShadow();if(e.key==='ArrowRight')$('#shNext').click();if(e.key==='ArrowLeft')$('#shPrev').click()});
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 markRate();

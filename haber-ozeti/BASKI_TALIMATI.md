@@ -93,5 +93,5 @@ ITEM = {
 - JSON geçerli olmalı: `python3 -m json.tool news.json > /dev/null` ile kontrol et.
 
 ## 6. Yayımla
-1. `get_artifact` ile güncel versiyonu al, sonra `publish_files` (veya Artifact aracının eşdeğeri) ile `news.json` ve yeni `img/*` dosyalarını gönder (`as` = `news.json`, `img/<dosya>`; mode patch; eski görselleri `remove`). `index.html`'e dokunma.
+1. `get_artifact` ile güncel versiyonu al, sonra `publish_files` (veya Artifact aracının eşdeğeri) ile `news.json` ve yeni `img/*` dosyalarını gönder (`as` = `news.json`, `img/<dosya>`; mode patch; eski görselleri `remove`). `index.html`'e KESİNLİKLE dokunma: onu ne oku-yaz ne yeniden yayınla, `replace` modunu kullanma; yalnızca news.json ve img/* gönder. Sayfa kodunu (sözlük, kartlar vb.) yalnızca kullanıcıyla çalışan oturum değiştirir.
 2. Kısa bir Türkçe özet yaz: kaç haber, öne çıkan gelişmeler, profilde ne değişti.
