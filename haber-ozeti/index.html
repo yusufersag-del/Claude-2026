@@ -234,8 +234,7 @@ function card(it){
     <div class="meta"><span>${esc(it.topic)}</span><span class="imp" title="Önem">${imp}</span></div>
     ${it.mustSee?`<span class="must">Önemli: ${esc(it.mustSeeWhy||'her durumda gösterilir')}</span>`:''}
     ${fig}
-    <h2>${esc(it.title)}</h2>
-    ${it.titleEn?`<p class="en-t">${words(it.titleEn)}</p>`:''}
+    ${it.titleEn?`<h2 class="h-en">${words(it.titleEn)}</h2>`:`<h2>${esc(it.title)}</h2>`}
     ${src?`<p class="src">Kaynak: ${src}</p>`:''}
     ${it.tr?`<p class="tr">${esc(it.tr)}</p>`:''}
     ${sents?`<div class="panel">
@@ -431,7 +430,7 @@ function dRender(d,sentence){
 async function openDict(el){
   document.querySelectorAll('.w.sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
   const word=el.textContent.replace(/[’']s$/,'');
-  const box=el.closest('.st,.en-t,.sh-s,.sent');const sentence=(box?box.textContent:word).trim().slice(0,600);
+  const box=el.closest('.st,.h-en,.sh-s,.sent');const sentence=(box?box.textContent:word).trim().slice(0,600);
   $('#dWord').textContent=word;$('#dPos').textContent='';$('#dAdd').hidden=true;dCur=null;
   $('#dLink').href='https://dictionary.cambridge.org/dictionary/english/'+encodeURIComponent(word.toLowerCase());
   $('#dsheet').classList.add('open');$('#dsheet').setAttribute('aria-hidden','false');

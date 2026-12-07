@@ -65,7 +65,7 @@ ITEM = {
   "importance": 1-3,
   "mustSee": true|false, "mustSeeWhy": "…" (yalnızca mustSee ise),
   "title": "Türkçe başlık",
-  "titleEn": "English headline" (yalnızca dünya),
+  "titleEn": "English headline" (yalnızca dünya; sayfada büyük başlık olarak YALNIZCA bu gösterilir, Türkçe `title` görünmez ama puan kaydı için yine yazılır. titleEn açık, doğal bir haber başlığı olsun),
   "tr": "YALNIZCA Türkiye haberlerinde: 3–6 cümle Türkçe açıklama (ne oldu, arka planı, neden önemli). Sade, yorumsuz. Dünya haberlerinde bu alanı koyma.",
   (Aşağıdaki en/speak/vocab/videos alanları YALNIZCA dünya haberlerinde; Türkiye haberlerinde bu alanları koyma.)
   "en": ["OKUMA metni: 5–7 cümle, konuyu tek başına anlatır, CLB 8 (B2–C1) düzeyi; gerçek haber dili, bağlaçlar, deyimler, phrasal verb'ler olabilir"],
