@@ -1,529 +1,541 @@
 {
  "edition": {
-  "date": "2026-12-07",
-  "slot": "sabah",
-  "label": "7 Aralık 2026 Pazartesi · Sabah baskısı",
-  "generatedAt": "2026-12-07T07:50:57+03:00"
+  "date": "2026-12-11",
+  "slot": "aksam",
+  "label": "11 Aralık 2026 Cuma · Akşam baskısı",
+  "generatedAt": "2026-12-11T19:45:00+03:00"
  },
  "level": "Okuma/dinleme CLB 8 · Konuşma/yazma CLB 6",
- "note": "Hürmüz haberine 'Takip et' verdiğin için Orta Doğu/enerji gelişmeleri üst sırada; gece baskısından sonra yeni gelişme olmayan haberler tekrarlanmadı, Nvidia kaynaklı sert piyasa düşüşü 'Önemli' olarak eklendi.",
+ "note": "Yeni puan yok; takip ettiğin Hürmüz/İran hikâyesi petroldeki sert düşüşle en üstte ve 'önemli' işaretli, sabah verilen haberler yeni gelişme yoksa tekrarlanmadı; Türkiye tarafında sakin bir gün olduğu için yalnızca Kıbrıs'taki somut gelişme eklendi.",
  "daily": [
   {
-   "id": "2026-12-07-running-late",
-   "phrase": "I'm running late",
-   "type": "Kalıp",
-   "meaning": "Geç kalıyorum / biraz gecikeceğim",
-   "note": "Randevuya, işe ya da buluşmaya geç kalacağını haber verirken kullanılır; mesajda çok yaygın. Samimi ve iş ortamında rahatça söylenir.",
+   "id": "2026-12-11-pick-up",
+   "phrase": "pick up",
+   "type": "Phrasal verb",
+   "meaning": "(birini/bir şeyi) almak, almaya gitmek; telefonu açmak",
+   "note": "Günlük hayatta çok sık: birini arabayla almak (pick you up), dükkândan bir şey almak (pick up some milk), telefonu açmak (he didn't pick up). Her ortamda rahatça kullanılır.",
    "ex": [
     [
-     "Sorry, I'm running about ten minutes late.",
-     "Kusura bakma, on dakika kadar gecikeceğim."
+     "Can you pick me up from work at five?",
+     "Beni saat beşte işten alabilir misin?"
     ],
     [
-     "Go ahead and order, I'm running late.",
-     "Siz sipariş verin, ben geç kalıyorum."
+     "I called her twice, but she didn't pick up.",
+     "Onu iki kez aradım ama açmadı."
     ]
    ]
   },
   {
-   "id": "2026-12-07-heads-up",
-   "phrase": "give (someone) a heads-up",
-   "type": "Deyim",
-   "meaning": "(birine) önceden haber vermek, uyarmak",
-   "note": "Bir şey olmadan önce kısa bir bilgi/uyarı vermek. İş yerinde ve arkadaşlar arasında çok sık; 'Just a heads-up…' diye cümleye de başlanır.",
+   "id": "2026-12-11-no-worries",
+   "phrase": "No worries.",
+   "type": "Kalıp",
+   "meaning": "Sorun değil / Dert etme / Rica ederim",
+   "note": "Kanada'da çok yaygın. Biri özür dilediğinde ('Sorry I'm late') ya da teşekkür ettiğinde ('Thanks!') rahat bir cevap. Samimi; çok resmî yazışmada 'No problem' ya da 'You're welcome' daha uygun.",
    "ex": [
     [
-     "Can you give me a heads-up before you come over?",
-     "Gelmeden önce bana haber verir misin?"
+     "\"Sorry, I forgot to text you back.\" \"No worries!\"",
+     "\"Pardon, sana dönmeyi unuttum.\" \"Dert etme!\""
     ],
     [
-     "Just a heads-up, the meeting moved to 3.",
-     "Bilgin olsun, toplantı saat 3'e alındı."
+     "\"Thanks for holding the door.\" \"No worries.\"",
+     "\"Kapıyı tuttuğun için sağ ol.\" \"Rica ederim.\""
     ]
    ]
   }
  ],
  "tr": [
   {
-   "id": "2026-12-07-tr-kktc-son",
-   "topic": "Kıbrıs · Seçim",
+   "id": "2026-12-11-tr-kibris-gecis",
+   "topic": "Kıbrıs · Çözüm süreci",
    "importance": 2,
    "mustSee": false,
-   "title": "Son durum: KKTC'de sandıkların tamamı açıldı, CTP 25 sandalyede kaldı",
-   "tr": "Kuzey Kıbrıs'ta 6 Aralık seçiminde sandıkların tamamı açıldı. Resmi olmayan sonuçlara göre CTP %40,18 oy ve 25 milletvekiliyle birinci parti oldu; tek başına hükümet için gereken 26 sandalyenin bir gerisinde kaldı. UBP %31,58 ile 18, TDP ve YDP 3'er, DP 1 sandalye aldı. Halkın Partisi %5,05 ile barajı aşsa da sandalye kazanamadı; katılım %71 civarında. CTP lideri Sıla Usar İncirli hükümeti CTP'nin kuracağını söyledi; CTP ile TDP'nin birlikte 28 sandalyeye ulaşması en çok konuşulan seçenek. Başbakan Ünal Üstel sonucu kabul edip CTP'yi kutladı. Kesin sonuçları YSK açıklayacak.",
+   "title": "New York'taki üçlü görüşmede iki yeni geçiş kapısında anlaşıldı; müzakere takvimi çıkmadı",
+   "tr": "BM Genel Sekreteri Guterres, KKTC Cumhurbaşkanı Tufan Erhürman ve Rum lider Nikos Hristodulidis ile 10 Aralık'ta New York'ta 1 saat 10 dakika süren bir üçlü görüşme yaptı. Liderler Haspolat (Mia Milia) ile Kiracıköy–Gaziler–Eğlence güzergâhında iki yeni geçiş kapısı açılması konusunda anlaştı; ancak açılış tarihi verilmedi. Taraflar üç ay içinde bir ilerleme raporu sunacak; Guterres raporun, görev süresi 31 Aralık'ta dolacak olan kendisinin halefine yol göstermesini istedi. Kapsamlı müzakerelerin yeniden başlaması için takvim belirlenmedi; liderler güven yaratıcı önlemlerle birlikte esasa ilişkin görüşmeleri sürdürme sözü verdi. Erhürman, yeni Genel Sekreter ile en geç üç ay içinde benzer bir üçlü görüşme öngörüldüğünü söyledi.",
    "image": {
-    "src": "img/2026-12-07-tr-kktc-son.jpg",
-    "alt": "Lefkoşa'da Selimiye Camii yakınında bir kafe",
-    "credit": "Foto: Michal Klajban · CC BY-SA 4.0 · Wikimedia Commons",
-    "page": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_by_Selimiye_Mosque,_North_Nicosia,_Cyprus.jpg"
+    "src": "img/2026-12-11-tr-kibris-gecis.jpg",
+    "alt": "A view of an abandoned building in the UN Buffer Zone in Cyprus, near the Ledra Palace Crossing in Nicosia.",
+    "credit": "Foto: James Humphreys · CC BY-SA 3.0 · Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Ledra_Palace_Crossing_-_Green_Line.JPG"
    },
    "sources": [
+    {
+     "name": "Bugün Kıbrıs",
+     "url": "https://bugunkibris.com/new-yorkta-uclu-zirve-bitti-muzakereler-icin-takvim-cikmadi-i-guterres-acikladi-haspolat-ve-kiracikoy-gaziler-eylence-gecisleri-acilacak/"
+    },
     {
      "name": "Kıbrıs Objektif",
-     "url": "https://www.kibrisobjektif.com/sandiklarin-tamami-acildiresmi-olmayan-sonuclara-gore-secimin-galibi-ctp/"
-    },
-    {
-     "name": "BirGün",
-     "url": "https://www.birgun.net/haber/kuzey-kibris-ta-secim-gunu-ilk-sonuclara-gore-ana-muhalefet-ctp-onde-750383"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-07-tr-asgari-ucret",
-   "topic": "Ekonomi · Asgari ücret",
-   "importance": 2,
-   "mustSee": false,
-   "title": "2027 asgari ücret görüşmeleri çarşamba başlıyor, gözler Türk-İş'te",
-   "tr": "Asgari Ücret Tespit Komisyonu 2027 için ilk toplantısını 9 Aralık Çarşamba saat 11.00'de yapacak. Komisyon işçi, işveren ve hükümetten 5'er olmak üzere 15 üyeden oluşuyor ve kararlar oy çokluğuyla alınıyor. Aralıkta dört toplantı yapılması, yeni ücretin en geç 31 Aralık'a kadar açıklanıp 1 Ocak 2027'de yürürlüğe girmesi planlanıyor. Geçen yıl görüşmelere katılmayan Türk-İş, katılıp katılmayacağına aynı gün toplanacak Başkanlar Kurulu'nda karar verecek. Kasım'da yeniden %30'un üzerine çıkan enflasyon, zam oranı tartışmasının merkezinde.",
-   "image": {
-    "src": "img/2026-12-07-tr-asgari-ucret.jpg",
-    "alt": "50 Türk lirası banknotun arka yüzü",
-    "credit": "Foto: Türkiye Cumhuriyet Merkez Bankası · Public domain · Wikimedia Commons",
-    "page": "https://commons.wikimedia.org/wiki/File:50_T%C3%BCrk_Liras%C4%B1_reverse.jpg"
-   },
-   "sources": [
-    {
-     "name": "Diken",
-     "url": "https://www.diken.com.tr/asgari-ucret-icin-ilk-toplanti-9-aralikta/"
-    },
-    {
-     "name": "Sözcü",
-     "url": "https://www.sozcu.com.tr/asgari-ucrette-ilk-toplanti-sona-erdi-p270554"
+     "url": "https://www.kibrisobjektif.com/new-yorkta-erhurman-hristodulidis-ve-guterresin-uclu-gorusmesi-basladi/"
     }
    ]
   }
  ],
  "world": [
   {
-   "id": "2026-12-07-w-nvidia-tayvan",
-   "topic": "Ekonomi · Teknoloji ve piyasalar",
+   "id": "2026-12-11-w-petrol-hurmuz",
+   "topic": "Orta Doğu · Enerji",
    "importance": 3,
    "mustSee": true,
-   "mustSeeWhy": "Dünyanın en değerli çip şirketindeki ihracat denetimi ve muhasebe incelemesi Asya borsalarını sert düşürdü; yapay zekâ hisselerinin hepsini etkileyebilir.",
-   "title": "Nvidia'da ihracat ve denetim incelemesi: Tayvan borsası %5'e kadar düştü",
-   "titleEn": "Taiwan stocks tumble as Nvidia reviews chip shipments and delays filing",
+   "mustSeeWhy": "Petrolde %5'i aşan düşüş ve İran savaşının yönündeki değişim sinyali akaryakıt, enflasyon ve faiz beklentilerini doğrudan etkiliyor.",
+   "title": "Son durum: Netanyahu'nun gidişi ve Meclis'in savaş oyu sonrası Brent ağustostan beri en düşükte; İran yeni mayın iddiaları ortaya attı",
+   "titleEn": "Hormuz latest: Oil sinks to its lowest since August on hopes the Iran war is winding down, as Tehran claims new mine strikes",
    "en": [
-    "Taiwan's benchmark stock index fell as much as 5% on Monday after Nvidia disclosed that it is reviewing certain shipments of controlled products in Taiwan for compliance with US export rules.",
-    "In a filing late last week, the chipmaker said it could not submit its quarterly report on time, and that some earlier sign-offs on its internal controls, including its auditor's opinion, should no longer be relied upon.",
-    "A board investigation that began in early November also covers chief executive Jensen Huang and a former senior executive, although Nvidia says it has found no misstatement of its financial results so far.",
-    "Nvidia's own shares slid more than 11%, and Taiwan Semiconductor Manufacturing Co., which makes most of its chips, shed over 4% in Taipei.",
-    "Analysts say the episode turns a single company's problem into a wider supply-chain risk, forcing investors to price in political and regulatory danger on top of existing worries about sky-high AI valuations.",
-    "The company has not given a new date for its report, and markets will be watching for any sign that US regulators are stepping in."
+    "Oil prices tumbled on Friday, with Brent crude falling as much as 6% to below $85 a barrel, its lowest level since late August.",
+    "Traders pointed to two political shifts: the US House voted 213-208 on Thursday to halt the war on Iran unless Congress authorises it, and Gadi Eisenkot replaced Benjamin Netanyahu as Israel's prime minister.",
+    "Analysts expect Eisenkot to take a more restrained line on Iran, and one strategist said the conflict had been \"neutered by elections in both countries\", raising hopes of a lasting deal.",
+    "Even so, the war is far from over: the Senate has not passed the war powers measure, the White House rejects it, and there is no ceasefire.",
+    "In the Strait of Hormuz itself, Iran's Revolutionary Guards claimed that two tankers breaking their shipping rules hit sea mines and caught fire, but the claims could not be independently verified and the US has denied similar reports before.",
+    "Brent is still well above the roughly $72 it fetched before the war began in late February, and the IEA expects oil demand this year to stay below 2025 levels because of the disruption.",
+    "The next test is whether tanker traffic through Hormuz actually picks up, since physical supply, not headlines, sets the floor under prices."
    ],
    "speak": [
-    "Nvidia is checking whether some chips broke US export rules.",
-    "Because of that, it couldn't file its quarterly report on time.",
-    "Taiwan's market dropped sharply, because so many chipmakers are based there.",
-    "I think investors are worried this could hit the whole AI sector."
+    "Oil prices dropped sharply on Friday, to their lowest level since August.",
+    "I think the main reason is that people hope the war with Iran is ending.",
+    "Israel has a new prime minister, and he seems more careful about Iran.",
+    "But nothing has really changed in Hormuz yet, so prices could bounce back."
    ],
    "vocab": [
     [
-     "controlled products",
-     "ihracatı denetime tabi ürünler"
+     "tumble",
+     "sert düşmek"
     ],
     [
-     "sign-off",
-     "onay, resmî kabul"
+     "restrained",
+     "ölçülü, temkinli"
     ],
     [
-     "should no longer be relied upon",
-     "artık güvenilmemeli"
+     "war powers measure",
+     "savaş yetkileri kararı"
     ],
     [
-     "shed (shares shed 4%)",
-     "(değer) kaybetmek"
+     "independently verified",
+     "bağımsız olarak doğrulanmış"
     ],
     [
-     "price in",
-     "(riski) fiyatlara yansıtmak"
+     "set the floor under prices",
+     "fiyatlara taban oluşturmak"
     ],
     [
-     "sky-high valuations",
-     "uçuk değerlemeler"
+     "wind down",
+     "yavaş yavaş sona ermek"
     ]
    ],
    "image": {
-    "src": "img/2026-12-07-w-nvidia-tayvan.jpg",
-    "alt": "Nvidia headquarters in Santa Clara, California",
-    "credit": "Foto: Coolcaesar · CC BY-SA 4.0 · Wikimedia Commons",
-    "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_Headquarters.jpg"
+    "src": "img/2026-12-11-w-petrol-hurmuz.webp",
+    "alt": "Strait of Hormuz topographic map",
+    "credit": "Foto: OpenStreetMap · CC BY 4.0 · Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Strait_of_Hormuz_OSM.webp"
    },
    "videos": [
     {
      "title": "YouTube: bu haftanın İngilizce videoları",
-     "url": "https://www.youtube.com/results?search_query=Nvidia+Taiwan+shipments+review+stocks&sp=EgIIAw%253D%253D",
+     "url": "https://www.youtube.com/results?search_query=oil+prices+Iran+war+Hormuz&sp=EgIIAw%253D%253D",
      "source": "YouTube · EN"
     }
    ],
    "sources": [
     {
-     "name": "Bloomberg (Yahoo Finance)",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/taiwan-stocks-tumble-5-nvidia-013108846.html"
+     "name": "BBC (Yahoo Finance)",
+     "url": "https://finance.yahoo.com/energy/articles/oil-price-falls-lowest-since-131902587.html"
     },
     {
      "name": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-delays-10-q-says-122219396.html"
-    },
-    {
-     "name": "Seeking Alpha",
-     "url": "https://seekingalpha.com/news/4679755-nvidia-delays-10-q-as-it-reevaluates-shipments-of-controlled-products"
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-11-dow-sp-500-nasdaq-091820304.html"
     }
    ]
   },
   {
-   "id": "2026-12-07-w-hurmuz-son",
-   "topic": "Orta Doğu · Enerji",
+   "id": "2026-12-11-w-kyiv-bomba",
+   "topic": "Rusya-Ukrayna · Savaş",
    "importance": 3,
    "mustSee": false,
-   "title": "Son durum: BAE açığında demirli tankere füze, ABD abluka ihlalcisi tankeri durdurdu",
-   "titleEn": "Tanker hit off UAE coast as US disables blockade runner; Brent climbs",
+   "title": "Kyiv'de bomba yüklü araç patladı: Bir tuğgeneral dahil 4 ölü; Zaporijya'da otobüse saldırıda 20 kişi öldü",
+   "titleEn": "Car bomb in central Kyiv kills a Ukrainian general and three others, as a Russian strike on a bus kills 20",
    "en": [
-    "A tanker anchored about 13 nautical miles off Khor Fakkan in the United Arab Emirates was struck by an unidentified projectile on Sunday, according to the British maritime agency UKMTO.",
-    "All crew members were reported safe, and no one has claimed responsibility for the attack.",
-    "Separately, US forces disabled an Iran-linked tanker in the Gulf of Oman after its crew repeatedly ignored warnings to turn back from the American naval blockade of Iranian ports.",
-    "The Strait of Hormuz remains effectively closed to most commercial shipping, with only a handful of transits a day compared with about 85 before the crisis.",
-    "Iran says the waterway will stay shut until Washington accepts its conditions, while CIA Director John Ratcliffe has predicted that Iran's oil exports will dry up by the end of the year.",
-    "Brent crude rose more than 1% to around $93 a barrel in Asian trading on Monday as traders weighed the latest incidents."
+    "A car bomb exploded in central Kyiv on Friday, killing four people, including Brigadier General Serhii Sirchenko, deputy commander of Ukraine's Operational Command North.",
+    "Two other officers and a former National Guard member were also killed in the blast on Velyka Zhytomyrska Street, a short walk from the city's historic centre.",
+    "Prosecutors are treating it as a terrorist attack, and Ukraine's SBU security service blamed Russia, calling it part of a systematic campaign to destabilise the country.",
+    "Hours earlier, a Russian strike on a bus in the southeastern Zaporizhzhia region killed 20 people and wounded 11, an attack President Zelenskyy called \"absolutely insane\".",
+    "Russia also fired 16 ballistic missiles at the Kyiv area over a day and a night, and the US Embassy closed and told staff to work from home.",
+    "The violence comes a day after Vladimir Putin said the war would end only once Russia controls all of Donbas, leaving US-brokered peace efforts stalled."
    ],
    "speak": [
-    "Another tanker was hit near the UAE, but the crew is safe.",
-    "Nobody has said who was behind the attack.",
-    "The strait is still basically closed to normal shipping.",
-    "That's the main reason oil prices keep going up."
+    "A car bomb killed a senior Ukrainian general in the middle of Kyiv.",
+    "Ukraine says Russia is behind it, but the investigation is still going on.",
+    "On the same day, a Russian strike on a bus killed twenty people.",
+    "It looks like peace is still very far away."
    ],
    "vocab": [
     [
-     "at anchor",
-     "demirli, demir atmış halde"
+     "car bomb",
+     "bomba yüklü araç"
     ],
     [
-     "unidentified projectile",
-     "kimliği belirsiz mermi/füze"
+     "deputy commander",
+     "komutan yardımcısı"
     ],
     [
-     "claim responsibility",
-     "üstlenmek"
+     "destabilise",
+     "istikrarsızlaştırmak"
     ],
     [
-     "blockade runner",
-     "abluka delen gemi"
+     "wounded",
+     "yaralı"
     ],
     [
-     "dry up",
-     "kurumak, tükenmek"
-    ],
-    [
-     "weigh",
-     "tartmak, değerlendirmek"
+     "stalled",
+     "tıkanmış, durmuş"
     ]
    ],
-   "image": {
-    "src": "img/2026-12-07-w-hurmuz-son.jpg",
-    "alt": "A US Navy frigate passes a tanker after transiting the Strait of Hormuz (archive photo)",
-    "credit": "Foto: Department of Defense. American Forces Information Service. · Public domain · Wikimedia Commons",
-    "page": "https://commons.wikimedia.org/wiki/File:A_port_view_of_the_guided_missile_frigate_USS_TAYLOR_(FFG-50)_as_it_passes_a_tanker_after_going_through_the_Strait_of_Hormuz_during_Operation_Desert_Shield_-_DPLA_-_1fb70620034c5304df096b4526972ace.jpeg"
-   },
    "videos": [
     {
      "title": "YouTube: bu haftanın İngilizce videoları",
-     "url": "https://www.youtube.com/results?search_query=Strait+of+Hormuz+tanker+attack+news&sp=EgIIAw%253D%253D",
+     "url": "https://www.youtube.com/results?search_query=Kyiv+car+bomb+general+killed&sp=EgIIAw%253D%253D",
      "source": "YouTube · EN"
     }
    ],
    "sources": [
     {
-     "name": "Reuters (MarketScreener)",
-     "url": "https://www.marketscreener.com/news/tanker-struck-by-unknown-projectile-off-uae-s-khor-fakkan-ukmto-says-ce7851d2d180f220"
+     "name": "AP (KSL)",
+     "url": "https://www.ksl.com/article/51651294/kyiv-car-bomb-kills-4-including-a-senior-military-commander-and-russian-bus-attack-kills-20"
     },
     {
-     "name": "Arab News",
-     "url": "https://www.arabnews.com/middle-east/unknown-projectile-strikes-tanker-off-khor-fakkan-uae-3015451"
-    },
-    {
-     "name": "AP (PBS)",
-     "url": "https://www.pbs.org/newshour/world/cia-chief-says-russia-wont-end-ukraine-war-this-winter-touts-trumps-strategic-patience-on-iran"
+     "name": "CNN (ABC17)",
+     "url": "https://abc17news.com/news/national-world/cnn-world/2026/12/11/ukrainian-general-among-four-killed-in-kyiv-car-explosion/"
     }
    ]
   },
   {
-   "id": "2026-12-07-w-hamas-komutan",
-   "topic": "Orta Doğu · Gazze",
-   "importance": 3,
-   "mustSee": false,
-   "title": "İsrail, Hamas'ın askeri kanadının liderini Gazze'de öldürdü",
-   "titleEn": "Israel kills head of Hamas's armed wing in Gaza City strike",
-   "en": [
-    "Israel says it has killed Nafez Sabih, the commander of Hamas's armed wing, the Qassam Brigades, in an overnight air strike on Gaza City, and Hamas confirmed his death hours later.",
-    "Prime Minister Benjamin Netanyahu and Defence Minister Israel Katz said they had ordered the strike, accusing Sabih of rebuilding Hamas's military capabilities and obstructing its disarmament.",
-    "Gaza's Health Ministry said six Palestinians, including two children, were killed and twelve others wounded.",
-    "Sabih had taken over the armed wing only in May, after his predecessor was also killed by Israel.",
-    "The strike is the highest-profile killing since the ceasefire took hold, and it comes as the US-led Board of Peace is trying to push forward a plan under which Hamas disarms and Israeli troops pull back.",
-    "Hamas has previously warned that such killings threaten the truce, so the key question now is whether it retaliates or keeps to the deal."
-   ],
-   "speak": [
-    "Israel says it killed the top commander of Hamas's armed wing.",
-    "Six people died in the strike, including two children.",
-    "It happened during a ceasefire, so it's a big deal.",
-    "It looks like the peace plan is getting harder to move forward."
-   ],
-   "vocab": [
-    [
-     "armed wing",
-     "silahlı kanat"
-    ],
-    [
-     "obstruct",
-     "engellemek"
-    ],
-    [
-     "predecessor",
-     "selef, önceki görevli"
-    ],
-    [
-     "take hold",
-     "yerleşmek, yürürlüğe girmek"
-    ],
-    [
-     "pull back",
-     "geri çekilmek"
-    ],
-    [
-     "retaliate",
-     "misilleme yapmak"
-    ]
-   ],
-   "image": {
-    "src": "img/2026-12-07-w-hamas-komutan.jpg",
-    "alt": "Damaged residential buildings in Gaza City's Rimal neighbourhood (archive photo, 2023)",
-    "credit": "Foto: WAFA (APAimages) · CC BY-SA 3.0 · Wikimedia Commons",
-    "page": "https://commons.wikimedia.org/wiki/File:Damage_in_Gaza_Strip_during_the_October_2023_-_29.jpg"
-   },
-   "videos": [
-    {
-     "title": "YouTube: bu haftanın İngilizce videoları",
-     "url": "https://www.youtube.com/results?search_query=Israel+strike+Hamas+military+chief+Gaza+City&sp=EgIIAw%253D%253D",
-     "source": "YouTube · EN"
-    }
-   ],
-   "sources": [
-    {
-     "name": "NPR",
-     "url": "https://www.npr.org/2026/12/06/nx-s1-6067055/israeli-strike-kills-hamas-military-chief-in-gaza"
-    },
-    {
-     "name": "Times of Israel",
-     "url": "https://www.timesofisrael.com/israel-says-it-killed-latest-chief-of-hamas-military-wing-in-gaza-city-strike/"
-    },
-    {
-     "name": "Arab News",
-     "url": "https://www.arabnews.com/middle-east/israeli-strike-kills-hamas-military-chief-in-gaza-3015464"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-07-w-eisenkot-hukumet",
-   "topic": "Orta Doğu · İsrail siyaseti",
-   "importance": 3,
-   "mustSee": false,
-   "title": "Son durum: Eisenkot hükümeti kurduğunu açıkladı, güven oylaması bu hafta",
-   "titleEn": "Eisenkot says he has formed a government, setting up vote to unseat Netanyahu",
-   "en": [
-    "Israeli opposition leader Gadi Eisenkot told President Isaac Herzog on Sunday that he has formed a new government, about three hours before his mandate was due to expire.",
-    "Rather than ask for the two-week extension he was entitled to, Eisenkot said he would first set up an emergency minority government and then keep negotiating to broaden its support.",
-    "The Knesset must now hold a confidence vote within seven days, and the government needs only a simple majority of those voting to be approved.",
-    "That means it could squeeze through if Arab parties back it or abstain, which would end Benjamin Netanyahu's long hold on power.",
-    "Netanyahu's Likud party has warned lawmakers against supporting the new cabinet, while Herzog congratulated Eisenkot and urged him to widen the coalition to avoid yet another election."
-   ],
-   "speak": [
-    "Eisenkot says he has put together a new government.",
-    "Parliament will vote on it sometime this week.",
-    "If it passes, Netanyahu will be out of office.",
-    "But the coalition is pretty fragile, so anything could happen."
-   ],
-   "vocab": [
-    [
-     "mandate",
-     "(hükümet kurma) görevi, yetki"
-    ],
-    [
-     "be entitled to",
-     "hakkı olmak"
-    ],
-    [
-     "confidence vote",
-     "güven oylaması"
-    ],
-    [
-     "squeeze through",
-     "kıl payı geçmek"
-    ],
-    [
-     "abstain",
-     "çekimser kalmak"
-    ],
-    [
-     "broaden support",
-     "desteği genişletmek"
-    ]
-   ],
-   "image": {
-    "src": "img/2026-12-07-w-eisenkot-hukumet.jpg",
-    "alt": "Gadi Eisenkot (right) at a 2022 event",
-    "credit": "Foto: CyTaka company employee · CC BY-SA 4.0 · Wikimedia Commons",
-    "page": "https://commons.wikimedia.org/wiki/File:Doron_Amir_and_Gadi_Eisenkot_at_the_Cyber_Negev_competition_2022-04-05.jpg"
-   },
-   "videos": [
-    {
-     "title": "YouTube: bu haftanın İngilizce videoları",
-     "url": "https://www.youtube.com/results?search_query=Eisenkot+new+government+Knesset+vote+Netanyahu&sp=EgIIAw%253D%253D",
-     "source": "YouTube · EN"
-    }
-   ],
-   "sources": [
-    {
-     "name": "The Week",
-     "url": "https://www.theweek.in/news/middle-east/2026/12/07/gadi-eisenkot-forms-new-israeli-government-to-oust-netanyahu.html"
-    },
-    {
-     "name": "IBTimes UK",
-     "url": "https://www.ibtimes.co.uk/eisenkot-forms-government-israel-knesset-vote-1837016"
-    },
-    {
-     "name": "Al Jazeera",
-     "url": "https://www.aljazeera.com/news/2026/12/5/december-6-deadline-looms-for-israels-government-where-do-things-stand"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-07-w-fed-faiz",
-   "topic": "Ekonomi · Faiz",
+   "id": "2026-12-11-w-senato-butce",
+   "topic": "ABD · Bütçe",
    "importance": 2,
    "mustSee": false,
-   "title": "ABD Merkez Bankası (Fed) çarşamba faiz artırmaya hazırlanıyor",
-   "titleEn": "Fed set to raise rates again this week despite weak jobs report",
+   "title": "Son durum: Senato, hükümeti 19 Mart'a kadar fonlayan geçici bütçeyi bugün oyluyor; kısa bir kapanma riski sürüyor",
+   "titleEn": "Senate takes up the House stopgap on deadline day, with a brief overnight shutdown still possible",
    "en": [
-    "The US Federal Reserve holds its final policy meeting of the year on Tuesday and Wednesday, and markets see another quarter-point rate hike as all but certain.",
-    "Futures pricing points to roughly a 90-to-96% chance of a 25-basis-point increase, which would lift the benchmark range to 4.00%-4.25%.",
-    "The Fed resumed hiking in September for the first time in three years, as inflation proved stickier than expected.",
-    "Even a surprise drop of 6,000 jobs in November has not changed traders' expectations.",
-    "Investors will focus on the Fed's new projections for 2027 and on Chair Kevin Warsh's press conference for clues about whether more hikes are coming early next year.",
-    "Higher US rates tend to strengthen the dollar and raise borrowing costs around the world, including in emerging markets."
+    "The US Senate is voting on Friday, the day government funding runs out, on a House-passed stopgap that would keep most agencies open until March 19.",
+    "Majority Leader John Thune switched to the House bill after his larger year-end package, which bundled the defence and farm bills, failed in a test vote on Wednesday night.",
+    "The House had passed the stopgap by a lopsided 344-74, and President Trump told ABC News he expects a shutdown to be avoided.",
+    "Senators Tammy Duckworth and Tim Kaine pushed to add a cut-off of funding for the Iran war, but the amendment was left out of the final bill.",
+    "The first procedural vote needs 60 votes and is expected to pass, but Senate rules allow up to 30 more hours of debate, so a single objection could push the final vote past midnight.",
+    "That would mean a short shutdown with little practical impact, before the bill reaches the president's desk."
    ],
    "speak": [
-    "The Fed is expected to raise interest rates on Wednesday.",
-    "Most traders think it's almost a sure thing.",
-    "The bigger question is what happens next year.",
-    "Higher rates usually mean loans and mortgages get more expensive."
+    "The Senate is voting today to keep the government open.",
+    "Most people expect it to pass, but one senator could slow it down.",
+    "If that happens, there might be a very short shutdown over the weekend.",
+    "The money only lasts until March, so they'll be fighting again soon."
    ],
    "vocab": [
     [
-     "all but certain",
-     "neredeyse kesin"
+     "stopgap",
+     "geçici (ara) çözüm, geçici bütçe"
     ],
     [
-     "basis point",
-     "baz puan (yüzde 0,01)"
+     "lopsided",
+     "ezici, tek taraflı"
+    ],
+    [
+     "procedural vote",
+     "usul oylaması"
+    ],
+    [
+     "bundle",
+     "bir paket halinde birleştirmek"
+    ],
+    [
+     "objection",
+     "itiraz"
+    ]
+   ],
+   "image": {
+    "src": "img/2026-12-11-w-senato-butce.jpg",
+    "alt": "US Capitol at dusk as seen from the eastern side",
+    "credit": "Foto: Martin Falbisoner · CC BY-SA 3.0 · Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Capitol_at_Dusk_2.jpg"
+   },
+   "videos": [
+    {
+     "title": "YouTube: bu haftanın İngilizce videoları",
+     "url": "https://www.youtube.com/results?search_query=Senate+vote+government+shutdown+stopgap&sp=EgIIAw%253D%253D",
+     "source": "YouTube · EN"
+    }
+   ],
+   "sources": [
+    {
+     "name": "NBC News",
+     "url": "https://www.nbcnews.com/politics/trump-administration/live-blog/trump-senate-government-shutdown-congress-nvidia-live-updates-rcna614013"
+    },
+    {
+     "name": "Yahoo News",
+     "url": "https://www.yahoo.com/news/politics/articles/senate-tees-friday-test-vote-144411827.html"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-w-wall-street-banka",
+   "topic": "Ekonomi · Piyasalar",
+   "importance": 2,
+   "mustSee": false,
+   "title": "Wall Street sert düşüşün ardından toparlanmaya çalışıyor; ABD'nin en büyük 10 bankasından 8'i ayı piyasasında",
+   "titleEn": "Wall Street steadies after Thursday's rout, but eight of America's ten biggest banks slide into a bear market",
+   "en": [
+    "US stocks clawed back some ground on Friday after Thursday's sell-off, when the Dow lost almost 1,600 points and the S&P 500 fell nearly 3%.",
+    "Falling oil prices helped, but all three major indexes were still on track for weekly losses of about 3%.",
+    "The damage has spread well beyond tech: eight of the ten largest US banks are now in bear-market territory, with Goldman Sachs, Bank of America and Morgan Stanley each down around 30% from recent highs.",
+    "Investors are worried that interest rates will keep rising, after the Fed lifted rates this week and inflation stayed sticky, while doubts about the AI building boom weigh on chipmakers.",
+    "Nvidia slipped to its lowest level since May 2025, nearly half its October peak, and Texas has delayed about 18 AI data-centre projects.",
+    "Abroad, the mood was gloomier, with South Korea's Kospi down 5.4% and Japan's Nikkei down 3.8%."
+   ],
+   "speak": [
+    "The stock market bounced back a little today after a really bad Thursday.",
+    "The main reason people are nervous is higher interest rates.",
+    "Even big banks have lost about thirty percent of their value.",
+    "I think a lot of investors are just waiting to see what happens next."
+   ],
+   "vocab": [
+    [
+     "claw back",
+     "(kaybı) zorlukla geri almak"
+    ],
+    [
+     "rout",
+     "çöküş, bozgun"
+    ],
+    [
+     "bear-market territory",
+     "ayı piyasası bölgesi (%20+ düşüş)"
     ],
     [
      "sticky inflation",
      "inatçı enflasyon"
     ],
     [
-     "clues",
-     "ipuçları"
-    ],
-    [
-     "borrowing costs",
-     "borçlanma maliyetleri"
+     "weigh on",
+     "baskı yapmak"
     ]
    ],
    "image": {
-    "src": "img/2026-12-07-w-fed-faiz.jpg",
-    "alt": "The Marriner S. Eccles Federal Reserve Board Building in Washington",
-    "credit": "Foto: AgnosticPreachersKid · CC BY-SA 3.0 · Wikimedia Commons",
-    "page": "https://commons.wikimedia.org/wiki/File:Marriner_S._Eccles_Federal_Reserve_Board_Building.jpg"
+    "src": "img/2026-12-11-w-wall-street-banka.jpg",
+    "alt": "Intersection of Broad Street and Wall Street with New York Stock Exchange and the Federal Hall.\n\n\n\n\n\n\nThis is an image of a place or buildin",
+    "credit": "Foto: Arild Vågen · CC BY-SA 4.0 · Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_August_2017_02.jpg"
    },
    "videos": [
     {
      "title": "YouTube: bu haftanın İngilizce videoları",
-     "url": "https://www.youtube.com/results?search_query=Federal+Reserve+December+rate+decision+preview&sp=EgIIAw%253D%253D",
+     "url": "https://www.youtube.com/results?search_query=stock+market+today+Dow+banks+bear+market&sp=EgIIAw%253D%253D",
      "source": "YouTube · EN"
     }
    ],
    "sources": [
     {
      "name": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/economy/policy/articles/fed-meets-dec-8-9-203815957.html"
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-11-dow-sp-500-nasdaq-091820304.html"
     },
     {
-     "name": "TradingKey",
-     "url": "https://www.tradingkey.com/analysis/commodities/metal/262335505-us-december-fomc-preview-weak-payrolls-fed-hike-expectations-gold-tradingkey"
+     "name": "BBC (Yahoo Finance)",
+     "url": "https://finance.yahoo.com/energy/articles/oil-price-falls-lowest-since-131902587.html"
     }
    ]
   },
   {
-   "id": "2026-12-07-w-gambiya-secim",
-   "topic": "Afrika · Seçim",
-   "importance": 1,
+   "id": "2026-12-11-w-abd-siber",
+   "topic": "ABD · Siber güvenlik",
+   "importance": 2,
    "mustSee": false,
-   "title": "Gambiya'da Barrow üçüncü kez cumhurbaşkanı seçildi",
-   "titleEn": "Gambia's Barrow wins third term as rival concedes",
+   "title": "ABD Siber Komutanlığı yabancı bir aktör tarafından hacklendi; yapay zekâ destekli saldırılar 17 eyaletin işsizlik sitelerini vurdu",
+   "titleEn": "US Cyber Command is hacked by a foreign adversary as AI-assisted attacks knock out state unemployment websites",
    "en": [
-    "Gambia's President Adama Barrow has won a third term after the electoral commission declared him the winner of Saturday's presidential election.",
-    "Barrow took about 39% of the vote, ahead of veteran opposition leader Ousainou Darboe with roughly 35%, a margin of around 37,500 votes.",
-    "Darboe conceded within hours, which observers see as a welcome sign in a region where disputed elections have often led to unrest.",
-    "Barrow, a former security guard, first came to power in 2016 when he unexpectedly defeated the long-time ruler Yahya Jammeh.",
-    "He had once pledged to introduce a two-term limit, but the constitution still has none, and critics say his decision to run again undermines that promise."
+    "US Cyber Command, the military unit meant to defend the country's networks, was recently hacked by a foreign adversary, according to NBC News, following earlier intrusions at the FBI and CIA.",
+    "The New York Times has linked the breaches most likely to China-based hackers and described them as a sign of a rapidly escalating threat.",
+    "Separately, AI-assisted cyberattacks hit unemployment insurance websites in 17 states, taking systems offline in at least seven, including Texas, Maryland and New Jersey.",
+    "Breaches were also reported at the Defense Department and at several companies, including American Express, and a State Department payment system was shut down.",
+    "Former cybersecurity chief Chris Krebs warned that AI tools now let attackers move faster than defenders can respond, and that there may be more intrusions than responders can handle.",
+    "A Senate committee on Friday advanced the nomination of Michael LoSapio to lead CISA, the civilian cyber-defence agency, a post that has been vacant for almost two years."
    ],
    "speak": [
-    "Gambia's president just won a third term.",
-    "His main rival accepted the result pretty quickly.",
-    "That's good news for stability in the region.",
-    "Some people say he broke his promise about term limits."
+    "Hackers broke into the US military's own cyber unit.",
+    "It looks like AI is making these attacks faster and easier.",
+    "Some states couldn't even run their unemployment websites.",
+    "I think this problem is going to get bigger next year."
    ],
    "vocab": [
     [
-     "concede",
-     "yenilgiyi kabul etmek"
+     "adversary",
+     "hasım, düşman"
     ],
     [
-     "margin",
-     "fark"
+     "intrusion",
+     "izinsiz giriş, sızma"
     ],
     [
-     "veteran",
-     "kıdemli, deneyimli"
+     "knock out",
+     "devre dışı bırakmak"
     ],
     [
-     "unrest",
-     "huzursuzluk, karışıklık"
+     "escalating",
+     "tırmanan"
     ],
     [
-     "undermine",
-     "zayıflatmak, baltalamak"
+     "vacant",
+     "boş (makam)"
     ]
    ],
    "image": {
-    "src": "img/2026-12-07-w-gambiya-secim.jpg",
-    "alt": "Adama Barrow at his 2017 inauguration in Banjul",
-    "credit": "Foto: Chrisroberts-192 · CC BY-SA 4.0 · Wikimedia Commons",
-    "page": "https://commons.wikimedia.org/wiki/File:52nd_Independence_Anniversary_Celebrations_and_Inauguration_of_His_Excellency_Mr._Adama_Barrow_President_of_the_Republic_of_The_Gambia_Saturday_18th_February_2017.jpg"
+    "src": "img/2026-12-11-w-abd-siber.jpg",
+    "alt": "Headquarters of the NSA at Fort Meade, Maryland.",
+    "credit": "Foto: National Security Agency · Public domain · Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:National_Security_Agency_headquarters,_Fort_Meade,_Maryland.jpg"
    },
    "videos": [
     {
      "title": "YouTube: bu haftanın İngilizce videoları",
-     "url": "https://www.youtube.com/results?search_query=Gambia+election+Barrow+third+term&sp=EgIIAw%253D%253D",
+     "url": "https://www.youtube.com/results?search_query=Cyber+Command+hacked+AI+cyberattacks&sp=EgIIAw%253D%253D",
      "source": "YouTube · EN"
     }
    ],
    "sources": [
     {
-     "name": "Al Jazeera",
-     "url": "https://www.aljazeera.com/news/2026/12/6/the-gambias-incumbent-barrow-re-elected-for-third-presidential-term"
+     "name": "NBC News",
+     "url": "https://www.nbcnews.com/politics/trump-administration/live-blog/trump-senate-government-shutdown-congress-nvidia-live-updates-rcna614013"
     },
     {
-     "name": "Reuters (The Star)",
-     "url": "https://www.thestar.com.my/news/world/2026/12/01/gambia039s-barrow-security-guard-turned-president-seeks-third-term"
+     "name": "Just Security (NBC, NYT, Axios)",
+     "url": "https://www.justsecurity.org/178219/early-edition-december-11-2026/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-w-nvidia-kiralama",
+   "topic": "Teknoloji · Nvidia",
+   "importance": 2,
+   "mustSee": false,
+   "title": "Son durum: Kongre üyeleri Huang ifadesini 'karşı istihbarat felaketi' diye nitelendirdi; Nvidia aracılara çip satışını bırakıp kiralamaya geçiyor",
+   "titleEn": "Lawmakers call the Nvidia affair a 'counterintelligence catastrophe' as the company stops selling chips to overseas middlemen",
+   "en": [
+    "Members of the House Intelligence Committee from both parties said they were left with many unanswered questions after closed-door testimony from Nvidia chief executive Jensen Huang.",
+    "Representative Jim Himes, the committee's top Democrat, called the matter a \"counterintelligence catastrophe\".",
+    "Huang apologised for what he called \"poor judgment\" over his relationship with an executive of Megaspeed, a company suspected of links to Chinese intelligence and of funnelling chips to China.",
+    "He said Nvidia would stop selling chips outright to overseas intermediaries and would instead lease supercomputers assembled by approved partners, a change aimed at keeping track of where its hardware ends up.",
+    "The company's board has already cut Huang's salary to $1 and disclosed probes by the Justice Department, the Commerce Department and the SEC.",
+    "The scandal is adding to pressure on Nvidia's shares, which are down nearly half from their October record."
+   ],
+   "speak": [
+    "Nvidia's boss answered questions from Congress again this week.",
+    "Lawmakers from both parties say they are still not satisfied.",
+    "From now on, Nvidia will rent out its computers instead of selling chips to middlemen.",
+    "The main reason is to stop its chips from ending up in China."
+   ],
+   "vocab": [
+    [
+     "closed-door",
+     "kapalı kapılar ardında"
+    ],
+    [
+     "counterintelligence",
+     "karşı istihbarat"
+    ],
+    [
+     "funnel",
+     "(gizlice) aktarmak"
+    ],
+    [
+     "intermediary",
+     "aracı"
+    ],
+    [
+     "lease",
+     "kiralamak"
+    ]
+   ],
+   "image": {
+    "src": "img/2026-12-11-w-nvidia-kiralama.jpg",
+    "alt": "Nvidia headquarters in Santa Clara, California. Photographed by user Coolcaesar on August 4, 2018.",
+    "credit": "Foto: Coolcaesar · CC BY-SA 4.0 · Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_Headquarters.jpg"
+   },
+   "videos": [
+    {
+     "title": "YouTube: bu haftanın İngilizce videoları",
+     "url": "https://www.youtube.com/results?search_query=Jensen+Huang+House+Intelligence+Committee+Nvidia&sp=EgIIAw%253D%253D",
+     "source": "YouTube · EN"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Just Security (CNN, NYT)",
+     "url": "https://www.justsecurity.org/178219/early-edition-december-11-2026/"
+    },
+    {
+     "name": "NBC News",
+     "url": "https://www.nbcnews.com/politics/trump-administration/live-blog/trump-senate-government-shutdown-congress-nvidia-live-updates-rcna614013"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-w-japonya-fuze",
+   "topic": "Asya · Güvenlik",
+   "importance": 2,
+   "mustSee": false,
+   "title": "Japonya, Rusya'nın uyarılarına rağmen uzun menzilli Type-25 füzelerini Hokkaido'ya konuşlandırıyor",
+   "titleEn": "Japan moves to station long-range missiles to Hokkaido near the disputed Kurils, defying Russian threats of countermeasures",
+   "en": [
+    "Japan is set to start deploying its new Type-25 long-range missiles at Camp Kamifurano in central Hokkaido from Friday, according to Japanese media, despite sharp protests from Moscow.",
+    "The site is roughly 200 kilometres from Kunashir, one of the four islands the Soviet Union seized from Japan at the end of the Second World War and which Russia still controls.",
+    "Russia's foreign ministry called the move \"absolutely unacceptable\" and warned it would be compelled to take countermeasures to offset the threat.",
+    "The Type-25, which reportedly has a range of about 1,000 kilometres, was first stationed at Camp Fuji in March as part of Japan's push to build a counterstrike capability.",
+    "The deployment comes as Prime Minister Sanae Takaichi's government prepares to revise Japan's three key security documents later this month, with defence spending set to rise sharply over the next five years.",
+    "The decision adds a new flashpoint in the Far East at a time when Russia is also building up forces in Kaliningrad, on NATO's eastern flank."
+   ],
+   "speak": [
+    "Japan is putting new long-range missiles on its northern island.",
+    "Russia is angry and says it will respond.",
+    "The base is close to islands that both countries claim.",
+    "It looks like tensions in Asia are rising, too."
+   ],
+   "vocab": [
+    [
+     "deploy",
+     "konuşlandırmak"
+    ],
+    [
+     "disputed",
+     "üzerinde anlaşmazlık olan"
+    ],
+    [
+     "countermeasure",
+     "karşı önlem"
+    ],
+    [
+     "offset",
+     "dengelemek, telafi etmek"
+    ],
+    [
+     "flashpoint",
+     "gerginlik noktası"
+    ]
+   ],
+   "image": {
+    "src": "img/2026-12-11-w-japonya-fuze.jpg",
+    "alt": "千望峠から見下ろす上富良野町の市街地と十勝岳連峰。中央が十勝岳、左端が美瑛富士、右端が富良野岳。",
+    "credit": "Foto: Soica2001 (talk) · Public domain · Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Kamifurano_view_from_Senbo_pass.JPG"
+   },
+   "videos": [
+    {
+     "title": "YouTube: bu haftanın İngilizce videoları",
+     "url": "https://www.youtube.com/results?search_query=Japan+Type-25+missile+Hokkaido+Russia&sp=EgIIAw%253D%253D",
+     "source": "YouTube · EN"
+    }
+   ],
+   "sources": [
+    {
+     "name": "The Defense Post",
+     "url": "https://thedefensepost.com/2026/12/09/russia-countermeasures-japan-missiles/"
+    },
+    {
+     "name": "Just Security (AFP via The Guardian)",
+     "url": "https://www.justsecurity.org/178219/early-edition-december-11-2026/"
     }
    ]
   }

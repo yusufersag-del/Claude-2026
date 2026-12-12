@@ -226,8 +226,10 @@ function card(it){
   const sents=(it.en||[]).map((s,i)=>`<p class="sent" data-id="${esc(it.id)}" data-i="${i}"><button class="sp" aria-label="Cümleyi dinle">${ICON.play}</button><span class="st">${words(s)}</span></p>`).join('');
   const voc=(it.vocab||[]).map(([e,t],i)=>{const has=!!cards[cardId(e)];return `<dt>${esc(e)} <button class="addc" data-addcard="${esc(it.id)}" data-vi="${i}" ${has?'disabled aria-label="Kartlarda"':'aria-label="Kartlara ekle"'}>${has?'✓':'+'}</button></dt><dd>${esc(t)}</dd>`}).join('');
   const src=(it.sources||[]).map(s=>safeUrl(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)).join(' · ');
-  const im=it.image&&/^img\/[\w.-]+$/.test(it.image.src||'')?it.image:null;
-  const fig=im?`<figure class="fig"><img src="${esc(im.src)}" alt="${esc(im.alt)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${esc(im.credit)}</figcaption></figure>`:'';
+  const im=it.image&&/^(img\/|db:)[\w.-]+$/.test(it.image.src||'')?it.image:null;
+  const isDb=im&&im.src.startsWith('db:');
+  const fig=!im?'':isDb?(imgFail[im.src.slice(3)]?'':`<figure class="fig"><img ${imgUrl[im.src.slice(3)]?`src="${imgUrl[im.src.slice(3)]}"`:''} data-dbimg="${esc(im.src.slice(3))}" alt="${esc(im.alt)}"><figcaption>${esc(im.credit)}</figcaption></figure>`)
+    :`<figure class="fig"><img src="${esc(im.src)}" alt="${esc(im.alt)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${esc(im.credit)}</figcaption></figure>`;
   const vids=(it.videos||[]).filter(v=>safeUrl(v.url)).map(v=>`<a href="${esc(v.url)}" target="_blank" rel="noopener">${ICON.play}<span>${esc(v.title)}</span><small>${esc(v.source||'')}</small></a>`).join('');
   const rb=(v,cls)=>`<button class="btn ${cls}" data-rate="${v}" data-id="${esc(it.id)}" aria-pressed="${r==v}">${LBL[v]}</button>`;
   return `<article id="a-${esc(it.id)}">
@@ -260,6 +262,7 @@ function render(){
   if(!news)return;
   const items=news[s]||[];
   $('#list').innerHTML=items.length?items.map(card).join(''):'<p class="empty">Bu bölümde haber yok.</p>';
+  loadDbImages();
   renderFollow();
 }
 
@@ -499,14 +502,33 @@ addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 markRate();
 
 /* ---------- load ---------- */
-fetch('news.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+/* The scheduled edition run writes the newest edition to db baski/guncel (and its images to gorsel/<id>);
+   news.json is only the fallback that ships with the page. Whichever is newer is shown. */
+function setNews(d){
+  if(!d||!d.edition||!Array.isArray(d.world)||!Array.isArray(d.tr))return;
+  if(news&&String(news.edition.generatedAt||'')>=String(d.edition.generatedAt||''))return;
   news=d;
   $('#edLabel').textContent=d.edition.label;$('#nextEd').textContent=nextEdition();
   $('#lvl').textContent=d.level||'';
   $('#edNote').textContent=d.note||'';
   $('#cTr').textContent=d.tr.length;$('#cW').textContent=d.world.length;
   render();ensureDaily();
-}).catch(()=>{$('#list').innerHTML='<p class="empty">Haberler yüklenemedi. Sayfayı yenile.</p>'});
+}
+fetch('news.json',{cache:'no-store'}).then(r=>r.json()).then(setNews).catch(()=>{if(!news)$('#list').innerHTML='<p class="empty">Haberler yükleniyor…</p>'});
+const imgUrl={},imgFail={},imgBusy={};
+async function loadDbImages(){
+  if(!db)return;
+  document.querySelectorAll('img[data-dbimg]:not([src])').forEach(async el=>{
+    const id=el.dataset.dbimg;if(imgBusy[id])return;imgBusy[id]=1;
+    try{
+      const snap=await db.doc('gorsel/'+id).get();const g=snap.exists?snap.data():null;
+      if(!g||typeof g.b64!=='string'||!/^image\/(jpeg|png|webp)$/.test(g.mime||''))throw 0;
+      const bin=atob(g.b64);const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+      imgUrl[id]=URL.createObjectURL(new Blob([u8],{type:g.mime}));
+      document.querySelectorAll(`img[data-dbimg="${CSS.escape(id)}"]`).forEach(x=>x.src=imgUrl[id]);
+    }catch(e){imgFail[id]=1;document.querySelectorAll(`img[data-dbimg="${CSS.escape(id)}"]`).forEach(x=>x.closest('figure')?.remove())}
+  });
+}
 render();
 let dbTimer=setTimeout(()=>{if(!cardsReady){cardsReady=true;ensureDaily()}},10000);
 
@@ -524,6 +546,9 @@ if(window.claude&&claude.use){
   }).catch(()=>{});
   claude.use('db').then(d=>{
     if(!d){clearTimeout(dbTimer);cardsReady=true;ensureDaily();return}db=d;
+    const ed=d.doc('baski/guncel');const useEd=snap=>{if(!snap||!snap.exists)return;const x=snap.data();
+      try{setNews(typeof x.json==='string'?JSON.parse(x.json):x.json)}catch(e){console.warn('baski',e)}loadDbImages()};
+    if(ed.onSnapshot)ed.onSnapshot(useEd,err=>console.warn('baski',err));else ed.get().then(useEd).catch(()=>{});
     d.collection('cards').onSnapshot(snap=>{
       if(snap.metadata.hasPendingWrites||snap.metadata.fromCache)return;
       const m={};snap.docs.forEach(x=>{if(x.exists)m[x.id]=x.data()});
