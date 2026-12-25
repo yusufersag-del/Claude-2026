@@ -7,6 +7,8 @@
 | 2 | Canadian Wildlife, Bold & Easy | Yetişkin, hediye, turist | 40 çizimin ilk 10'u hazır, onay bekliyor |
 | 3 | My First Words / Mes premiers mots, İngilizce-Fransızca (öneri) | 2–5 yaş, Kanadalı aileler | Başlanmadı |
 
+**Kitap 2 sıralama kuralı:** Siyah ayı başta (2. çizim), kutup ayısı ve yavrusu sonda (yaklaşık 35. çizim). Birbirine benzeyen hayvanlar yan yana konmaz, arka kapakta da birlikte gösterilmez.
+
 ## Kitap 1: KDP'ye girilecek bilgiler
 - **Language:** English
 - **Title:** Big & Bold Quilt Blocks

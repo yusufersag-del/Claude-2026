@@ -230,4 +230,5 @@ def owl2():
     for x,y,a,l in ((372,196,80,28),(520,300,80,28),(518,356,85,26),(520,430,80,28),(545,520,80,28),(556,590,85,26),(366,398,88,24),(478,680,110,26)):
         q=fur((x,y,a,l)); o+=q+g(q,700,0,1,0,True)
     return o
-BATCH1=[("Moose",moose2),("Black Bear",bear2),("Gray Wolf",wolf),("Red Fox",fox),("Canada Geese",geese),("Orca",orca),("Polar Bear and Cub",polar),("Beaver",beaver2),("Great Horned Owl",owl2),("Common Loon",loon)]
+# Final book order: Black Bear near the start (page 2), Polar Bear and Cub near the end (about 35 of 40)
+BATCH1=[("Moose",moose2),("Black Bear",bear2),("Gray Wolf",wolf),("Red Fox",fox),("Canada Geese",geese),("Orca",orca),("Beaver",beaver2),("Great Horned Owl",owl2),("Common Loon",loon),("Polar Bear and Cub",polar)]
