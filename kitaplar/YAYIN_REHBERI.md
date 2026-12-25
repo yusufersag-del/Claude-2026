@@ -4,7 +4,7 @@
 | # | Kitap | Hedef kitle | Durum |
 |---|---|---|---|
 | 1 | Big & Bold Quilt Blocks | Yetişkin, 60+, quilt sevenler | Dosyalar hazır, deneme baskısı bekliyor |
-| 2 | Canadian Wildlife, Bold & Easy | Yetişkin, hediye, turist | 5 örnek sayfa hazır, onay bekliyor |
+| 2 | Canadian Wildlife, Bold & Easy | Yetişkin, hediye, turist | 40 çizimin ilk 10'u hazır, onay bekliyor |
 | 3 | My First Words / Mes premiers mots, İngilizce-Fransızca (öneri) | 2–5 yaş, Kanadalı aileler | Başlanmadı |
 
 ## Kitap 1: KDP'ye girilecek bilgiler
