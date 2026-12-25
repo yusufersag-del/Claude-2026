@@ -3,15 +3,15 @@
 ## Kitaplar
 | # | Kitap | Hedef kitle | Durum |
 |---|---|---|---|
-| 1 | Big & Bold Quilt Blocks | Yetişkin, 60+, quilt sevenler | Taslak hazır |
-| 2 | Canadian Wildlife, Bold & Easy (öneri) | Yetişkin, hediye, turist | Başlanmadı |
+| 1 | Big & Bold Quilt Blocks | Yetişkin, 60+, quilt sevenler | Dosyalar hazır, deneme baskısı bekliyor |
+| 2 | Canadian Wildlife, Bold & Easy | Yetişkin, hediye, turist | 5 örnek sayfa hazır, onay bekliyor |
 | 3 | My First Words / Mes premiers mots, İngilizce-Fransızca (öneri) | 2–5 yaş, Kanadalı aileler | Başlanmadı |
 
 ## Kitap 1: KDP'ye girilecek bilgiler
 - **Language:** English
 - **Title:** Big & Bold Quilt Blocks
 - **Subtitle:** 50 Large Print Designs: An Easy Coloring Book for Adults and Seniors
-- **Author:** (yazar adınız veya takma adınız)
+- **Author:** Joseph Wingate (takma ad; hesap, vergi ve banka bilgilerinde gerçek adınız)
 - **AI-generated content:** Yes. Görseller ve metinler yapay zekâ ile üretildi; doğru beyan edin.
 - **Publishing rights:** I own the copyright and I hold necessary publishing rights
 - **ISBN:** ücretsiz KDP ISBN
@@ -42,12 +42,33 @@ A thoughtful gift for quilters, parents, grandparents and anyone who enjoys a qu
 6. relaxing stress relief for beginners
 7. grandma gift crafts hobby
 
-## Yayın adımları
-1. kdp.amazon.com'da hesap açın, vergi formunda Kanada mukimi olduğunuzu ve SIN bilginizi girin.
-2. Yazar adını bana söyleyin veya `01-quilt/uret.py` içindeki `AUTHOR` alanına yazıp `python3 uret.py` çalıştırın.
-3. Bilgileri girin, iki PDF'yi yükleyin, Print Previewer'daki uyarıları kontrol edin.
-4. Yayınlamadan önce **deneme baskısı (proof)** sipariş edin. Çizgi kalınlığına, kenarlara ve kapak rengine bakın.
-5. Sorun yoksa yayınlayın.
+## Sizin yapacaklarınız, sırayla
+
+### A. Hesap (bugün başlayabilir)
+- [ ] kdp.amazon.com'a girin, mevcut Amazon hesabınızla veya yeni bir hesapla açın. Yalnızca **bir** KDP hesabı açın.
+- [ ] Ad, adres, doğum tarihi: **gerçek bilgileriniz**, kimlikteki yazımla aynı.
+- [ ] İki adımlı doğrulamayı (telefon) açın.
+- [ ] Getting Paid: kendi adınıza Kanada banka hesabı (transit, institution, account number).
+- [ ] Tax Information: bireysel, ABD vergi mükellefi değil, mukim ülke Kanada, vergi numarası olarak SIN. Anlaşma (treaty) sorusunda Kanada'yı seçin; sonuçta kesinti oranını kontrol edin. Durumunuz farklıysa (ABD vatandaşlığı, green card, şirket) önce muhasebeciye sorun.
+- [ ] İstenirse kimlik doğrulaması: pasaport, ehliyet veya PR kartı.
+
+### B. Kitap 1'i yükleme
+- [ ] Create > Paperback. Bu dosyadaki bilgileri kopyalayın. Yazar: Joseph Wingate.
+- [ ] Ücretsiz ISBN, siyah-beyaz, beyaz kâğıt, 8.5 x 11, No Bleed, Matte.
+- [ ] interior.pdf ve cover.pdf dosyalarını yükleyin, yapay zekâ sorusuna Yes deyin.
+- [ ] Print Previewer'ı açın. Uyarı varsa ekran görüntüsünü Claude'a gönderin, yoksa Approve.
+- [ ] Fiyat: 13,99 CAD ve 9,99 USD. **Publish'e basmayın, taslak olarak kaydedin.**
+
+### C. Deneme baskısı
+- [ ] Bookshelf > kitabın yanındaki üç nokta > Request Printed Proofs > 1 adet, Amazon.ca.
+- [ ] E-postayla gelen bağlantıdan siparişi ödeyin.
+- [ ] Kitap gelince birkaç sayfa boyayın. Çizgi, kenar boşluğu, kapak rengi, sırt yazısı ve kalemin arkaya geçmesine bakın; fotoğraf çekin.
+
+### D. Yayın ve sonrası
+- [ ] Düzeltme gerekmiyorsa Publish.
+- [ ] Yorumlar: aile ve arkadaşlardan yorum istemeyin, yorum satın almayın. Hesap riski doğurur.
+- [ ] Ayda bir satış raporunun ekran görüntüsünü Claude'a gönderin (banka ve vergi bilgisi görünmeden).
+- [ ] Gelir ve gider makbuzlarını saklayın, Kanada vergi beyanınıza ekleyin.
 
 ## 90 günlük karar kuralı
 - Toplam bütçe en fazla 200 CAD, reklam yok.

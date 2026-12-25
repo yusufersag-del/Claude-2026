@@ -7,7 +7,8 @@ import desenler as d
 F='/usr/share/fonts/truetype/dejavu/'
 pdfmetrics.registerFont(TTFont('S',F+'DejaVuSans.ttf')); pdfmetrics.registerFont(TTFont('B',F+'DejaVuSans-Bold.ttf'))
 TITLE="Big & Bold Quilt Blocks"; YEAR=2027
-AUTHOR=""   # pen name; must match the KDP listing
+AUTHOR="Joseph Wingate"   # pen name; must match the KDP listing
+PRESS="Maple Wing Press"
 W,H=612,792; LW=2.6
 PAL=['#C8453B','#F2B441','#2F6F73','#F6E7CB','#E58A5B','#8DB8A0','#2E4057','#F3C9B5']
 
@@ -50,6 +51,7 @@ def interior():
     c.showPage()
     text(c,130,f"© {YEAR} {AUTHOR}".strip()+(". " if AUTHOR else " ")+"All rights reserved.",10)
     text(c,112,"No part of this book may be reproduced or sold without written permission.",10)
+    text(c,148,PRESS,11,"B")
     text(c,94,"Traditional quilt block names are used descriptively.",10); c.showPage()
     text(c,680,"Welcome!",32,'B')
     for i,t in enumerate(["Thick lines. Big shapes. Easy on the eyes.","","Each design is on its own page, with a blank back,","so you never lose a picture to the other side.","",
