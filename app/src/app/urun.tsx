@@ -2,7 +2,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { type ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SymbolsCard } from '@/components/SymbolsCard';
 import { VERDICT_COLOR, VERDICT_ICON } from '@/components/verdict';
 import { analyze, Analysis, Finding } from '@/lib/halalEngine';
@@ -46,7 +46,6 @@ function IngredientEntry({ askName, canShare, onAnalyze, autoPrompt, initialText
   const { t } = useT();
   const [text, setText] = useState(initialText ?? '');
   const [name, setName] = useState('');
-  const [share, setShare] = useState(true);
   const [reading, setReading] = useState(false);
   const [read, setRead] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -60,7 +59,7 @@ function IngredientEntry({ askName, canShare, onAnalyze, autoPrompt, initialText
         // Okunan metin hemen analiz edilir; kullanıcı sonuç ekranından "Metni düzelt" ile geri dönebilir.
         setText(found);
         setRead(true);
-        onAnalyze(found, name.trim(), canShare && share);
+        onAnalyze(found, name.trim(), canShare);
       }
     } catch (e) {
       const key = (typeof e === 'string' ? e : 'failed') as OcrError;
@@ -132,20 +131,11 @@ function IngredientEntry({ askName, canShare, onAnalyze, autoPrompt, initialText
       <Pressable
         style={[styles.primaryBtn, { alignSelf: 'stretch', alignItems: 'center' }, !text.trim() && { opacity: 0.5 }]}
         disabled={!text.trim()}
-        onPress={() => onAnalyze(text.trim(), name.trim(), canShare && share)}
+        onPress={() => onAnalyze(text.trim(), name.trim(), canShare)}
         accessibilityRole="button"
       >
         <Text style={styles.primaryText}>{t.halal.analyze}</Text>
       </Pressable>
-      {canShare && (
-        <View style={styles.shareRow}>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.shareTitle}>{t.halal.shareTitle}</Text>
-            <Text style={styles.muted}>{t.halal.shareNote}</Text>
-          </View>
-          <Switch value={share} onValueChange={setShare} trackColor={{ true: colors.gold, false: colors.border }} thumbColor={colors.text} />
-        </View>
-      )}
     </View>
   );
 }
@@ -218,10 +208,23 @@ export default function ProductScreen() {
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const editTyped = () => {
     setDraft(typed ?? '');
+    setPendingShare(null);
     setTyped(null);
   };
   const [typedName, setTypedName] = useState('');
   const [shared, setShared] = useState(false);
+  // Paylaşım kullanıcıya sorulur; onay verene kadar bekler.
+  const [pendingShare, setPendingShare] = useState<{ name: string; brand: string; ingredientsText: string } | null>(null);
+  const [sharing, setSharing] = useState(false);
+  const confirmShare = () => {
+    if (!code || !pendingShare) return;
+    setSharing(true);
+    shareCommunity(code, pendingShare).then((ok) => {
+      setShared(ok);
+      setSharing(false);
+      setPendingShare(null);
+    });
+  };
   const [showAlcNote, setShowAlcNote] = useState(false);
   const fromOff = state.kind === 'ready' ? state.product : undefined;
   // Ürün hiç bulunamadıysa kullanıcının yazdığı adla gösterilir.
@@ -240,7 +243,8 @@ export default function ProductScreen() {
       const brand = fromOff?.brand ?? '';
       const a = analyze({ ingredientsText: text, labels: fromOff?.labels });
       addScan({ code, name: productName, brand, verdict: a.verdict, certified: a.certified, at: Date.now() });
-      if (share) shareCommunity(code, { name: productName, brand, ingredientsText: text }).then(setShared);
+      setShared(false);
+      setPendingShare(share ? { name: productName, brand, ingredientsText: text } : null);
     }
   };
 
@@ -367,13 +371,6 @@ export default function ProductScreen() {
               </View>
             )}
 
-            {shared && (
-              <View style={styles.communityBox}>
-                <Ionicons name="heart-outline" size={20} color={colors.gold} />
-                <Text style={[styles.muted, { flex: 1, color: colors.text }]}>{t.halal.sharedThanks}</Text>
-              </View>
-            )}
-
             <View style={[styles.verdict, { borderColor: VERDICT_COLOR[current.analysis.verdict] }]}>
               <Ionicons
                 name={certifiedOk || logoOk ? 'shield-checkmark' : VERDICT_ICON[current.analysis.verdict]}
@@ -431,6 +428,38 @@ export default function ProductScreen() {
                 <Pressable onPress={() => setShowAlcNote((v) => !v)} hitSlop={8} accessibilityRole="button">
                   <Text style={styles.moreLink}>{showAlcNote ? t.halal.lessInfo : t.halal.moreInfo}</Text>
                 </Pressable>
+              </View>
+            )}
+
+            {pendingShare && (
+              <View style={[styles.communityBox, { flexDirection: 'column', alignItems: 'stretch', gap: space(3) }]}>
+                <View style={{ flexDirection: 'row', gap: space(3) }}>
+                  <Ionicons name="people-outline" size={20} color={colors.gold} />
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <Text style={styles.shareTitle}>{t.halal.shareAsk}</Text>
+                    <Text style={styles.muted}>{t.halal.shareNote}</Text>
+                  </View>
+                </View>
+                <View style={{ flexDirection: 'row', gap: space(3) }}>
+                  <Pressable style={[styles.outlineBtn, { flex: 1 }]} onPress={() => setPendingShare(null)} accessibilityRole="button">
+                    <Text style={styles.outlineBtnText}>{t.halal.shareNo}</Text>
+                  </Pressable>
+                  <Pressable
+                    style={[styles.outlineBtn, { flex: 1, backgroundColor: colors.gold, borderColor: colors.gold }]}
+                    onPress={confirmShare}
+                    disabled={sharing}
+                    accessibilityRole="button"
+                  >
+                    {sharing ? <ActivityIndicator color={colors.bg} /> : <Text style={[styles.outlineBtnText, { color: colors.bg }]}>{t.halal.shareYes}</Text>}
+                  </Pressable>
+                </View>
+              </View>
+            )}
+
+            {shared && (
+              <View style={styles.communityBox}>
+                <Ionicons name="heart-outline" size={20} color={colors.gold} />
+                <Text style={[styles.muted, { flex: 1, color: colors.text }]}>{t.halal.sharedThanks}</Text>
               </View>
             )}
 
