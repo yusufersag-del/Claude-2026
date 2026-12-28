@@ -16,7 +16,7 @@ Bu belge Play Console'da sırayla yapacaklarınızı ve formlara vereceğiniz ce
 | Gizlilik politikası | https://gethalalyst.com/privacy.html |
 | Mağaza metinleri (DE/TR/EN) | `MAGAZA_METINLERI.md` |
 | Simge, öne çıkan görsel | `magaza/` klasörü |
-| Ekran görüntüleri | `magaza/ekran-goruntuleri/google` (eski tasarım; test sürerken yenileyeceğim) |
+| Ekran görüntüleri (DE/TR/EN, yeni tasarım) | `magaza/ekran-goruntuleri/google/de`, `/tr`, `/en` |
 
 ---
 
@@ -92,8 +92,9 @@ Toplanan veri türleri:
 `MAGAZA_METINLERI.md` içindeki **Almanca** metinleri kopyalayın:
 - Uygulama adı (30), kısa açıklama (80), tam açıklama (4000)
 - Uygulama simgesi 512×512: `tasarim/` veya `magaza/` klasöründeki simge
-- Öne çıkan görsel 1024×500: `magaza/` klasörü
-- Telefon ekran görüntüleri: `magaza/ekran-goruntuleri/google/de`
+- Öne çıkan görsel 1024×500: `magaza/ekran-goruntuleri/google/de/one-cikan-gorsel.png`
+- Telefon ekran görüntüleri: `magaza/ekran-goruntuleri/google/de` (Türkçe için `/tr`, İngilizce için `/en`)
+- Öne çıkan görsel her dilde aynı klasörde: `one-cikan-gorsel.png`
 
 Ardından **Çeviri ekle** → Türkçe ve İngilizce için aynı alanları doldurun.
 

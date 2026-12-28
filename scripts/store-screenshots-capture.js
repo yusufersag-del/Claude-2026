@@ -24,7 +24,7 @@ const screens = [
 ];
 (async () => {
   const b = await chromium.launch();
-  for (const [lang, locale] of [['de', 'de-DE'], ['tr', 'tr-TR']]) {
+  for (const [lang, locale] of [['de', 'de-DE'], ['tr', 'tr-TR'], ['en', 'en-US']]) {
     const ctx = await b.newContext({ viewport: { width: 430, height: 932 }, deviceScaleFactor: 3, locale, timezoneId: 'Europe/Berlin' });
     await ctx.addInitScript((seed) => { for (const [k, v] of Object.entries(seed)) if (!localStorage.getItem(k)) localStorage.setItem(k, v); }, seed);
     await ctx.route('**/world.openfoodfacts.org/**', (r) => {
