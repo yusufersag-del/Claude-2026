@@ -10,7 +10,7 @@ Bu belge Play Console'da sırayla yapacaklarınızı ve formlara vereceğiniz ce
 ## Hazır olanlar (benden)
 | | Durum |
 |---|---|
-| Android uygulama paketi (.aab) | Expo'da derleniyor; indirme bağlantısını size vereceğim |
+| Android uygulama paketi (.aab) | Hazır (sürüm 1.0.0, versionCode 3): https://expo.dev/artifacts/eas/CrDP7L4VdLxm4W-y6yzoBvfgtDqnAUqsAn8VrO9EP5Y.aab — bağlantı yaklaşık 30 gün geçerli; süresi dolarsa Expo hesabından tekrar indirilir |
 | Paket adı | `com.halalyst.app` (sonradan **değiştirilemez**) |
 | İmza anahtarı | Expo sunucusunda güvenle saklanıyor |
 | Gizlilik politikası | https://gethalalyst.com/privacy.html |
