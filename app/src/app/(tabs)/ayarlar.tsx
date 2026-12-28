@@ -41,6 +41,66 @@ function Option({ label, note, selected, onPress }: { label: string; note?: stri
   );
 }
 
+const OFFSET_LIMIT = 30;
+
+/** Vakitlere elle dakika ekleme: kapalıyken özet, açılınca her vakit için − / + düğmeleri. */
+function OffsetEditor() {
+  const { t } = useT();
+  const { settings, update } = useSettings();
+  const [open, setOpen] = useState(false);
+  const offsets = settings.offsets ?? {};
+  const changed = PRAYER_ORDER.filter((k) => offsets[k]);
+  const fmt = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)} ${t.settings.minShort}`;
+  const summary = changed.length
+    ? changed.map((k) => `${t.prayers[k]} ${fmt(offsets[k] ?? 0)}`).join(' · ')
+    : t.settings.offsetsNone;
+  const set = (k: (typeof PRAYER_ORDER)[number], delta: number) => {
+    const next = Math.max(-OFFSET_LIMIT, Math.min(OFFSET_LIMIT, (offsets[k] ?? 0) + delta));
+    update({ offsets: { ...offsets, [k]: next } });
+  };
+  if (!open) {
+    return (
+      <Pressable style={styles.row} onPress={() => setOpen(true)} accessibilityRole="button">
+        <View style={{ flex: 1 }}>
+          <Text style={[styles.label, changed.length > 0 && { color: colors.gold }]}>{summary}</Text>
+        </View>
+        <Text style={styles.change}>{t.settings.change}</Text>
+        <Ionicons name="chevron-down" size={18} color={colors.textMuted} />
+      </Pressable>
+    );
+  }
+  return (
+    <>
+      <Text style={[styles.note, { paddingHorizontal: space(4), paddingTop: space(3) }]}>{t.settings.offsetsHint}</Text>
+      {PRAYER_ORDER.map((k) => {
+        const v = offsets[k] ?? 0;
+        return (
+          <View key={k} style={styles.row}>
+            <Text style={[styles.label, { flex: 1 }]}>{t.prayers[k]}</Text>
+            <Pressable style={styles.stepBtn} onPress={() => set(k, -1)} hitSlop={6} accessibilityRole="button" accessibilityLabel={`${t.prayers[k]} −1`}>
+              <Ionicons name="remove" size={20} color={colors.gold} />
+            </Pressable>
+            <Text style={[styles.stepValue, v !== 0 && { color: colors.gold }]}>{v === 0 ? `0 ${t.settings.minShort}` : fmt(v)}</Text>
+            <Pressable style={styles.stepBtn} onPress={() => set(k, 1)} hitSlop={6} accessibilityRole="button" accessibilityLabel={`${t.prayers[k]} +1`}>
+              <Ionicons name="add" size={20} color={colors.gold} />
+            </Pressable>
+          </View>
+        );
+      })}
+      <View style={[styles.row, { justifyContent: 'flex-end', borderBottomWidth: 0 }]}>
+        {changed.length > 0 && (
+          <Pressable onPress={() => update({ offsets: {} })} hitSlop={8} accessibilityRole="button">
+            <Text style={styles.change}>{t.settings.offsetsReset}</Text>
+          </Pressable>
+        )}
+        <Pressable onPress={() => setOpen(false)} hitSlop={8} accessibilityRole="button">
+          <Text style={[styles.change, { color: colors.gold, fontWeight: '700' }]}>{t.settings.offsetsDone}</Text>
+        </Pressable>
+      </View>
+    </>
+  );
+}
+
 type PickItem<K> = { key: K; label: string; note?: string };
 
 /** Kapanır seçim listesi: sadece seçili olan görünür, dokununca diğer seçenekler açılır. */
@@ -231,6 +291,12 @@ export default function SettingsScreen() {
             value={settings.method}
             onChange={(key) => update({ method: key, methodChosenByUser: true })}
           />
+          {settings.method === 'Turkey' && (
+            <View style={styles.infoBox}>
+              <Ionicons name="information-circle-outline" size={18} color={colors.gold} />
+              <Text style={styles.infoText}>{t.settings.diyanetNote}</Text>
+            </View>
+          )}
         </Section>
 
         <Section title={t.settings.asr}>
@@ -244,12 +310,18 @@ export default function SettingsScreen() {
           />
         </Section>
 
-        <Section title={t.settings.highLat}>
-          <Picker
-            items={HIGH_LAT_KEYS.map((key) => ({ key, label: t.highLat[key].label, note: t.highLat[key].note }))}
-            value={settings.highLat}
-            onChange={(k) => update({ highLat: k })}
-          />
+        {settings.method !== 'Turkey' && (
+          <Section title={t.settings.highLat}>
+            <Picker
+              items={HIGH_LAT_KEYS.map((key) => ({ key, label: t.highLat[key].label, note: t.highLat[key].note }))}
+              value={settings.highLat}
+              onChange={(k) => update({ highLat: k })}
+            />
+          </Section>
+        )}
+
+        <Section title={t.settings.offsets}>
+          <OffsetEditor />
         </Section>
 
         <NotificationSection />
@@ -288,6 +360,18 @@ const styles = StyleSheet.create({
   },
   groupTitle: { color: colors.text, fontSize: 19, fontWeight: '800' },
   change: { color: colors.textMuted, fontSize: 13 },
+  infoBox: { flexDirection: 'row', gap: space(2), padding: space(4), alignItems: 'flex-start' },
+  infoText: { flex: 1, color: colors.textMuted, fontSize: 13, lineHeight: 19 },
+  stepBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: colors.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepValue: { color: colors.text, fontSize: 15, fontWeight: '600', minWidth: 64, textAlign: 'center' },
   card: { backgroundColor: colors.surface, borderRadius: radius.md, overflow: 'hidden' },
   row: {
     flexDirection: 'row',

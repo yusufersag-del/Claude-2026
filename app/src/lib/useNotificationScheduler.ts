@@ -15,7 +15,7 @@ export function useNotificationScheduler() {
 
   // Bildirim sonucunu etkileyen ayarlar değişince (kısa gecikmeyle) yeniden planla.
   const key = JSON.stringify([
-    settings.place, settings.method, settings.madhab, settings.highLat, settings.notif, lang,
+    settings.place, settings.method, settings.madhab, settings.highLat, settings.offsets, settings.notif, lang,
   ]);
 
   useEffect(() => {

@@ -46,6 +46,7 @@ const DEFAULTS: Settings = {
   methodChosenByUser: false,
   madhab: 'shafi',
   highLat: 'auto',
+  offsets: {},
   lang: 'auto',
   notif: DEFAULT_NOTIF,
   notifPromptDone: false,

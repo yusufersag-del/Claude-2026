@@ -70,7 +70,9 @@ export type PrayerKey = 'fajr' | 'sunrise' | 'dhuhr' | 'asr' | 'maghrib' | 'isha
 
 export const PRAYER_ORDER: PrayerKey[] = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
 
-export type CalcSettings = { method: MethodKey; madhab: MadhabKey; highLat: HighLatKey };
+// offsets: kullanıcının her vakte elle eklediği dakika (+ ileri, - geri).
+export type Offsets = Partial<Record<PrayerKey, number>>;
+export type CalcSettings = { method: MethodKey; madhab: MadhabKey; highLat: HighLatKey; offsets?: Offsets };
 
 export type DayTimes = { key: PrayerKey; time: Date }[];
 
@@ -142,17 +144,70 @@ export function formatHijri(date: Date, tz: string, months: string[]): string {
 
 // --- Vakit hesapları ---
 
+// Diyanet'in yurt dışı için yayınladığı takvimlerle karşılaştırılarak bulundu (26 Avrupa ve 3 Türkiye şehrinin 2027 yıllık
+// tabloları): sabah 18°; yatsı Türkiye enlemlerinde 17°, daha kuzeyde 16°. Yazın, alacakaranlık çok uzun sürdüğünde sabah ve yatsı gecenin belli bir oranıyla
+// sınırlanır; oran enleme göre biraz değişir. Ortalama fark 1-2 dakika.
+const MINUTE = 60_000;
+function diyanetNightPart(lat: number): number {
+  const a = Math.abs(lat);
+  if (a <= 46) return 0.252;
+  if (a >= 48.6) return 0.213;
+  return 0.252 + ((a - 46) / 2.6) * (0.213 - 0.252);
+}
+
+function diyanetTimes(coords: Coordinates, date: Date, madhab: (typeof Madhab)[keyof typeof Madhab]): Record<PrayerKey, Date> {
+  const ishaAngle = Math.abs(coords.latitude) < 41.5 ? 17 : 16;
+  const params = CalculationMethod.Turkey();
+  params.fajrAngle = 18;
+  params.ishaAngle = ishaAngle;
+  params.madhab = madhab;
+  params.highLatitudeRule = HighLatitudeRule.TwilightAngle;
+  params.polarCircleResolution = PolarCircleResolution.AqrabYaum;
+  const pt = new PrayerTimes(coords, date, params);
+  const out: Record<PrayerKey, Date> = {
+    fajr: pt.fajr, sunrise: pt.sunrise, dhuhr: pt.dhuhr, asr: pt.asr, maghrib: pt.maghrib, isha: pt.isha,
+  };
+  // Düzeltmesiz (temkinsiz) gün doğumu ve batımı.
+  const rawParams = CalculationMethod.Other();
+  rawParams.fajrAngle = 18;
+  rawParams.ishaAngle = ishaAngle;
+  rawParams.highLatitudeRule = HighLatitudeRule.TwilightAngle;
+  rawParams.polarCircleResolution = PolarCircleResolution.AqrabYaum;
+  const raw = new PrayerTimes(coords, date, rawParams);
+  const rise = raw.sunrise.getTime();
+  const set = raw.maghrib.getTime();
+  if (!Number.isFinite(rise) || !Number.isFinite(set) || set <= rise) return out;
+  const night = 24 * 60 * MINUTE - (set - rise);
+  const part = diyanetNightPart(coords.latitude);
+  const fajrLimit = rise - part * night;
+  const ishaLimit = set + part * 0.9 * night;
+  if (!Number.isFinite(out.fajr.getTime()) || out.fajr.getTime() < fajrLimit) out.fajr = new Date(Math.round(fajrLimit / MINUTE) * MINUTE);
+  if (!Number.isFinite(out.isha.getTime()) || out.isha.getTime() > ishaLimit) out.isha = new Date(Math.round(ishaLimit / MINUTE) * MINUTE);
+  return out;
+}
+
 export function computeDay(place: Place, s: CalcSettings, base: Date, dayOffset = 0): DayTimes {
   const { y, m, d } = ymdIn(base, place.tz);
   // adhan, tarihin yıl/ay/gün kısmını kullanır; şehrin yerel tarihini veriyoruz.
   const date = new Date(y, m - 1, d + dayOffset, 12);
   const coords = new Coordinates(place.lat, place.lng);
-  const params = buildParams(s.method);
-  params.madhab = s.madhab === 'hanafi' ? Madhab.Hanafi : Madhab.Shafi;
-  params.highLatitudeRule = s.highLat === 'auto' ? HighLatitudeRule.recommended(coords) : s.highLat;
-  params.polarCircleResolution = PolarCircleResolution.AqrabYaum;
-  const pt = new PrayerTimes(coords, date, params);
-  return PRAYER_ORDER.map((key) => ({ key, time: pt[key] }));
+  const madhab = s.madhab === 'hanafi' ? Madhab.Hanafi : Madhab.Shafi;
+  let times: Record<PrayerKey, Date>;
+  if (s.method === 'Turkey') {
+    // Diyanet kendi yüksek enlem kuralını kullanır; kullanıcının yüksek enlem ayarı burada geçerli değildir.
+    times = diyanetTimes(coords, date, madhab);
+  } else {
+    const params = buildParams(s.method);
+    params.madhab = madhab;
+    params.highLatitudeRule = s.highLat === 'auto' ? HighLatitudeRule.recommended(coords) : s.highLat;
+    params.polarCircleResolution = PolarCircleResolution.AqrabYaum;
+    const pt = new PrayerTimes(coords, date, params);
+    times = { fajr: pt.fajr, sunrise: pt.sunrise, dhuhr: pt.dhuhr, asr: pt.asr, maghrib: pt.maghrib, isha: pt.isha };
+  }
+  return PRAYER_ORDER.map((key) => {
+    const off = s.offsets?.[key] ?? 0;
+    return { key, time: off ? new Date(times[key].getTime() + off * MINUTE) : times[key] };
+  });
 }
 
 export function currentAndNext(place: Place, s: CalcSettings, now: Date) {

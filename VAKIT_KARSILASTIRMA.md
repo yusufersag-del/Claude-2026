@@ -49,3 +49,20 @@ Kışın fark birkaç dakika. Mart–Eylül arasında ise 15–50 dakikaya çık
 - Mawaqit cami sayfaları (yıllık takvimler): mawaqit.net/en/m/berlin-mosque-berlin-10713-germany, /al-ajurry-moschee-berlin-14052-germany, /ettaouba-bruxelles, /belgium-islamic-information-centre-antwerpen-2100-belgium
 - Vaktija (IGBD, Boşnak toplumu): vaktija.eu/de/berlin
 - Uygulama değerleri: uygulamadaki hesaplama kütüphanesiyle (adhan) aynı ayarlarla hesaplandı.
+
+## Güncelleme: Diyanet hesabı düzeltildi (28 Aralık 2026)
+Diyanet'in 26 Avrupa ve 3 Türkiye şehri için yayınladığı 2027 yıllık takvimlerinden kural çıkarıldı:
+- Sabah 18°. Yatsı Türkiye enlemlerinde (41,5°'nin güneyi) 17°, daha kuzeyde 16°.
+- Yazın sabah, gün doğumundan gecenin belli bir oranı kadar önceye; yatsı, akşamdan gecenin belli bir oranı kadar sonraya sınırlanıyor. Oran enleme göre değişiyor (46° ve güneyi 0,252; 48,6° ve kuzeyi 0,213; yatsı için bunun 0,9 katı).
+
+Uygulamanın yeni "Diyanet" hesabı ile resmî takvim arasındaki fark (bütün yıl):
+
+| | Eski hesap: ortalama / en çok | Yeni hesap: ortalama / en çok |
+|---|---|---|
+| Sabah (Berlin) | 17 / 51 dk | 1,5 / 10 dk |
+| Yatsı (Berlin) | 13 / 38 dk | 2,1 / 9 dk |
+| Sabah (Stockholm) | 26 / 64 dk | 2,5 / 19 dk |
+| Yatsı (Stockholm) | 18 / 50 dk | 2,9 / 19 dk |
+| İstanbul, Ankara (tüm vakitler) | — | ≤ 1,3 dk ortalama |
+
+Kalan farkın büyük kısmı ilkbahar ve sonbaharda kuralın devreye girdiği birkaç haftada. Kullanıcı ayrıca her vakte elle −30 / +30 dakika ekleyebiliyor.
