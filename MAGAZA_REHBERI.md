@@ -80,7 +80,8 @@ Bu 14 günlük bekleme, yapay zekâ ile fotoğraf analizini geliştirmek için i
 - [x] Gizlilik politikası (Türkçe, Almanca, İngilizce) ve web sayfası → https://gethalalyst.com/privacy.html (yayında)
 - [x] Mağaza metinleri ve anahtar kelimeler (TR, DE, EN) → `MAGAZA_METINLERI.md`
 - [ ] Mağaza ekran görüntüleri (her dilde)
-- [ ] Gerçek telefon sürümü (EAS Build) ve mağazalara gönderim
+- [x] Android sürümü (EAS Build) — ayrıntılar `ANDROID_KAPALI_TEST.md`
+- [ ] iOS sürümü ve App Store gönderimi
 - [ ] Premium abonelik altyapısı
 - [ ] Yapay zekâ ile fotoğraf analizi (bekleme haftalarında)
 
