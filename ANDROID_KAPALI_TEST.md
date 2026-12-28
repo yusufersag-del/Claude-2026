@@ -91,7 +91,7 @@ Toplanan veri türleri:
 ### Mağaza girişi (Ana mağaza girişi)
 `MAGAZA_METINLERI.md` içindeki **Almanca** metinleri kopyalayın:
 - Uygulama adı (30), kısa açıklama (80), tam açıklama (4000)
-- Uygulama simgesi 512×512: `tasarim/` veya `magaza/` klasöründeki simge
+- Uygulama simgesi 512×512: `magaza/ikon-512.png`
 - Öne çıkan görsel 1024×500: `magaza/ekran-goruntuleri/google/de/one-cikan-gorsel.png`
 - Telefon ekran görüntüleri: `magaza/ekran-goruntuleri/google/de` (Türkçe için `/tr`, İngilizce için `/en`)
 - Öne çıkan görsel her dilde aynı klasörde: `one-cikan-gorsel.png`
