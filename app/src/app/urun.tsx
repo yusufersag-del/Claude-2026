@@ -1,8 +1,8 @@
 // Ürün sonucu: barkodla (Open Food Facts) veya yazılan içindekiler metniyle helal analizi.
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { type ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { SymbolsCard } from '@/components/SymbolsCard';
 import { VERDICT_COLOR, VERDICT_ICON } from '@/components/verdict';
 import { analyze, Analysis, Finding } from '@/lib/halalEngine';
@@ -33,11 +33,18 @@ function FindingRow({ f }: { f: Finding }) {
   );
 }
 
-type EntryProps = { askName: boolean; canShare: boolean; onAnalyze: (text: string, name: string, share: boolean) => void };
+type EntryProps = {
+  askName: boolean;
+  canShare: boolean;
+  onAnalyze: (text: string, name: string, share: boolean) => void;
+  /** Barkod bulunamadığında açılınca fotoğraf çekmeyi hemen teklif et. */
+  autoPrompt?: boolean;
+  initialText?: string;
+};
 
-function IngredientEntry({ askName, canShare, onAnalyze }: EntryProps) {
+function IngredientEntry({ askName, canShare, onAnalyze, autoPrompt, initialText }: EntryProps) {
   const { t } = useT();
-  const [text, setText] = useState('');
+  const [text, setText] = useState(initialText ?? '');
   const [name, setName] = useState('');
   const [share, setShare] = useState(true);
   const [reading, setReading] = useState(false);
@@ -50,8 +57,10 @@ function IngredientEntry({ askName, canShare, onAnalyze }: EntryProps) {
       const found = await scanIngredients(source);
       setError(null);
       if (found) {
+        // Okunan metin hemen analiz edilir; kullanıcı sonuç ekranından "Metni düzelt" ile geri dönebilir.
         setText(found);
         setRead(true);
+        onAnalyze(found, name.trim(), canShare && share);
       }
     } catch (e) {
       const key = (typeof e === 'string' ? e : 'failed') as OcrError;
@@ -60,6 +69,22 @@ function IngredientEntry({ askName, canShare, onAnalyze }: EntryProps) {
       setReading(false);
     }
   };
+  // Barkod bulunamadıysa fotoğraf çekmeyi kendiliğinden teklif et (bir kez).
+  useEffect(() => {
+    if (!autoPrompt) return;
+    const id = setTimeout(
+      () =>
+        Alert.alert(t.halal.notFound, t.halal.autoAsk, [
+          { text: t.halal.hub.takePhoto, onPress: () => runScan('camera') },
+          { text: t.halal.hub.upload, onPress: () => runScan('library') },
+          { text: t.halal.typeInstead, style: 'cancel' },
+        ]),
+      400,
+    );
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPrompt]);
+
   return (
     <View style={[styles.card, { gap: space(3) }]}>
       <Text style={styles.title}>{t.halal.enterTitle}</Text>
@@ -189,6 +214,12 @@ export default function ProductScreen() {
 
   // Veritabanında içindekiler yoksa kullanıcının yazdığı (veya kameradan taradığı) metin.
   const [typed, setTyped] = useState<string | null>(null);
+  const [draft, setDraft] = useState('');
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
+  const editTyped = () => {
+    setDraft(typed ?? '');
+    setTyped(null);
+  };
   const [typedName, setTypedName] = useState('');
   const [shared, setShared] = useState(false);
   const [showAlcNote, setShowAlcNote] = useState(false);
@@ -202,6 +233,7 @@ export default function ProductScreen() {
   );
   const onTyped = (text: string, name: string, share: boolean) => {
     setTyped(text);
+    scrollRef.current?.scrollTo({ y: 0, animated: true });
     setTypedName(name);
     if (code) {
       const productName = fromOff?.name || name;
@@ -272,6 +304,7 @@ export default function ProductScreen() {
     <>
       <Stack.Screen options={{ title: t.halal.resultTitle }} />
       <ScrollView
+        ref={scrollRef}
         style={styles.safe}
         contentContainerStyle={styles.container}
         keyboardShouldPersistTaps="handled"
@@ -299,7 +332,9 @@ export default function ProductScreen() {
           </View>
         )}
 
-        {needsEntry && state.kind === 'notFound' && <IngredientEntry askName canShare={!!code} onAnalyze={onTyped} />}
+        {needsEntry && state.kind === 'notFound' && (
+          <IngredientEntry askName canShare={!!code} onAnalyze={onTyped} autoPrompt={!draft} initialText={draft} />
+        )}
 
         {current.kind === 'ready' && (
           <>
@@ -377,7 +412,9 @@ export default function ProductScreen() {
               )}
             </View>
 
-            {needsEntry && <IngredientEntry askName={!fromOff?.name} canShare={!!code} onAnalyze={onTyped} />}
+            {needsEntry && (
+              <IngredientEntry askName={!fromOff?.name} canShare={!!code} onAnalyze={onTyped} autoPrompt={!draft} initialText={draft} />
+            )}
 
             {current.analysis.alcoholRisk.length > 0 && (
               <View style={styles.alcoholBox}>
@@ -434,6 +471,16 @@ export default function ProductScreen() {
                 <View style={styles.card}>
                   <Text style={styles.ingredients}>{current.text}</Text>
                 </View>
+                {(typed || manual) && (
+                  <Pressable
+                    style={[styles.outlineBtn, { alignSelf: 'flex-start', paddingHorizontal: space(4) }]}
+                    onPress={() => (typed ? editTyped() : router.back())}
+                    accessibilityRole="button"
+                  >
+                    <Ionicons name="create-outline" size={18} color={colors.gold} />
+                    <Text style={styles.outlineBtnText}>{t.halal.editText}</Text>
+                  </Pressable>
+                )}
               </View>
             )}
 
@@ -506,7 +553,7 @@ const styles = StyleSheet.create({
   alcoholText: { color: colors.text, fontSize: 14, lineHeight: 20 },
   alcoholNote: { color: colors.textMuted, fontSize: 13, lineHeight: 18 },
   hintBox: { flexDirection: 'row', gap: space(2), backgroundColor: colors.goldSoft, borderRadius: radius.sm, padding: space(3) },
-  textArea: { minHeight: 120, color: colors.text, fontSize: 15, backgroundColor: colors.bg, borderRadius: radius.md, padding: space(3) },
+  textArea: { minHeight: 120, maxHeight: 200, color: colors.text, fontSize: 15, backgroundColor: colors.bg, borderRadius: radius.md, padding: space(3) },
   nameInput: { color: colors.text, fontSize: 15, backgroundColor: colors.bg, borderRadius: radius.md, padding: space(3) },
   shareRow: { flexDirection: 'row', alignItems: 'center', gap: space(3) },
   shareTitle: { color: colors.text, fontSize: 15, fontWeight: '600' },

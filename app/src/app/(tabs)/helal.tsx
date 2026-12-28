@@ -37,8 +37,10 @@ function Header({ query, setQuery }: { query: string; setQuery: (q: string) => v
       const found = await scanIngredients(source);
       setIngError(null);
       if (found) {
+        // Okunan metin hemen analiz edilir; sonuç ekranındaki "Metni düzelt" buraya geri getirir.
         setText(found);
         setRead(true);
+        router.push({ pathname: '/urun', params: { text: found } });
       }
     } catch (e) {
       const key = (typeof e === 'string' ? e : 'failed') as OcrError;
@@ -298,6 +300,7 @@ const styles = StyleSheet.create({
   error: { color: colors.haram, fontSize: 13 },
   textArea: {
     minHeight: 52,
+    maxHeight: 180,
     color: colors.text,
     fontSize: 15,
     backgroundColor: colors.bg,
